@@ -9,7 +9,7 @@ import com.google.gson.Gson;
 import spark.Request;
 import spark.Session;
 
-public class SparkWebShopMain {
+public class SparkMain {
 
 	private static Gson g = new Gson();
 
