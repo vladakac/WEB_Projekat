@@ -1,8 +1,15 @@
 Vue.component("login-page", {
 	
+	data(){
+		return{
+			username: '',
+			password: ''
+		}
+	},
+	
 	template: ` 
 
-<form @submit="login" action="#/">
+<form @submit.prevent="login" action="#/">
 
   <div class="login-container">
     <label for="username"><b>Username</b></label>
@@ -19,7 +26,10 @@ Vue.component("login-page", {
 
 </form>  
 
-
-
-`
+`,
+	methods: {
+		login : function(){
+			
+		}
+	}
 });

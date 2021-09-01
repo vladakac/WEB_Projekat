@@ -10,9 +10,15 @@ Vue.component("header-view", {
   <a href="#/contact">Contact</a>
   <div class="topnav-right">
     <a href="#/login">Login</a>
-    <button type="submit">Register</button>
+    <button v-on:click="registerForm" >Register</button>
   </div>
 </div>
  
 `
+, 
+	methods : {
+		registerForm : function () {	
+			router.push('/registration')
+		} 
+	}
 });
