@@ -1,0 +1,52 @@
+[
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 1,
+    "username": "Test User 1",
+    "password": "test123"
+  },
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 2,
+    "username": "Test User 2",
+    "password": "test123"
+  },
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 3,
+    "username": "Test User 3",
+    "password": "test123"
+  },
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 4,
+    "username": "Test User 4",
+    "password": "test123",
+    "firstName": "",
+    "lastName": ""
+  },
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 5,
+    "username": "Test Again",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "role": "customer"
+  },
+  {
+    "cartOfCustomerId": 0,
+    "collectedPoints": 0.0,
+    "userId": 6,
+    "username": "Test Again",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "role": "customer"
+  }
+]
