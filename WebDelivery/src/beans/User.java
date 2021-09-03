@@ -6,7 +6,7 @@ import java.util.Date;
 
 public class User implements Serializable {
 
-	public User(int userId, String username, String password, String firstName, String lastName, Gender gender,
+	public User(int userId, String username, String password, String firstName, String lastName, String gender,
 			Date dateOfBirth, String role) {
 		super();
 		this.userId = userId;
@@ -24,17 +24,12 @@ public class User implements Serializable {
 	 */
 	private static final long serialVersionUID = -885311480803574841L;
 
-	enum Gender {
-		MALE, FEMALE
-	}
-
-
 	public int userId;
 	public String username;
 	public String password;
 	private String firstName;
 	private String lastName;
-	private Gender gender;
+	private String gender;
 	private Date dateOfBirth;
 	private String role;	
 	//private int restaurantId; // MENADZER samo
@@ -82,11 +77,11 @@ public class User implements Serializable {
 		this.lastName = lastName;
 	}
 
-	public Gender getGender() {
+	public String getGender() {
 		return gender;
 	}
 
-	public void setGender(Gender gender) {
+	public void setGender(String gender) {
 		this.gender = gender;
 	}
 

@@ -1,52 +1,30 @@
 [
   {
-    "cartOfCustomerId": 0,
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
     "collectedPoints": 0.0,
+    "customerType": "Basic",
     "userId": 1,
-    "username": "Test User 1",
-    "password": "test123"
-  },
-  {
-    "cartOfCustomerId": 0,
-    "collectedPoints": 0.0,
-    "userId": 2,
-    "username": "Test User 2",
-    "password": "test123"
-  },
-  {
-    "cartOfCustomerId": 0,
-    "collectedPoints": 0.0,
-    "userId": 3,
-    "username": "Test User 3",
-    "password": "test123"
-  },
-  {
-    "cartOfCustomerId": 0,
-    "collectedPoints": 0.0,
-    "userId": 4,
-    "username": "Test User 4",
-    "password": "test123",
-    "firstName": "",
-    "lastName": ""
-  },
-  {
-    "cartOfCustomerId": 0,
-    "collectedPoints": 0.0,
-    "userId": 5,
-    "username": "Test Again",
+    "username": "testUser1",
     "password": "test123",
     "firstName": "",
     "lastName": "",
+    "gender": "N/A",
+    "dateOfBirth": "Sep 3, 2021, 9:21:18 PM",
     "role": "customer"
   },
   {
-    "cartOfCustomerId": 0,
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
     "collectedPoints": 0.0,
-    "userId": 6,
-    "username": "Test Again",
+    "customerType": "Basic",
+    "userId": 2,
+    "username": "TestUser2",
     "password": "test123",
     "firstName": "",
     "lastName": "",
+    "gender": "N/A",
+    "dateOfBirth": "Sep 3, 2021, 9:21:29 PM",
     "role": "customer"
   }
 ]

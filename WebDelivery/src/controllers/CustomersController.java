@@ -7,6 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import com.google.gson.Gson;
@@ -26,7 +27,7 @@ public class CustomersController {
 	public void addCustomer(Customer customer) throws JsonIOException, IOException {
 		
 		List<Customer> allCustomers = readAllCustomers();
-		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", null, null, "customer");	
+		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", new Date(), "customer");	
 		allCustomers.add(customerToWrite);		
 		
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();	

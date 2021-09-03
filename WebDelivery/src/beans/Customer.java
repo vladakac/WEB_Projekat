@@ -5,16 +5,6 @@ import java.util.Date;
 
 public class Customer extends User {
 
-	//Konstruktor koji se poziva pri registraciji (odredjena polja se automatski postavljaju za pocetni nalog)
-	public Customer(int userId, String username, String password, String firstName, String lastName, Gender gender,
-			Date dateOfBirth, String role) {
-		
-		super(userId, username, password, firstName, lastName, gender, dateOfBirth, role);	
-		this.ordersOfCustomer = new ArrayList<String>();
-		this.cartOfCustomerId = -1;
-		this.collectedPoints = 0.0;
-		this.type = "Basic";
-	}
 
 	/**
 	 * 
@@ -24,7 +14,18 @@ public class Customer extends User {
 	private ArrayList<String> ordersOfCustomer; // sve dosadasnje porudzbine
 	private int cartOfCustomerId; // id korpe 
 	private double collectedPoints;
-	private String type;
+	private String customerType;
+	
+	//Konstruktor koji se poziva pri registraciji (odredjena polja se automatski postavljaju za pocetni nalog)
+		public Customer(int userId, String username, String password, 
+				String firstName, String lastName, String gender, Date dateOfBirth, String role) {
+			
+			super(userId, username, password, firstName, lastName, gender, dateOfBirth, role);	
+			this.ordersOfCustomer = new ArrayList<String>();
+			this.cartOfCustomerId = -1;
+			this.collectedPoints = 0.0;
+			this.customerType = "Basic";
+		}
 	
 	
 	public ArrayList<String> getOrdersOfCustomer() {
@@ -49,6 +50,16 @@ public class Customer extends User {
 
 	public void setCollectedPoints(double collectedPoints) {
 		this.collectedPoints = collectedPoints;
+	}
+
+
+	public String getType() {
+		return customerType;
+	}
+
+
+	public void setType(String type) {
+		this.customerType = type;
 	}
 
 	
