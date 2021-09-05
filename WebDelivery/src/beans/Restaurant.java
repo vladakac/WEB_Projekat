@@ -5,15 +5,18 @@ import java.util.ArrayList;
 
 public class Restaurant implements Serializable {
 
-	public Restaurant(int restaurantId, String name, RestaurantType type, ArrayList<String> articlesId,
-			RestaurantStatus status, Location location) {
+	public Restaurant(int restaurantId, String name, String type,
+			String status, int locationId) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
 		this.type = type;
-		this.articlesId = articlesId;
 		this.status = status;
-		this.location = location;
+		this.locationId = locationId;
+	}
+	
+	public Restaurant() {
+		
 	}
 	/**
 	 * 
@@ -30,11 +33,10 @@ public class Restaurant implements Serializable {
 	
 	private int restaurantId;
 	private String name;
-	private RestaurantType type;
+	private String type;
 	private ArrayList<String> articlesId; // lista artikala u restoranu
-	private RestaurantStatus status;
-	private Location location;
-	// private SLIKA? ;
+	private String status;
+	private int locationId;
 	
 	public int getRestaurantId() {
 		return restaurantId;
@@ -48,10 +50,10 @@ public class Restaurant implements Serializable {
 	public void setName(String name) {
 		this.name = name;
 	}
-	public RestaurantType getType() {
+	public String getType() {
 		return type;
 	}
-	public void setType(RestaurantType type) {
+	public void setType(String type) {
 		this.type = type;
 	}
 	public ArrayList<String> getArticlesId() {
@@ -60,17 +62,17 @@ public class Restaurant implements Serializable {
 	public void setArticlesId(ArrayList<String> articlesId) {
 		this.articlesId = articlesId;
 	}
-	public RestaurantStatus getStatus() {
+	public String getStatus() {
 		return status;
 	}
-	public void setStatus(RestaurantStatus status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
-	public Location getLocation() {
-		return location;
+	public int getLocation() {
+		return locationId;
 	}
-	public void setLocation(Location location) {
-		this.location = location;
+	public void setLocation(int locationId) {
+		this.locationId = locationId;
 	}
 	
 	

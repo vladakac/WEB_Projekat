@@ -1,0 +1,4 @@
+1;Tortilla Casa;ITALIAN;OPEN;2;
+2;Caribic;GRILL;OPEN;1;
+3;Minuta;GRILL;OPEN;3;
+4;Kineski restoran;CHINESE;CLOSED;3;

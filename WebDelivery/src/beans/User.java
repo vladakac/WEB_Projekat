@@ -25,6 +25,16 @@ public class User implements Serializable {
 		this.collectedPoints = collectedPoints;
 		this.type = type;
 	}
+	
+	public User() {
+		
+	}
+	
+	public User(int userId, String firstName, String lastName) {
+		this.userId = userId;
+		this.firstName = firstName;
+		this.lastName = lastName;
+	}
 
 	/**
 	 * 
