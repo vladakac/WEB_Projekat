@@ -44,8 +44,8 @@ Vue.component("registration-page", {
 				alert("Passwords do not match!")				
 			}
 			else {
-				//axios
-				//.post('/register',{username:this.username, password:this.password})
+				axios
+				.post('/register',{username:this.username, password:this.password})
 				const data = {
 					username: this.username,
 					password: this.password,

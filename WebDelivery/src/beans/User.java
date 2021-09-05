@@ -6,9 +6,8 @@ import java.util.Date;
 
 public class User implements Serializable {
 
-	public User(int userId, String username, String password, String firstName, String lastName, Gender gender,
-			Date dateOfBirth, Role role, ArrayList<String> ordersOfCustomer, int cartOfCustomerId, int restaurantId,
-			ArrayList<String> ordersToDelivery, double collectedPoints, CustomerType type) {
+	public User(int userId, String username, String password, String firstName, String lastName, String gender,
+			Date dateOfBirth, String role) {
 		super();
 		this.userId = userId;
 		this.username = username;
@@ -18,12 +17,6 @@ public class User implements Serializable {
 		this.gender = gender;
 		this.dateOfBirth = dateOfBirth;
 		this.role = role;
-		this.ordersOfCustomer = ordersOfCustomer;
-		this.cartOfCustomerId = cartOfCustomerId;
-		this.restaurantId = restaurantId;
-		this.ordersToDelivery = ordersToDelivery;
-		this.collectedPoints = collectedPoints;
-		this.type = type;
 	}
 	
 	public User() {
@@ -41,27 +34,17 @@ public class User implements Serializable {
 	 */
 	private static final long serialVersionUID = -885311480803574841L;
 
-	enum Gender {
-		MALE, FEMALE
-	}
-
-	enum Role {
-		ADMINISTRATOR, MANAGER, DELIVERER, CUSTOMER
-	}
-
-	private int userId;
-	private String username;
-	private String password;
+	public int userId;
+	public String username;
+	public String password;
 	private String firstName;
 	private String lastName;
-	private Gender gender;
+	private String gender;
 	private Date dateOfBirth;
-	private Role role;
-	private ArrayList<String> ordersOfCustomer; // KUPAC samo; sve dosadasnje porudzbine
-	private int cartOfCustomerId; // KUPAC samo; id korpe
-	private int restaurantId; // MENADZER samo
-	private ArrayList<String> ordersToDelivery; // DOSTAVLJAC samo; sve porudzbine za dostavljanje - lista id artikala
-	private double collectedPoints;
+	private String role;	
+	//private int restaurantId; // MENADZER samo
+	//private ArrayList<String> ordersToDelivery; // DOSTAVLJAC samo; sve porudzbine za dostavljanje - lista id artikala
+	
 	private CustomerType type;
 
 	public int getUserId() {
@@ -104,11 +87,11 @@ public class User implements Serializable {
 		this.lastName = lastName;
 	}
 
-	public Gender getGender() {
+	public String getGender() {
 		return gender;
 	}
 
-	public void setGender(Gender gender) {
+	public void setGender(String gender) {
 		this.gender = gender;
 	}
 
@@ -120,30 +103,15 @@ public class User implements Serializable {
 		this.dateOfBirth = dateOfBirth;
 	}
 
-	public Role getRole() {
+	public String getRole() {
 		return role;
 	}
 
-	public void setRole(Role role) {
+	public void setRole(String role) {
 		this.role = role;
 	}
 
-	public ArrayList<String> getOrdersOfCustomer() {
-		return ordersOfCustomer;
-	}
-
-	public void setOrdersOfCustomer(ArrayList<String> ordersOfCustomer) {
-		this.ordersOfCustomer = ordersOfCustomer;
-	}
-
-	public int getCartOfCustomerId() {
-		return cartOfCustomerId;
-	}
-
-	public void setCartOfCustomerId(int cartOfCustomerId) {
-		this.cartOfCustomerId = cartOfCustomerId;
-	}
-
+/*
 	public int getRestaurantId() {
 		return restaurantId;
 	}
@@ -160,13 +128,6 @@ public class User implements Serializable {
 		this.ordersToDelivery = ordersToDelivery;
 	}
 
-	public double getCollectedPoints() {
-		return collectedPoints;
-	}
-
-	public void setCollectedPoints(double collectedPoints) {
-		this.collectedPoints = collectedPoints;
-	}
 
 	public CustomerType getType() {
 		return type;
@@ -175,5 +136,7 @@ public class User implements Serializable {
 	public void setType(CustomerType type) {
 		this.type = type;
 	}
+	
+	*/
 
 }
