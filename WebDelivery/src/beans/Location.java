@@ -2,40 +2,42 @@ package beans;
 
 public class Location {
 
-	public Location(int id, String address, double latitude, double longitude) {
+	public Location(String address, String latitude, String longitude) {
 		super();
 		this.latitude = latitude;
 		this.longitude = longitude;
 		this.address = address;
-		this.locationId = id;
 	}
 	
-	private double latitude; // geo sirina
-	private double longitude; // geo duzina
+	public Location(){
+		
+	}
+	
+	private String latitude; // geo sirina
+	private String longitude; // geo duzina
 	private String address; // format <ulica i broj, mesto/grad, poštanski broj> srediti posle
-	private int locationId;
 
-	public int getLocationId() {
-		return locationId;
-	}
-
-	public void setLocationId(int locationId) {
-		this.locationId = locationId;
-	}
+//	public int getLocationId() {
+//		return locationId;
+//	}
+//
+//	public void setLocationId(int locationId) {
+//		this.locationId = locationId;
+//	}
 	
-	public double getLatitude() {
+	public String getLatitude() {
 		return latitude;
 	}
 
-	public void setLatitude(double latitude) {
+	public void setLatitude(String latitude) {
 		this.latitude = latitude;
 	}
 
-	public double getLongitude() {
+	public String getLongitude() {
 		return longitude;
 	}
 
-	public void setLongitude(double longitude) {
+	public void setLongitude(String longitude) {
 		this.longitude = longitude;
 	}
 
@@ -46,6 +48,9 @@ public class Location {
 	public void setAddress(String address) {
 		this.address = address;
 	}
-	
+	@Override
+    public String toString() {
+        return String.format(address + " " + latitude + " " + longitude);
+    }
 	
 }

@@ -1,9 +1,11 @@
 Vue.component("restaurants-page", {
 	
-	data: function() {
+	data () {
 		    return {
 		      restaurants: null,
-			  locations: null
+			  location: null,
+			  mode: "BROWSE",
+        	  selectedRestaurant: {},
 		    }
 	},
 	
@@ -15,14 +17,15 @@ Vue.component("restaurants-page", {
 	<button v-on:click = "addNewRestaurant"> Dodaj nov restoran </button>
 	
 		<div v-for="r in restaurants">
-			<div v-for="l in locations">
-				<div class="content" v-if="l.locationId == r.locationId">
+			<div>
+				<div class="content" v-on:click="showRestaurant">
       				<img src="https://marketplace.canva.com/EAEgoJn7738/2/0/1600w/canva-yellow-healthy-restaurant-logo-__6luq53u1w.jpg" 
 							alt="Restaurant" style="width:100%">
 					<div class="container">
       					<h4><b>{{r.name}}</b></h4>
-      					<p>{{r.type}}</p>
-						<p>{{l.address}}</p>
+      					<p>Tip: {{r.type}}</p>
+						<p>Adresa: {{r.location.address}}</p>
+						
 					</div>
 				</div>
 			</div>
@@ -34,18 +37,27 @@ Vue.component("restaurants-page", {
 ,
 	
 	mounted () {
-        axios
-          .get('rest/restaurants')
-          .then(response => (this.restaurants = response.data));
-
+		
 		axios
           .get('rest/restaurants')
-          .then(response => (this.locations = response.data))
+          .then(response => {
+        	  this.restaurants = response.data;
+          });
+
     },
 	methods: {
 		addNewRestaurant : function() {
-    		router.push(`/restaurants/-1`);
-    	}
+			router.push(`/restaurants/-1`);
+			
+    	},
+
+		showRestaurant : function(restaurant){
+			router.push(`/restaurants/about`);
+			if (this.mode == 'BROWSE') {
+    			this.selectedRestaurant = restaurant;
+    		}    
+			return restaurant;
+		},
 	}	
 
 });

@@ -2,78 +2,135 @@ package beans;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Date;
 
 public class Restaurant implements Serializable {
 
-	public Restaurant(int restaurantId, String name, String type,
-			String status, int locationId) {
+	public Restaurant(int restaurantId, String name, String type, String status, Location location,
+			String openTime, String closeTime) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
 		this.type = type;
 		this.status = status;
-		this.locationId = locationId;
+		this.location = location;
+		this.manager = manager;
+		this.openTime = openTime;
+		this.closeTime = closeTime;
+
 	}
 	
-	public Restaurant() {
-		
+	public Restaurant(int restaurantId, String name, String type, String status) {
+		super();
+		this.restaurantId = restaurantId;
+		this.name = name;
+		this.type = type;
+		this.status = status;
+
 	}
+
+	public Restaurant() {
+
+	}
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 4374218057178115882L;
 
-	enum RestaurantType{
+	enum RestaurantType {
 		ITALIAN, CHINESE, GRILL
 	}
-	
-	enum RestaurantStatus{
+
+	enum RestaurantStatus {
 		OPEN, CLOSED
 	}
-	
+
 	private int restaurantId;
 	private String name;
 	private String type;
-	private ArrayList<String> articlesId; // lista artikala u restoranu
+	private ArrayList<Article> articles; // lista artikala u restoranu
 	private String status;
-	private int locationId;
 	
+	private Location location;
+	private User manager;
+	private String openTime;
+	private String closeTime;
+
+	public User getManager() {
+		return manager;
+	}
+
+	public void setManager(User manager) {
+		this.manager = manager;
+	}
+
+	public String getOpenTime() {
+		return openTime;
+	}
+
+	public void setOpenTime(String openTime) {
+		this.openTime = openTime;
+	}
+
+	public String getCloseTime() {
+		return closeTime;
+	}
+
+	public void setCloseTime(String closeTime) {
+		this.closeTime = closeTime;
+	}
+
 	public int getRestaurantId() {
 		return restaurantId;
 	}
+
 	public void setRestaurantId(int restaurantId) {
 		this.restaurantId = restaurantId;
 	}
+
 	public String getName() {
 		return name;
 	}
+
 	public void setName(String name) {
 		this.name = name;
 	}
+
 	public String getType() {
 		return type;
 	}
+
 	public void setType(String type) {
 		this.type = type;
 	}
-	public ArrayList<String> getArticlesId() {
-		return articlesId;
+
+	public ArrayList<Article> getArticles() {
+		return articles;
 	}
-	public void setArticlesId(ArrayList<String> articlesId) {
-		this.articlesId = articlesId;
+
+	public void setArticles(ArrayList<Article> articles) {
+		this.articles = articles;
 	}
+
 	public String getStatus() {
 		return status;
 	}
+
 	public void setStatus(String status) {
 		this.status = status;
 	}
-	public int getLocation() {
-		return locationId;
+
+	public Location getLocation() {
+		return location;
 	}
-	public void setLocation(int locationId) {
-		this.locationId = locationId;
+
+	public void setLocation(Location location) {
+		this.location = location;
 	}
 	
-	
+	@Override
+    public String toString() {
+        return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress() + " " + location.getLatitude() + " " + location.getLongitude());
+    }
 }

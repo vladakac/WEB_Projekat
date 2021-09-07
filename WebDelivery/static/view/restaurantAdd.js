@@ -1,0 +1,160 @@
+Vue.component("add-restaurant", {
+	data () {
+		    return {
+		      title: "Dodaj restoran",
+		      value: "Dodaj",
+		      id : -1,
+			  
+				name: '',
+				type: '',
+				address: '',
+				longitude: '',
+				latitude: '',
+				image: '',
+				openTime: '',
+				closeTime:'',
+				
+				
+			  
+		    }
+	},
+	template: ` 
+
+<div class="mapouter">
+
+	<h1>{{this.title}}</h1>
+	
+	<form>
+            <table class="input-table" style="margin-left: 50px;">
+                <tr>
+				<td>Naziv:</td>
+                <td><input type="text" v-model="name" autocomplete="off"></td> 
+                </tr>
+                <td>Tip:</td>
+				<td>
+				<input type="text" v-model="type" autocomplete="off"/>
+				</td>
+                </tr>
+                <tr><td>Adresa: </td>
+                <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+				<tr>
+				<td>Latitude: </td>
+				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
+				</tr>
+				<tr>
+				<td>Longitude: </td>
+				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
+				<tr>
+				<td>Menadzer:</td>
+				<td><select/></td>
+				</tr>
+                <tr><td>Pocetak radnog vremena: </td>
+                <td><input type="time" v-model="openTime"></td>
+                </tr>
+                <tr><td>Kraj radnog vremena: </td>
+                <td><input type="time" v-model="closeTime" ></td>
+                </tr>
+                <tr>
+				<td>Restoran radi 24/7?</td>
+				<td><input type="checkbox" id="radi24">Da</td>
+                </tr>
+                <tr><td>Logo:</td>
+                <td><input type="file"/></td>
+                </tr>
+				<tr><td></td></tr>
+    			<tr><td></td><td> <button v-on:click="addRestaurant">Dodaj</button></td> </tr>
+            </table>
+
+		</form>
+
+			
+	
+</div>
+	  
+`
+	, 
+	methods : {
+		addRestaurant : function () {
+			
+			let restaurant1 = {
+				
+				name: this.name,
+				type: this.type,
+				manager: null,
+				openTime: this.openTime,
+				closeTime: this.closeTime,
+				address: this.address,
+				latitude: this.latitude,
+				longitude: this.longitude,
+			}
+			
+			axios
+			.post('/rest/restaurants/add', JSON.stringify(restaurant1)),
+			
+    		//router.push(`/restaurants/`);
+			alert("Dodat");
+		},
+		
+		formCheck : function()
+       { 
+	       
+			
+
+           let flag = true;
+           if (this.restaurant.name=='') {
+        	   alert("Nista popunili sve!");
+        	   return false;
+           }
+           if( this.restaurant.type=='') {
+        	   alert("Nista popunili sve!");
+        	   return false;
+           }
+
+           if (this.restaurant.address == '') {
+        	   alert("Nista popunili sve!");
+        	   return false;
+           }
+           
+           if (this.restaurant.latitude == '') {
+        	   alert("Nista popunili sve!");
+        	   return false;
+           }
+           
+           if (this.restaurant.longitude == '') {
+        	  alert("Nista popunili sve!");
+        	   return false;
+           }
+           
+           if (this.restaurant.image == '') {
+        	   alert("Nista izabrali logo!");
+        	   return false;
+           }
+           
+           if (this.restaurant.manager == '') {
+        	   alert("Nista izabrali managera!");
+        	   return false;
+           }
+            if (this.restaurant.openTime == '') {
+        	   alert("Morate odabrati radno vreme restorana!");
+        	   return false;
+           }
+           
+           if (this.restaurant.closeTime == '') {
+        	  alert("Morate odabrati radno vreme restorana!");
+        	   return false;
+           } 
+           return true;
+       },
+	},
+	
+	mounted () {
+		this.openTime = "12:00",
+		this.closeTime = "13:00"
+		
+	},
+	
+	components : { 
+		vuejsDatepicker
+	}
+	
+});

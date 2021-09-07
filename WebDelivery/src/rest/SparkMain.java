@@ -8,6 +8,7 @@ import java.io.File;
 import com.google.gson.Gson;
 import beans.Location;
 import beans.Restaurant;
+import beans.User;
 import beans.Customer;
 
 import com.google.gson.GsonBuilder;
@@ -34,25 +35,50 @@ public class SparkMain {
 		get("/", (req, res) -> {
 			return "Works";
 		});
-				get("/rest/restaurants", (req, res) -> {
-				res.type("application/json");
-				return g.toJson(restaurants.values());
-		});
-
+		
 		get("/rest/restaurants", (req, res) -> {
 			res.type("application/json");
-			return g.toJson(locations.values());
+			return g.toJson(restaurants.readAllRestaurants());
 		});
+		
+//		post("/restaurants/add", (req,res) -> {
+//			try {
+//				res.type("application/json");
+////				Session session = req.session(true);
+////				User user = session.attribute("user");
+////				if (user == null) {
+////					return "";
+////				}
+////				if (user.getRole() != "Customer") {
+////					return "";
+////				}
+////				//Host host = (Host) user;
+//				System.out.println(req.body());
+//				Restaurant restaurant = g.fromJson(req.body(), Restaurant.class);
+//				restaurants.addRestaurant(restaurant);
+//				return "Uspesno dodat restoran";
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//				return "";
+//			}
+//		});
+		
+//		get("/rest/restaurants/about", (req, res) -> {
+//			res.type("application/json");
+//			return g.toJson(restaurants.values());
+//		});
 
 		post("rest/restaurants/add", (req, res) -> {
 			res.type("application/json");
 			Restaurant r = g.fromJson(req.body(), Restaurant.class);
 			Location l = g.fromJson(req.body(), Location.class);
-			locations.addLocation(l);
+			System.out.println(req.body());
+			System.out.println(l.toString());
+			r.setLocation(l);
+			System.out.println(r);
 			restaurants.addRestaurant(r);
-			r.setLocation(l.getLocationId());
-			System.out.println(locations.getLocationAddress(r.getLocation()));
 			return "Restaurant added sucessfully";
+		});
 
 		post("/register", (req, res)-> {
 			String strReq = req.body();
