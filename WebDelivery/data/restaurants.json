@@ -118,5 +118,27 @@
     "location": {},
     "openTime": "12:00",
     "closeTime": "13:00"
+  },
+  {
+    "restaurantId": 11,
+    "name": "Aeee",
+    "type": "SkrPizza21",
+    "status": "",
+    "location": {},
+    "openTime": "12:00",
+    "closeTime": "13:00"
+  },
+  {
+    "restaurantId": 12,
+    "name": "A pajsad",
+    "type": "Grill",
+    "status": "",
+    "location": {
+      "latitude": "15",
+      "longitude": "45",
+      "address": "Hola hola 123"
+    },
+    "openTime": "12:00",
+    "closeTime": "13:00"
   }
 ]

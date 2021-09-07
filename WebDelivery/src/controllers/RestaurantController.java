@@ -31,11 +31,9 @@ public class RestaurantController {
 	public void addRestaurant(Restaurant restaurant) throws JsonIOException, IOException {
 
 		List<Restaurant> allRestaurants = readAllRestaurants();
-		Location loc = new Location();
 		Restaurant restaurantToWrite = new Restaurant(allRestaurants.size() + 1, restaurant.getName(),
-				restaurant.getType(), "",
-				new Location(loc.getAddress(), loc.getLatitude(), loc.getLongitude()),
-				restaurant.getOpenTime(), restaurant.getCloseTime());
+				restaurant.getType(), "", new Location(restaurant.getLocation().getAddress(), restaurant.getLocation().getLatitude(),
+				restaurant.getLocation().getLongitude()), restaurant.getOpenTime(), restaurant.getCloseTime());
 		allRestaurants.add(restaurantToWrite);
 
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -56,9 +54,6 @@ public class RestaurantController {
 
 		return restaurants;
 	}
-
-
-	
 
 	public void addRestaurant1(Restaurant restaurant) {
 		Integer maxId = -1;

@@ -6,8 +6,8 @@ import java.util.Date;
 
 public class Restaurant implements Serializable {
 
-	public Restaurant(int restaurantId, String name, String type, String status, Location location,
-			String openTime, String closeTime) {
+	public Restaurant(int restaurantId, String name, String type, String status, Location location, String openTime,
+			String closeTime) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
@@ -19,7 +19,7 @@ public class Restaurant implements Serializable {
 		this.closeTime = closeTime;
 
 	}
-	
+
 	public Restaurant(int restaurantId, String name, String type, String status) {
 		super();
 		this.restaurantId = restaurantId;
@@ -51,8 +51,7 @@ public class Restaurant implements Serializable {
 	private String type;
 	private ArrayList<Article> articles; // lista artikala u restoranu
 	private String status;
-	
-	private Location location;
+	public Location location;
 	private User manager;
 	private String openTime;
 	private String closeTime;
@@ -128,9 +127,10 @@ public class Restaurant implements Serializable {
 	public void setLocation(Location location) {
 		this.location = location;
 	}
-	
+
 	@Override
-    public String toString() {
-        return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress() + " " + location.getLatitude() + " " + location.getLongitude());
-    }
+	public String toString() {
+		return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress()
+				+ " " + location.getLatitude() + " " + location.getLongitude());
+	}
 }
