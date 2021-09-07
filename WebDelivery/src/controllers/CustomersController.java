@@ -30,7 +30,7 @@ public class CustomersController {
 		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", new Date(), "customer");	
 		allCustomers.add(customerToWrite);		
 		
-		Gson gson = new GsonBuilder().setPrettyPrinting().create();	
+		Gson gson = new GsonBuilder().setPrettyPrinting().setDateFormat("yyyy-MM-dd").create();	
 		FileWriter writer = new FileWriter("data/customers.json");
 		gson.toJson(allCustomers, writer);
 		writer.flush();

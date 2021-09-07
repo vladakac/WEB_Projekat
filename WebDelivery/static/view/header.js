@@ -3,16 +3,20 @@ Vue.component("header-view", {
 	
 	template: ` 
 
-
-<div class="topnav">
-  <a class="active" href="#/">Home</a>
-  <a href="#/restaurants">Restaurants</a>
-  <a href="#/contact">Contact</a>
-  <div class="topnav-right">
-    <a href="#/login">Login</a>
-    <button v-on:click="registerForm" >Register</button>
-  </div>
+<nav class="teal lighten-2">
+<div class="nav-wrapper">
+	<ul id="nav-mobile" class="left hide-on-med-and-down" >
+        <li class="active"><a href="#/">Home</a></li>
+        <li><a href="#/restaurants">Restaurants</a></li>
+        <li><a href="#/contact">Contact</a></li>
+		
+    </ul>
+	<ul id="nav-mobile" class="right hide-on-med-and-down">
+		<li><a href="#/login" right>Login</a></li>
+		<li><a class="waves-effect waves-light btn" v-on:click="registerForm" >Register</a></li>
+	</ul>
 </div>
+</nav>
  
 `
 , 

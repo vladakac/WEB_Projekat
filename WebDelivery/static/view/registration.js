@@ -13,8 +13,8 @@ Vue.component("registration-page", {
 	template: ` 
 
 <form @submit.prevent="register">
-  <div class="regContainer">
-    <h1>Register</h1>
+  <div class="container">
+    <h1 class="teal-text lighten-2-text">Sign Up</h1>
     <p>Please fill in this form to create an account.</p>
     <hr>
 
@@ -28,7 +28,9 @@ Vue.component("registration-page", {
     <input type="password" placeholder="Repeat Password" v-model="repeatPassword" required>
     <hr>
 
-    <button class="registerbtn">Register</button>
+    <button class="waves-effect waves-light btn">Sign Up
+		<i class="material-icons right">check</i>
+	</button>
   </div>
 
   <div class="container signin">
