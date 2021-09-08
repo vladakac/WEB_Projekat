@@ -64,5 +64,17 @@ public class CustomersController {
 		System.out.println("Username doesn't exist!");
 		return isAvailable;
 	}
+	
+	public Customer findCustomerOnLogin(String username, String password) throws FileNotFoundException {
+		Customer ret = new Customer();
+		for (Customer customer : readAllCustomers()) {
+			if (customer.username.equals(username) && customer.password.equals(password)) { //pronasao je korisnika
+				System.out.println("Nasao usera");
+				ret = customer;
+			}
+				
+		}
+		return ret;		
+	}
 
 }

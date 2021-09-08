@@ -16,6 +16,10 @@ public class Customer extends User {
 	private double collectedPoints;
 	private String customerType;
 	
+	public Customer () {
+		super();
+	}
+	
 	//Konstruktor koji se poziva pri registraciji (odredjena polja se automatski postavljaju za pocetni nalog)
 		public Customer(int userId, String username, String password, 
 				String firstName, String lastName, String gender, Date dateOfBirth, String role) {

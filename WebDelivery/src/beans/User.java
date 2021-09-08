@@ -5,6 +5,17 @@ import java.util.ArrayList;
 import java.util.Date;
 
 public class User implements Serializable {
+	
+	public User() {
+		this.userId = 0;
+		this.username = "";
+		this.password = "";
+		this.firstName = "";
+		this.lastName = "";
+		this.gender = "";
+		this.dateOfBirth = null;
+		this.role = "";
+	}
 
 	public User(int userId, String username, String password, String firstName, String lastName, String gender,
 			Date dateOfBirth, String role) {

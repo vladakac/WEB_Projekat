@@ -5,6 +5,9 @@ import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
@@ -44,6 +47,24 @@ public class SparkMain {
 
 			boolean isAvailable = customersController.checkIsUsernameAvailable(username);
 			return isAvailable;
+		});
+		
+		post("/login", (req, res) -> {
+			String username = req.queryParams("username");
+			String password = req.queryParams("password");
+			ArrayList<String> response = new ArrayList<String>(); //Vraca korisnika i ulogu
+			
+			System.out.println("Uneti Podaci: "+ username + " " + password);
+			Customer customer = customersController.findCustomerOnLogin(username, password);
+			if(!customer.username.equals("")) {
+				response.add(username);
+				response.add(customer.getRole());
+			}
+			else {
+				response.add(" ");
+			}
+			
+			return g.toJson(response);
 		});
 	}
 }

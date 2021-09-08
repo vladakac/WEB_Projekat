@@ -76,7 +76,6 @@ Vue.component("registration-page", {
 				.get('/register/checkUsername',{params:{username: this.username}})
 				.then(function (response) {
 			         app.isUsernameAvailable = response.data;
-				 	 console.log("Nakon fje: " + this.isUsernameAvailable);
 			          })
 		  		.catch(function (error) {
 		         console.log(error);

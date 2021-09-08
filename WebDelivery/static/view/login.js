@@ -13,10 +13,10 @@ Vue.component("login-page", {
 
   <div class="container">
     <label for="username"><b>Username</b></label>
-    <input type="text" placeholder="Enter Username" name="username" required>
+    <input type="text" placeholder="Enter Username" v-model="username" required>
 
     <label for="psw"><b>Password</b></label>
-    <input type="password" placeholder="Enter Password" name="password" required>
+    <input type="password" placeholder="Enter Password" v-model="password" required>
 
     <button class="waves-effect waves-light btn" type="submit">Login</button>
     <label>
@@ -29,6 +29,23 @@ Vue.component("login-page", {
 `,
 	methods: {
 		login : function(){
+			
+			axios
+              .post('/login',{},{params:{username:this.username,password:this.password}}
+              )
+              .then(function(response){
+                
+                if(JSON.parse(JSON.stringify(response.data))[0]===" "){
+                    alert("Wrong username and/or password!");
+			                    
+                }
+				else{
+                    
+					localStorage.setItem('username', JSON.parse(JSON.stringify(response.data))[0]);
+                    localStorage.setItem('role', JSON.parse(JSON.stringify(response.data))[1]);
+					router.replace({ path: '/' });					
+                }                
+              });
 			
 		}
 	}

@@ -1,5 +1,12 @@
-
 Vue.component("header-view", {
+	
+	data(){
+		return{
+			username: '',
+			role: '',
+			userIsLoggedIn: false
+		}
+	},
 	
 	template: ` 
 
@@ -12,17 +19,38 @@ Vue.component("header-view", {
 		
     </ul>
 	<ul id="nav-mobile" class="right hide-on-med-and-down">
-		<li><a href="#/login" right>Login</a></li>
-		<li><a class="waves-effect waves-light btn" v-on:click="registerForm" >Register</a></li>
+		<li v-if="userIsLoggedIn != true"> <a href="#/login" right>Login</a></li>		
+		<li v-if="userIsLoggedIn != true"> <a class="waves-effect waves-light btn" v-on:click="registerForm" >Register</a></li>		
+		<li v-if="userIsLoggedIn == true"> <a v-on:click="logout" right>Log Out</a></li>
 	</ul>
 </div>
 </nav>
  
 `
 , 
+	
+	mounted: function() {
+		this.username = window.localStorage.getItem('username');
+		this.role = window.localStorage.getItem('role');
+		console.log('Role: ' + this.role);
+		console.log('Username: ' + this.username);
+		if (this.role != null){
+			this.userIsLoggedIn = true;
+		}
+		
+	},
+	
 	methods : {
 		registerForm : function () {	
 			router.push('/registration')
+		},
+		
+		logout : function(event){
+			event.preventDefault();
+			this.userIsLoggedIn = false;
+			localStorage.removeItem("username");
+			localStorage.removeItem("role");
+			router.replace({ path: '/' });	
 		} 
 	}
 });
