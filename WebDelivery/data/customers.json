@@ -10,7 +10,7 @@
     "firstName": "",
     "lastName": "",
     "gender": "N/A",
-    "role": "customer"
+    "role": "admin"
   },
   {
     "ordersOfCustomer": [],
