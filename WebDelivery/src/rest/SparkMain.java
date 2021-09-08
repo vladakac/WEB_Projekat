@@ -1,5 +1,6 @@
 package rest;
 
+import static spark.Spark.delete;
 import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.post;
@@ -41,32 +42,29 @@ public class SparkMain {
 			return g.toJson(restaurants.readAllRestaurants());
 		});
 		
-//		post("/restaurants/add", (req,res) -> {
-//			try {
-//				res.type("application/json");
-////				Session session = req.session(true);
-////				User user = session.attribute("user");
-////				if (user == null) {
-////					return "";
-////				}
-////				if (user.getRole() != "Customer") {
-////					return "";
-////				}
-////				//Host host = (Host) user;
-//				System.out.println(req.body());
-//				Restaurant restaurant = g.fromJson(req.body(), Restaurant.class);
-//				restaurants.addRestaurant(restaurant);
-//				return "Uspesno dodat restoran";
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//				return "";
-//			}
-//		});
+		get("/restaurants/restaurant_info/:id", (req, res) -> {
+			try {
+				res.type("application/json");
+				//System.out.println(g.toJson(restaurants.getRestaurantById(req.params("id"))));
+				return g.toJson(restaurants.getRestaurantById(req.params("id")));
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "";
+			}
+			
+		});
 		
-//		get("/rest/restaurants/about", (req, res) -> {
-//			res.type("application/json");
-//			return g.toJson(restaurants.values());
-//		});
+		get("/restaurants/edit_restaurant/:id", (req, res) -> {
+			try {
+				res.type("application/json");
+				//System.out.println(g.toJson(restaurants.getRestaurantById(req.params("id"))));
+				return g.toJson(restaurants.getRestaurantById(req.params("id")));
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "";
+			}
+			
+		});
 
 		post("rest/restaurants/add", (req, res) -> {
 			res.type("application/json");
@@ -75,11 +73,33 @@ public class SparkMain {
 			System.out.println(req.body());
 			System.out.println(l.toString());
 			r.setLocation(l);
-			System.out.println(r);
+			//System.out.println(r);
 			restaurants.addRestaurant(r);
 			return "Restaurant added sucessfully";
 		});
-
+		
+		post("rest/restaurants/update", (req, res) -> {
+			res.type("application/json");
+			Restaurant r = g.fromJson(req.body(), Restaurant.class);
+			Location l = g.fromJson(req.body(), Location.class);
+			r.setLocation(l);
+			System.out.println(r);
+			//System.out.println(l.toString());
+			restaurants.updateRestaurant(r);
+			return "Restaurant updated sucessfully";
+		});
+		
+		delete("restaurants/deleteRestaurant/:id", (req, res) -> {
+			res.type("application/json");
+			try {
+				restaurants.deleteRestaurant(req.params("id"));
+				return true;
+			} catch (Exception e) {
+				e.printStackTrace();
+				return false;
+			}
+		});
+		
 		post("/register", (req, res)-> {
 			String strReq = req.body();
 			Gson gsonReg = new GsonBuilder().create();

@@ -92,7 +92,7 @@ Vue.component("add-restaurant", {
 			.post('/rest/restaurants/add', JSON.stringify(restaurant1)),
 			
     		//router.push(`/restaurants/`);
-			alert("Dodat");
+			alert("Restoran uspesno dodat!");
 		},
 		
 		formCheck : function()
@@ -148,8 +148,8 @@ Vue.component("add-restaurant", {
 	},
 	
 	mounted () {
-		this.openTime = "12:00",
-		this.closeTime = "13:00"
+		this.openTime = "08:00",
+		this.closeTime = "22:00"
 		
 	},
 	

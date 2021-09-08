@@ -55,6 +55,24 @@ public class Restaurant implements Serializable {
 	private User manager;
 	private String openTime;
 	private String closeTime;
+	private ArrayList<String> comments;
+	private boolean flagDeleted;
+
+	public boolean isFlagDeleted() {
+		return flagDeleted;
+	}
+
+	public void setFlagDeleted(boolean flagDeleted) {
+		this.flagDeleted = flagDeleted;
+	}
+
+	public ArrayList<String> getComments() {
+		return comments;
+	}
+
+	public void setComments(ArrayList<String> comments) {
+		this.comments = comments;
+	}
 
 	public User getManager() {
 		return manager;

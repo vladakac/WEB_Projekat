@@ -1,144 +1,29 @@
 [
   {
-    "restaurantId": 1,
-    "name": "Skrrr",
-    "type": "Italijanski",
-    "status": "",
-    "location": {
-      "latitude": "2.0",
-      "longitude": "3.0",
-      "address": "asd"
-    },
-    "openTime": "Sep 7, 2021, 5:05:55 PM",
-    "closeTime": "Sep 7, 2021, 5:05:55 PM"
-  },
-  {
     "restaurantId": 2,
-    "name": "Restoran1",
-    "type": "Mexican",
-    "status": "",
-    "location": {
-      "latitude": "2.0",
-      "longitude": "3.0",
-      "address": "asd"
-    },
-    "openTime": "Sep 7, 2021, 5:26:13 PM",
-    "closeTime": "Sep 7, 2021, 5:26:13 PM"
-  },
-  {
-    "restaurantId": 3,
-    "name": "Sheesh Cevap",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0",
-      "address": "Tamo nedje"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 4,
-    "name": "Test2",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 5,
-    "name": "Test2",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 6,
-    "name": "Test2",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 7,
-    "name": "Test2",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 8,
-    "name": "asd",
-    "type": "s",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 9,
-    "name": "OpetNesto",
-    "type": "Grill",
-    "status": "",
-    "location": {
-      "latitude": "0.0",
-      "longitude": "0.0"
-    },
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 10,
-    "name": "Aeee",
-    "type": "SkrPizza",
-    "status": "",
-    "location": {},
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 11,
-    "name": "Aeee",
-    "type": "SkrPizza21",
-    "status": "",
-    "location": {},
-    "openTime": "12:00",
-    "closeTime": "13:00"
-  },
-  {
-    "restaurantId": 12,
     "name": "A pajsad",
     "type": "Grill",
-    "status": "",
     "location": {
-      "latitude": "15",
+      "latitude": "16",
       "longitude": "45",
       "address": "Hola hola 123"
     },
     "openTime": "12:00",
-    "closeTime": "13:00"
+    "closeTime": "13:00",
+    "flagDeleted": true
+  },
+  {
+    "restaurantId": 2,
+    "name": "Proba2",
+    "type": "Italijanski",
+    "status": "",
+    "location": {
+      "latitude": "12.4",
+      "longitude": "44.2",
+      "address": "Tamo negde 3"
+    },
+    "openTime": "08:00",
+    "closeTime": "22:00",
+    "flagDeleted": false
   }
 ]
