@@ -27,7 +27,7 @@ public class CustomersController {
 	public void addCustomer(Customer customer) throws JsonIOException, IOException {
 		
 		List<Customer> allCustomers = readAllCustomers();
-		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", new Date(), "customer");	
+		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", null, "customer");	
 		allCustomers.add(customerToWrite);		
 		
 		Gson gson = new GsonBuilder().setPrettyPrinting().setDateFormat("yyyy-MM-dd").create();	
@@ -49,6 +49,20 @@ public class CustomersController {
 		
 		System.out.println("Ucitao uspesno");
 		return customers;
+	}
+
+	public boolean checkIsUsernameAvailable(String username) throws FileNotFoundException {
+		List<Customer> allCustomers = readAllCustomers();
+		boolean isAvailable = true;
+		for(Customer c : allCustomers) {
+			if(c.username.equals(username)) {
+				isAvailable = false;	
+				break;
+			}
+		}
+		
+		System.out.println("Username doesn't exist!");
+		return isAvailable;
 	}
 
 }

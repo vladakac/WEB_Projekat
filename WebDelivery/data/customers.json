@@ -5,12 +5,11 @@
     "collectedPoints": 0.0,
     "customerType": "Basic",
     "userId": 1,
-    "username": "testUser1",
+    "username": "iodum",
     "password": "test123",
     "firstName": "",
     "lastName": "",
     "gender": "N/A",
-    "dateOfBirth": "Sep 3, 2021, 9:21:18 PM",
     "role": "customer"
   },
   {
@@ -19,12 +18,11 @@
     "collectedPoints": 0.0,
     "customerType": "Basic",
     "userId": 2,
-    "username": "TestUser2",
+    "username": "vladakac",
     "password": "test123",
     "firstName": "",
     "lastName": "",
     "gender": "N/A",
-    "dateOfBirth": "Sep 3, 2021, 9:21:29 PM",
     "role": "customer"
   }
 ]

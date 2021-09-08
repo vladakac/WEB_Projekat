@@ -4,7 +4,9 @@ Vue.component("registration-page", {
 		return {			
 			username: '',
 			password: '',
-			repeatPassword: ''
+			repeatPassword: '',
+			isUsernameAvailable: false,
+			responseMessage: ''
 		}		
 	}
 	
@@ -19,7 +21,9 @@ Vue.component("registration-page", {
     <hr>
 
     <label for="username"><b>Username</b></label>
-    <input type="text" placeholder="Enter Username" v-model="username" required>
+    <input type="text" placeholder="Enter Username" v-model="username" @keyup="checkUsername()" required>
+	<span v-bind:class="[isUsernameAvailable ? 'notavailable' : 'available']" >{{responseMessage}}</span>
+	
 
     <label for="psw"><b>Password</b></label>
     <input type="password" placeholder="Enter Password" v-model="password" required>
@@ -41,9 +45,16 @@ Vue.component("registration-page", {
 `
 , 
 	methods : {
-		register : function () {	
-			if(this.password != this.repeatPassword){
+		register : function () {
+			if (this.username.length < 5){
+				alert("Username must be at least 5 characters long!")
+			}	
+			else if(this.password != this.repeatPassword){
 				alert("Passwords do not match!")				
+			}
+			else if(app.isUsernameAvailable == false){
+				 console.log("Po submit: " + this.isUsernameAvailable);
+				alert("Username already exists!")	
 			}
 			else {
 				axios
@@ -56,6 +67,23 @@ Vue.component("registration-page", {
 				console.log(data)
 				this.$router.push('/login')
 			}
+		},
+		
+		checkUsername : function(){
+			if(this.username != ''){
+				console.log(this.username)
+				axios
+				.get('/register/checkUsername',{params:{username: this.username}})
+				.then(function (response) {
+			         app.isUsernameAvailable = response.data;
+				 	 console.log("Nakon fje: " + this.isUsernameAvailable);
+			          })
+		  		.catch(function (error) {
+		         console.log(error);
+		       			});
+ 			}else{
+       			this.responseMessage = "";
+     		}
 		} 
 	}
 });

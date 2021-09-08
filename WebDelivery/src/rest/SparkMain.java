@@ -37,5 +37,13 @@ public class SparkMain {
 			return true;
 			
 		});
+		
+		get("/register/checkUsername", (req, res) -> {
+
+			String username = req.queryParams("username");
+
+			boolean isAvailable = customersController.checkIsUsernameAvailable(username);
+			return isAvailable;
+		});
 	}
 }

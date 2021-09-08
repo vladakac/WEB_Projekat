@@ -3,7 +3,7 @@ Vue.component("header-view", {
 	
 	template: ` 
 
-<nav class="teal lighten-2">
+<nav class="teal lighten-2 z-depth-2">
 <div class="nav-wrapper">
 	<ul id="nav-mobile" class="left hide-on-med-and-down" >
         <li class="active"><a href="#/">Home</a></li>
