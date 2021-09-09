@@ -1,0 +1,11 @@
+[
+  {
+    "userId": 1,
+    "username": "Karen",
+    "password": "test123",
+    "firstName": "Karen",
+    "lastName": "Manager",
+    "gender": "Female",
+    "role": "manager"
+  }
+]

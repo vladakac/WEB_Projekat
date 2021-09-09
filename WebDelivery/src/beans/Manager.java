@@ -5,10 +5,14 @@ import java.util.Date;
 
 public class Manager extends User {
 	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
 	public int restaurantId;
 	
 	public Manager() {
-		
+		super();
 	}
 	
 	public Manager(int userId, String username, String password, 

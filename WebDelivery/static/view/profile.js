@@ -34,8 +34,8 @@ Vue.component("profile-view", {
 					
 					<div v-if="isNotEditing == false">
 					
-					<input placeholder="Enter New Password" type="text" v-model="password" class="validate" >
-					<input placeholder="Repeat New Password" type="text" v-model="passwordRepeat" class="validate" >
+					<input placeholder="Enter New Password" type="password" v-model="password" class="validate" >
+					<input placeholder="Repeat New Password" type="password" v-model="passwordRepeat" class="validate" >
 					
 					</div>
 				
@@ -109,11 +109,16 @@ Vue.component("profile-view", {
 				
 				if (this.password.length < 5){
 					alert("Password must be at least 5 characters long!")
+					this.password=''
+					this.passwordRepeat=''
+					return
 				}
 				if (this.password == this.passwordRepeat){
 					this.saveChangesComplete()
 				}else{
 					alert("Passwords do not match!")
+					this.password=''
+					this.passwordRepeat=''
 				}
 			}
 		},

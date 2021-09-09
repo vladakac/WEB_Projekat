@@ -81,7 +81,7 @@ Vue.component("registration-page", {
 			if(this.username != ''){
 				console.log(this.username)
 				axios
-				.get('/register/checkUsername',{params:{username: this.username}})
+				.get('/register/checkUsername',{params:{username: this.username, roleReg: "customer"}})
 				.then(function (response) {
 			         app.isUsernameAvailable = response.data;
 			          })
