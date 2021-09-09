@@ -13,10 +13,12 @@ import com.google.gson.GsonBuilder;
 
 import beans.Administrator;
 import beans.Customer;
+import beans.Deliverer;
 import beans.Manager;
 import beans.User;
 import controllers.AdministratorsController;
 import controllers.CustomersController;
+import controllers.DeliverersController;
 import controllers.ManagersController;
 import spark.Request;
 import spark.Session;
@@ -27,6 +29,7 @@ public class SparkMain {
 	private static CustomersController customersController = new CustomersController();
 	private static AdministratorsController administratorsController = new AdministratorsController();
 	private static ManagersController managersController = new ManagersController();
+	private static DeliverersController deliverersController = new DeliverersController();
 
 	public static void main(String[] args) throws Exception {
 		port(8081);
@@ -58,10 +61,11 @@ public class SparkMain {
 				isAvailable = customersController.checkIsUsernameAvailable(username);
 			}
 			else if (roleReg.equals("manager")) {
+				isAvailable = managersController.checkIsUsernameAvailable(username);
 				
 			}
 			else { //Deliverer
-				
+				isAvailable = deliverersController.checkIsUsernameAvailable(username);
 			}
 			
 			return isAvailable;
@@ -75,6 +79,7 @@ public class SparkMain {
 			Customer customer = customersController.findCustomerOnLogin(username, password);	
 			Administrator admin = administratorsController.findAdministratorOnLogin(username, password);
 			Manager manager = managersController.findManagerOnLogin(username, password);
+			Deliverer deliverer = deliverersController.findDelivererOnLogin(username, password);
 			
 			if(!customer.username.equals("")) {
 				System.out.println("Loguje se kupac...");
@@ -87,9 +92,15 @@ public class SparkMain {
 				response.add(admin.role);
 			}
 			else if(!manager.username.equals("")) {
-				System.out.println("Loguje se admin...");
+				System.out.println("Loguje se manager...");
 				response.add(username);
 				response.add(manager.role);
+				
+			}
+			else if(!deliverer.username.equals("")) {
+				System.out.println("Loguje se dostavljac...");
+				response.add(username);
+				response.add(deliverer.role);
 				
 			}
 			else {
@@ -117,8 +128,11 @@ public class SparkMain {
 			}
 			else if (role.equals("manager")) {
 				System.out.println("Usao sam u findManager...");
-				user = managersController.findManager(username);
-				
+				user = managersController.findManager(username);				
+			}
+			else if (role.equals("deliverer")) {
+				System.out.println("Usao sam u findDeliverer...");
+				user = deliverersController.findDeliverer(username);
 			}
 			
 			System.out.println("Nasao: " + user.getFirstName() + " " + user.getLastName());
@@ -148,7 +162,8 @@ public class SparkMain {
 			}
 			else {
 				
-				
+				Deliverer deliverer = g.fromJson(strReq, Deliverer.class);
+				deliverersController.editDeliverer(deliverer);								
 			}
 						
 			return true;

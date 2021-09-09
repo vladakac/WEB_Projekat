@@ -1,10 +1,10 @@
 [
   {
     "userId": 1,
-    "username": "Karen",
+    "username": "nene",
     "password": "test123",
-    "firstName": "Karen",
-    "lastName": "Manager",
+    "firstName": "NeNe",
+    "lastName": "Leakes",
     "gender": "Female",
     "role": "manager"
   }

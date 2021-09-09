@@ -43,7 +43,6 @@ public class User implements Serializable {
 	public String gender;
 	public Date dateOfBirth;
 	public String role;	
-	//private ArrayList<String> ordersToDelivery; // DOSTAVLJAC samo; sve porudzbine za dostavljanje - lista id artikala
 	
 	private CustomerType type;
 
@@ -110,33 +109,5 @@ public class User implements Serializable {
 	public void setRole(String role) {
 		this.role = role;
 	}
-
-/*
-	public int getRestaurantId() {
-		return restaurantId;
-	}
-
-	public void setRestaurantId(int restaurantId) {
-		this.restaurantId = restaurantId;
-	}
-
-	public ArrayList<String> getOrdersToDelivery() {
-		return ordersToDelivery;
-	}
-
-	public void setOrdersToDelivery(ArrayList<String> ordersToDelivery) {
-		this.ordersToDelivery = ordersToDelivery;
-	}
-
-
-	public CustomerType getType() {
-		return type;
-	}
-
-	public void setType(CustomerType type) {
-		this.type = type;
-	}
-	
-	*/
 
 }

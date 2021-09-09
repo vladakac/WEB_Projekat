@@ -1,0 +1,12 @@
+[
+  {
+    "ordersToDeliver": [],
+    "userId": 1,
+    "username": "Fry",
+    "password": "test123",
+    "firstName": "Philip Jay",
+    "lastName": "Fry",
+    "gender": "Male",
+    "role": "deliverer"
+  }
+]

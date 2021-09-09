@@ -5,10 +5,10 @@
     "collectedPoints": 0.0,
     "customerType": "Basic",
     "userId": 1,
-    "username": "nene",
+    "username": "TestUser",
     "password": "test123",
-    "firstName": "NeNe",
-    "lastName": "Leakes",
+    "firstName": "Imenko",
+    "lastName": "Prezimic",
     "gender": "Female",
     "role": "customer"
   },
