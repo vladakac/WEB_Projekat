@@ -1,0 +1,11 @@
+[
+  {
+    "userId": 1,
+    "username": "malditalisiada",
+    "password": "test123",
+    "firstName": "Sorayaa",
+    "lastName": "Montenegro",
+    "gender": "Female",
+    "role": "admin"
+  }
+]

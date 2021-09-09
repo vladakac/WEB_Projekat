@@ -38,12 +38,11 @@ public class User implements Serializable {
 	public int userId;
 	public String username;
 	public String password;
-	private String firstName;
-	private String lastName;
-	private String gender;
-	private Date dateOfBirth;
-	private String role;	
-	//private int restaurantId; // MENADZER samo
+	public String firstName;
+	public String lastName;
+	public String gender;
+	public Date dateOfBirth;
+	public String role;	
 	//private ArrayList<String> ordersToDelivery; // DOSTAVLJAC samo; sve porudzbine za dostavljanje - lista id artikala
 	
 	private CustomerType type;

@@ -5,13 +5,16 @@ Vue.component("profile-view", {
 			userId: 0,
 			username: this.$route.params.username,
 			password: '',
+			passwordRepeat: '',
+			passwordOriginal: '',
 			firstName: '',
 			lastName: '',
 			dateOfBirth: null,
 			gender: '',
 			user: null,
 			isNotEditing: true,
-			role: ""
+			role: "",
+			path: "images/" + this.$route.params.username + ".jpg"
 		}
 	},
 	
@@ -23,11 +26,19 @@ Vue.component("profile-view", {
 			
 				<h4 class="left-align roleText"> {{role}} </h4>
 				<div>
-				<img class="responsive-img circle" width="200" src="images/iodum.png">
+				<img class="responsive-img circle" width="200" :src="path">
 				</div>
 				<div>
 		         	<input placeholder="First Name" type="text" v-model="firstName" class="validate" :disabled = this.isNotEditing>
 					<input placeholder="Last Name" type="text" v-model="lastName"" class="validate"  :disabled = this.isNotEditing>
+					
+					<div v-if="isNotEditing == false">
+					
+					<input placeholder="Enter New Password" type="text" v-model="password" class="validate" >
+					<input placeholder="Repeat New Password" type="text" v-model="passwordRepeat" class="validate" >
+					
+					</div>
+				
 				</div>
 				<div>
 		      
@@ -62,7 +73,7 @@ Vue.component("profile-view", {
 	,
 	
 	mounted: function() { 
-			
+		console.log('FIND USER BY ROLE:' + localStorage.getItem("role"))	
 		axios
 		.get('/findUser', {params:{username: this.username, role: localStorage.getItem('role')}})
 		.then(response => {
@@ -71,7 +82,9 @@ Vue.component("profile-view", {
 			this.userId = response.data.userId;
 			this.role = response.data.role;
 			this.gender = response.data.gender;
-			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId + " " + this.gender)
+			this.passwordOriginal = response.data.password;
+			
+			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId + " " + this.gender + " " + this.passwordOriginal)
 	
 		})
 	},
@@ -88,10 +101,30 @@ Vue.component("profile-view", {
 		},
 		
 		saveChanges: function(){
+			
+			if(this.password == ''){
+				this.password = this.passwordOriginal
+				this.saveChangesComplete()
+			} else {
+				
+				if (this.password.length < 5){
+					alert("Password must be at least 5 characters long!")
+				}
+				if (this.password == this.passwordRepeat){
+					this.saveChangesComplete()
+				}else{
+					alert("Passwords do not match!")
+				}
+			}
+		},
+		
+		saveChangesComplete: function(){
+			
 			this.isNotEditing = false;
 			console.log("Before editing: " + this.firstName + " " + this.lastName + " " + this.role)
+			
 			axios
-			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId}, {params: {role:this.role}})
+			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId, password:this.password}, {params: {role:this.role}})
 			
 			this.$router.push('/profile/' + this.username)
 			window.location.reload();	

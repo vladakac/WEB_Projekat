@@ -5,11 +5,11 @@
     "collectedPoints": 0.0,
     "customerType": "Basic",
     "userId": 1,
-    "username": "iodum",
+    "username": "nene",
     "password": "test123",
-    "firstName": "Dejan",
-    "lastName": "Bjelic",
-    "gender": "Male",
+    "firstName": "NeNe",
+    "lastName": "Leakes",
+    "gender": "Female",
     "role": "customer"
   },
   {
@@ -20,8 +20,8 @@
     "userId": 2,
     "username": "vladakac",
     "password": "test123",
-    "firstName": "",
-    "lastName": "",
+    "firstName": "Vladimir",
+    "lastName": "Ciric",
     "gender": "N/A",
     "role": "customer"
   },
@@ -63,18 +63,6 @@
     "lastName": "",
     "gender": "N/A",
     "role": "customer"
-  },
-  {
-    "ordersOfCustomer": [],
-    "cartOfCustomerId": -1,
-    "collectedPoints": 0.0,
-    "customerType": "Basic",
-    "userId": 6,
-    "username": "humuluslupulus",
-    "password": "test123",
-    "firstName": "",
-    "lastName": "",
-    "gender": "N/A",
-    "role": "customer"
   }
+  
 ]

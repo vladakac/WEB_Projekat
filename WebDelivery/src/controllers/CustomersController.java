@@ -90,6 +90,7 @@ public class CustomersController {
 				System.out.println("FIRSTNAME: " + customer.getFirstName());
 				c.setFirstName(customer.getFirstName());
 				c.setLastName(customer.getLastName());
+				c.setPassword(customer.getPassword());
 				break;
 			}
 		}

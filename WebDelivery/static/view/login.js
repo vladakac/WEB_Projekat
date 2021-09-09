@@ -19,9 +19,7 @@ Vue.component("login-page", {
     <input type="password" placeholder="Enter Password" v-model="password" required>
 
     <button class="waves-effect waves-light btn" type="submit">Login</button>
-    <label>
-      <input type="checkbox" checked="checked" name="remember"> Remember me
-    </label>
+
   </div>
 
 </form>  
@@ -30,6 +28,7 @@ Vue.component("login-page", {
 	methods: {
 		login : function(){
 			
+			console.log("Uneti podaci pri login: Username: " + this.username + " Password: " + this.password)
 			axios
               .post('/login',{},{params:{username:this.username,password:this.password}})
               .then(function(response){
