@@ -16,7 +16,7 @@ const router = new VueRouter({
 		{ path: '/login', component: LoginPage},
 		{ path: '/registration', component: RegistrationPage},
 		{ path: '/profile/:username', component: Profile},
-		{ path: '/viewUsers', component: UsersView}
+		{ path: '/viewUsers', component: UsersView},
 		{ path: '/restaurants', component: RestaurantsPage},
 		{ path: '/restaurants/addForm', component: RestaurantAddPage},
 		{ path: '/edit_restaurant', component: RestaurantEditPage},

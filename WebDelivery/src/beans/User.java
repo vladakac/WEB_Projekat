@@ -30,9 +30,6 @@ public class User implements Serializable {
 		this.role = role;
 	}
 	
-	public User() {
-		
-	}
 	
 	public User(int userId, String firstName, String lastName) {
 		this.userId = userId;
