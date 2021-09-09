@@ -21,7 +21,7 @@ Vue.component("edit-restaurant", {
 			  restaurantArticle: '',
 			  quantityArticle: '',
 			  descriptionArticle: '',
-			  imageArticle:  ''
+			  imageArticle:  null
 	
 			  
 		    }
@@ -33,48 +33,49 @@ Vue.component("edit-restaurant", {
 	<h1>{{this.title}}</h1>
 	
 	<form>
-    	<table class="input-table" style="margin-left: 50px;">
-        	<tr>
-			<td>Naziv:</td>
-            <td><input type="text" v-model="name" autocomplete="off"></td> 
-            </tr>
-            <td>Tip:</td>
-			<td>
-			<input type="text" v-model="type" autocomplete="off"/>
-			</td>
-            </tr>
-            <tr><td>Adresa: </td>
-            <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
-			<tr>
-			<td>Latitude: </td>
-			<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
-			</tr>
-			<tr>
-			<td>Longitude: </td>
-			<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
-			<tr>
-			<td>Menadzer:</td>
-			<td><select/></td>
-			</tr>
-            <tr><td>Pocetak radnog vremena: </td>
-            <td><input type="time" v-model="openTime"></td>
-            </tr>
-            <tr><td>Kraj radnog vremena: </td>
-            <td><input type="time" v-model="closeTime" ></td>
-            </tr>
-            <tr>
-			<td>Restoran radi 24/7?</td>
-			<td><input type="checkbox" id="radi24">Da</td>
-            </tr>
-            <tr><td>Logo:</td>
-            <td><input type="file"/></td>
-            </tr>
-			<tr><td></td></tr>
-    		<tr><td></td><td> <button v-on:click="updateRestaurant">Azuriraj</button></td> </tr>
-		</table>
+	    	<table class="input-table" style="margin-left: 50px;">
+	        	<tr>
+				<td>Naziv:</td>
+	            <td><input type="text" v-model="name" autocomplete="off"></td> 
+	            </tr>
+	            <td>Tip:</td>
+				<td>
+				<input type="text" v-model="type" autocomplete="off"/>
+				</td>
+	            </tr>
+	            <tr><td>Adresa: </td>
+	            <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+				<tr>
+				<td>Latitude: </td>
+				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
+				</tr>
+				<tr>
+				<td>Longitude: </td>
+				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
+				<tr>
+				<td>Menadzer:</td>
+				<td><select/></td>
+				</tr>
+	            <tr><td>Pocetak radnog vremena: </td>
+	            <td><input type="time" v-model="openTime"></td>
+	            </tr>
+	            <tr><td>Kraj radnog vremena: </td>
+	            <td><input type="time" v-model="closeTime" ></td>
+	            </tr>
+	            <tr>
+				<td>Restoran radi 24/7?</td>
+				<td><input type="checkbox" id="radi24">Da</td>
+	            </tr>
+	            <tr><td>Logo:</td>
+	            <td><input type="file"/></td>
+	            </tr>
+				<tr><td></td></tr>
+	    		<tr><td></td><td> <button v-on:click="updateRestaurant">Azuriraj</button></td> </tr>
+			</table>
+			
 		</br></br>
-			<table style="margin-left: 50px;" v-for="a in articles">
 		
+			<table style="margin-left: 50px;" v-for="a in articles" v-if="!a.flagDeleted">
 				<tr>
 				<td></td><td>Artikal:</td>
 				</tr>
@@ -98,40 +99,36 @@ Vue.component("edit-restaurant", {
 				<tr><td>Slika:</td><td>Dodati</td>
 				</tr>
 				<tr><td>{{a.articleId}}</td></tr>
-				<tr><td><button v-on:click="DeleteArticle(a.articleId)">Obrisi</button></td></tr>
-				
-		
+				<tr>
+				<td><button v-on:click="DeleteArticle(a.articleId)">Obrisi</button></td>
+				<td><button v-on:click="EditArticle" disabled="true">Izmeni</button></td>
+				</tr>
+			</table>
+
+			<table>
+				<tr>
+				<td></td><td>Artikal:</td>
+				</tr>
+				<tr>
+				<td>Naziv:</td><td><input type="text" v-model="nameArticle"></td>
+				<tr>
+				<td>Cena:</td><td><input type="text" v-model="priceArticle"></td>
+				<tr>
+				<td>Tip:</td><td><input type="text" v-model="typeArticle"></td>
+				</tr>
+				<tr>
+				<td>Kolicina:</td><td><input type="text" v-model="quantityArticle"></td>
+				</tr>
+				<tr>
+				<td>Opis:</td><td><input type="text" v-model="descriptionArticle"></td>
+				</tr>
+				<tr>
+				<!--<td>Slika:</td><td><input type="file" @change="onFileSelected"></td>-->
+				</tr>
+				<tr><td><button v-on:click="addArticle">Dodaj artikal</button></td></tr>
 			</table>
 			
-		<button v-on:click="addArticle">Dodaj artikal</button>
-		
-		<table>
-		
-			<tr>
-			<td></td><td>Artikal:</td>
-			</tr>
-			<tr>
-			<td>Naziv:</td><td><input type="text" v-model="nameArticle"></td>
-			<tr>
-			<td>Cena:</td><td><input type="text" v-model="priceArticle"></td>
-			<tr>
-			<td>Tip:</td><td><input type="text" v-model="typeArticle"></td>
-			</tr>
-			<tr>
-			<td>Kolicina:</td><td><input type="text" v-model="quantityArticle"></td>
-			</tr>
-			<tr>
-			<td>Opis:</td><td><input type="text" v-model="descriptionArticle"></td>
-			</tr>
-			<tr>
-			<td>Slika:</td><td><input type="file"></td>
-			</tr>
-			
-		
-		</table>
-			
 		</form>
-
 	
 </div>
 	  
@@ -139,7 +136,7 @@ Vue.component("edit-restaurant", {
 	, 
 	
 	mounted () {
-		
+	
 		axios
 			.get("/restaurants/edit_restaurant/" + this.$route.query.id)
 			.then(response => {
@@ -207,14 +204,26 @@ Vue.component("edit-restaurant", {
 		},
 		
 		EditArticle(){
-			window.location.href = "#/edit_restaurant?id=" + this.$route.query.id;
+			
+			let newArticle = {
+				
+				name: this.nameArticle,
+				price: this.priceArticle,
+				type: this.typeArticle,
+				quantity: this.quantityArticle,
+				description: this.descriptionArticle
+			}
+			
+			axios
+			.post('/rest/restaurants/updateArticle', JSON.stringify(newArticle)),
+			alert("Restoran azuriran!");
 		},
 		
 		DeleteArticle : function(deleteId) {
-			console.log(deleteId);
+			//console.log(deleteId);
 			if (confirm("Da li ste sigurni povodom brisanja artikla?")) {
 				axios
-					.delete("restaurants/deleteArticle/:" + deleteId)
+					.delete("restaurants/deleteArticle/" + this.$route.query.deleteId)
 					
 					.then(response => {
 						if (response.data) {
@@ -226,6 +235,7 @@ Vue.component("edit-restaurant", {
 					})
 			}
 		},
+			
 		
 		
 		formCheck : function()

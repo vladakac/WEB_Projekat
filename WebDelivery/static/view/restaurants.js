@@ -22,8 +22,14 @@ Vue.component("restaurants-page", {
 							alt="Restaurant" style="width:100%">
 					<div class="container" >
       					<h4><b>{{r.name}}</b></h4>
-      					<p>Tip: {{r.type}}</p>
-						<p>Adresa: {{r.location.address}}</p>
+						<table>
+						<tr><td>Tip:</td><td>{{r.type}}</td><tr>
+						<tr>
+						<td>Adresa:</td>
+						<td>{{r.location.address}}, </td>
+						<td>{{r.location.city}}</td><td>{{r.location.postalCode}}</td>
+						<tr>
+						</table>
 						
 					</div>
 				</div>

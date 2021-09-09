@@ -81,6 +81,7 @@ Vue.component("restaurant-info", {
 				axios
 					.delete("restaurants/deleteRestaurant/" + this.$route.query.id)
 					.then(response => {
+						console.log("restaurants/deleteRestaurant/" + this.$route.query.id);
 						if (response.data) {
 							toast("Restoran obrisan!");
 							window.location.href = "#/restaurants";

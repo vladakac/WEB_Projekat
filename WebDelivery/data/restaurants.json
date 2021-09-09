@@ -1,140 +1,45 @@
 [
   {
+    "restaurantId": 1,
+    "name": "Proba2",
+    "type": "Italijanski",
+    "articles": [],
+    "status": "Otvoren",
+    "location": {
+      "latitude": "12.4",
+      "longitude": "44.2",
+      "address": "Tamo negde 3"
+    },
+    "openTime": "08:00",
+    "closeTime": "22:00",
+    "flagDeleted": false
+  },
+  {
     "restaurantId": 2,
     "name": "A pajsad",
     "type": "Grill",
-    "articles": [
-      {
-        "articleId": 0,
-        "name": "Ajdasd",
-        "price": 123.0,
-        "type": "Nasd",
-        "restaurantId": "2",
-        "quantity": 120.0,
-        "description": "asd",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "asd",
-        "restaurantId": "2",
-        "quantity": 123.0,
-        "description": "12",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "23",
-        "price": 23.0,
-        "type": "23",
-        "restaurantId": "2",
-        "quantity": 23.0,
-        "description": "23",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "23",
-        "price": 23.0,
-        "type": "23",
-        "restaurantId": "2",
-        "quantity": 23.0,
-        "description": "23",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "23",
-        "price": 23.0,
-        "type": "23",
-        "restaurantId": "2",
-        "quantity": 23.0,
-        "description": "23",
-        "flagDeleted": false
-      }
-    ],
+    "status": "Zatvoren",
     "location": {
       "latitude": "16",
       "longitude": "45",
       "address": "Hola hola 123"
     },
-    "openTime": "12:00",
-    "closeTime": "13:00",
+    "openTime": "05:00",
+    "closeTime": "12:00",
     "flagDeleted": false
   },
   {
-    "restaurantId": 1,
-    "name": "Proba2",
-    "type": "Italijanski",
-    "articles": [
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      },
-      {
-        "articleId": 0,
-        "name": "123",
-        "price": 123.0,
-        "type": "123",
-        "restaurantId": "1",
-        "quantity": 123.0,
-        "description": "123",
-        "flagDeleted": false
-      }
-    ],
+    "restaurantId": 3,
+    "name": "Restoran3",
+    "type": "Italian",
     "status": "",
     "location": {
-      "latitude": "12.4",
-      "longitude": "44.2",
-      "address": "Tamo negde 3"
+      "latitude": "12",
+      "longitude": "14",
+      "address": "Negde daleko 12",
+      "city": "Novi Sad",
+      "postalCode": "21000",
+      "country": "Srbija"
     },
     "openTime": "08:00",
     "closeTime": "22:00",

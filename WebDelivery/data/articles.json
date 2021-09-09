@@ -1,52 +1,22 @@
 [
   {
     "articleId": 1,
-    "name": "Ajdasd",
-    "price": 123.0,
-    "type": "Nasd",
-    "restaurantId": "2",
-    "quantity": 120.0,
-    "description": "asd",
-    "flagDeleted": false
-  },
-  {
-    "articleId": 2,
     "name": "123",
     "price": 123.0,
     "type": "123",
-    "restaurantId": "1",
+    "restaurantId": "2",
     "quantity": 123.0,
     "description": "123",
-    "flagDeleted": false
+    "flagDeleted": true
   },
   {
-    "articleId": 3,
-    "name": "23",
-    "price": 23.0,
-    "type": "23",
+    "articleId": 2,
+    "name": "sdf",
+    "price": 12.0,
+    "type": "fsd",
     "restaurantId": "2",
-    "quantity": 23.0,
-    "description": "23",
-    "flagDeleted": false
-  },
-  {
-    "articleId": 4,
-    "name": "23",
-    "price": 23.0,
-    "type": "23",
-    "restaurantId": "2",
-    "quantity": 23.0,
-    "description": "23",
-    "flagDeleted": false
-  },
-  {
-    "articleId": 5,
-    "name": "23",
-    "price": 23.0,
-    "type": "23",
-    "restaurantId": "2",
-    "quantity": 23.0,
-    "description": "23",
+    "quantity": 12.0,
+    "description": "12",
     "flagDeleted": false
   }
 ]

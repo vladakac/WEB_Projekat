@@ -8,6 +8,10 @@ Vue.component("add-restaurant", {
 				name: '',
 				type: '',
 				address: '',
+				addressFormal: '',
+				city: '',
+				postalCode: '',
+				country: '',
 				longitude: '',
 				latitude: '',
 				image: '',
@@ -32,11 +36,27 @@ Vue.component("add-restaurant", {
                 </tr>
                 <td>Tip:</td>
 				<td>
-				<input type="text" v-model="type" autocomplete="off"/>
+				<select v-model="type">
+				<option disabled value="">Izaberite tip</option>
+				<option>Italian</option>
+  				<option>Grill</option>
+  				<option>Mexican</option>
+				<option>Pizza</option>
+				<option>Chinese</option>
+				</select>
 				</td>
                 </tr>
                 <tr><td>Adresa: </td>
-                <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+                <td><input type="text" id="address" v-model="addressFormal" autocomplete="off"></td>
+				<tr>
+				<tr><td>Grad: </td>
+                <td><input type="text" id="city" v-model="city" autocomplete="off"></td>
+				<tr>
+				<tr><td>Postanski broj: </td>
+                <td><input type="text" id="postalCode" v-model="postalCode" autocomplete="off"></td>
+				<tr>
+				<tr><td>Drzava: </td>
+                <td><input type="text" id="country" v-model="country" autocomplete="off"></td>
 				<tr>
 				<td>Latitude: </td>
 				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
@@ -83,9 +103,14 @@ Vue.component("add-restaurant", {
 				manager: null,
 				openTime: this.openTime,
 				closeTime: this.closeTime,
-				address: this.address,
+				address: this.addressFormal,
+				city: this.city,
+				postalCode: this.postalCode,
+				country: this.country,
 				latitude: this.latitude,
 				longitude: this.longitude,
+				
+				
 			}
 			
 			axios

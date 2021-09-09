@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,26 +17,35 @@ import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 
 import beans.Article;
+import beans.Restaurant;
 
 public class ArticleController {
 
-	public void addArticle(Article article) throws JsonIOException, IOException {
+	public static RestaurantController restaurants = new RestaurantController();
+	
+	public void addArticle(Article article) throws JsonIOException, IOException, ParseException {
 
 		List<Article> allArticles = readAllArticles();
-		int brojac = allArticles.size() + 1;
-		System.out.println(brojac);
-		Article articleToWrite = new Article(brojac, article.getName(), article.getPrice(),
+		Article articleToWrite = new Article(allArticles.size() + 1, article.getName(), article.getPrice(),
 				article.getType(), article.getRestaurantId(), article.getQuantity(), article.getDescription());
 		allArticles.add(articleToWrite);
 		
-
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
 		FileWriter writer = new FileWriter("data/articles.json");
 		gson.toJson(allArticles, writer);
 		System.out.println(articleToWrite);
 		writer.flush();
 		writer.close();
-		System.out.println("Posle ser: " + articleToWrite);
+		
+		Restaurant r = restaurants.getRestaurantById(articleToWrite.getRestaurantId());
+		if(r.getArticles() == null) {
+			ArrayList<Article> newArticleList = new ArrayList<Article>();
+			newArticleList.add(articleToWrite);
+			r.setArticles(newArticleList);
+		} else {
+			r.getArticles().add(articleToWrite);
+		}
+		restaurants.updateRestaurant(r);
 	}
 
 	public void updateArticle(Article novi) throws IOException {
@@ -43,9 +53,13 @@ public class ArticleController {
 		List<Article> allArticles = readAllArticles();
 
 		for (Article stari : allArticles) {
-			if (stari.getRestaurantId() == novi.getRestaurantId()) {
+			if (stari.getArticleId() == novi.getArticleId()) {
 				stari.setName(novi.getName());
-
+				stari.setPrice(novi.getPrice());
+				stari.setType(novi.getType());
+				stari.setQuantity(novi.getQuantity());
+				stari.setDescription(novi.getDescription());
+				
 				break;
 			}
 		}
@@ -56,7 +70,6 @@ public class ArticleController {
 		writer.flush();
 		writer.close();
 		System.out.println("Article updated");
-		System.out.println(allArticles.toString());
 	}
 
 	public List<Article> readAllArticles() throws FileNotFoundException {
@@ -71,14 +84,11 @@ public class ArticleController {
 		return articles;
 	}
 
-	public boolean deleteArticle(String id) throws IOException {
-
-		boolean retVal = false;
+	public void deleteArticle(String id) throws IOException {
 		List<Article> allArticles = readAllArticles();
 		for (Article a : allArticles) {
-			if (Integer.toString(a.getArticleId()).equals(id)) {
+			if ((":"+Integer.toString(a.getArticleId())).equals(id)) {
 				a.setFlagDeleted(true);
-				retVal = true;
 				System.out.println("Article deleted");
 				break;
 			}
@@ -88,7 +98,6 @@ public class ArticleController {
 		gson.toJson(allArticles, writer);
 		writer.flush();
 		writer.close();
-		return retVal;
 	}
 
 	public Article getArticleById(String id) throws JsonSyntaxException, IOException {
