@@ -83,11 +83,17 @@ public class SparkMain {
 			return g.toJson(user);
 		});
 		
-		/* get("/profile/:username", (req, res) -> {
-			res.type("application/json");
-			return g.toJson(customersController.findCustomer(req.params("username")));
-		});	
-		*/	
+		post("/profile/update", (req, res)-> {
+			String strReq = req.body();
+			Gson gsonReg = new GsonBuilder().create();
+			
+			Customer customer = gsonReg.fromJson(strReq, Customer.class);
+			System.out.println(customer.getFirstName());
+			customersController.editCustomer(customer);
+			
+			return true;
+			
+		});
 	
 	}
 }

@@ -30,12 +30,7 @@ public class CustomersController {
 		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", null, "customer");	
 		allCustomers.add(customerToWrite);		
 		
-		Gson gson = new GsonBuilder().setPrettyPrinting().setDateFormat("yyyy-MM-dd").create();	
-		FileWriter writer = new FileWriter("data/customers.json");
-		gson.toJson(allCustomers, writer);
-		writer.flush();
-		writer.close();
-		
+		saveAllCustomers(allCustomers);		
 		System.out.println("Radi kao");
 	}
 	
@@ -86,6 +81,35 @@ public class CustomersController {
 		}
 		return ret;	
 	}
+
+	public void editCustomer(Customer customer) throws IOException {
+		System.out.println(customer.userId);
+		List<Customer> customers = readAllCustomers();
+		for (Customer c : customers) {
+			if (c.userId == customer.userId) {
+				System.out.println("FIRSTNAME: " + customer.getFirstName());
+				c.setFirstName(customer.getFirstName());
+				c.setLastName(customer.getLastName());
+				break;
+			}
+		}
+		
+		saveAllCustomers(customers);
+		System.out.println("Uspesno izmenio i serijalizovao!");
+	}
+		
+	public void saveAllCustomers(List<Customer> allCustomers) throws IOException {
+		
+		Gson gson = new GsonBuilder().setPrettyPrinting().setDateFormat("yyyy-MM-dd").create();	
+		FileWriter writer = new FileWriter("data/customers.json");
+		gson.toJson(allCustomers, writer);
+		writer.flush();
+		writer.close();
+		
+	}
+		
+		
+
 }
 			
 

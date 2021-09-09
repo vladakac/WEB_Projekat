@@ -22,9 +22,7 @@ Vue.component("registration-page", {
 
     <label for="username"><b>Username</b></label>
     <input type="text" placeholder="Enter Username" v-model="username" @keyup="checkUsername()" required>
-	<span v-bind:class="[isUsernameAvailable ? 'notavailable' : 'available']" >{{responseMessage}}</span>
 	
-
     <label for="psw"><b>Password</b></label>
     <input type="password" placeholder="Enter Password" v-model="password" required>
 

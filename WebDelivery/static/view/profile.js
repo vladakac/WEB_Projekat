@@ -2,13 +2,15 @@ Vue.component("profile-view", {
 	
 	data(){
 		return{
+			userId: 0,
 			username: this.$route.params.username,
 			password: '',
 			firstName: '',
 			lastName: '',
 			dateOfBirth: null,
 			gender: '',
-			user: null
+			user: null,
+			isNotEditing: true
 		}
 	},
 	
@@ -18,16 +20,16 @@ Vue.component("profile-view", {
 		<div class="row">		
 		<div class="col s4">
 			
-				<h4 class="left-align"> {{firstName}} {{lastName}} </h4>
+				<h4 class="left-align"> User Profile </h4>
 				<div>
-				<img class="responsive-img circle center-align" width="200" src="images/iodum.png">
+				<img class="responsive-img circle" width="200" src="images/iodum.png">
 				</div>
 				<div>
-		         	<input placeholder="First Name" type="text" class="validate">
-					<input placeholder="Last Name" type="text" class="validate">
+		         	<input placeholder="First Name" type="text" v-model="firstName" class="validate" :disabled = this.isNotEditing>
+					<input placeholder="Last Name" type="text" v-model="lastName"" class="validate"  :disabled = this.isNotEditing>
 				</div>
 				<div>
-		      <form action="#">
+		      <form>
 			<p> Gender: </p>
 		   
 		    <p>
@@ -50,8 +52,13 @@ Vue.component("profile-view", {
 		    </p>
 		  </form>
 
+			<div> 
+			<button class="waves-effect waves-light btn" v-if="isNotEditing == true" v-on:click="editProfile" >Edit Profile</button>
+			<button class="waves-effect waves-light btn" v-if="isNotEditing == false" v-on:click="saveChanges">Save Changes</button>
+			<button class="waves-effect waves-light btn" v-if="isNotEditing == false" v-on:click="cancel" >Cancel</button>			
+			</div>
+					
 		</div>
-		
 		</div>
 		
 	</div>	
@@ -66,9 +73,30 @@ Vue.component("profile-view", {
 		.then(response => {
 			this.firstName = response.data.firstName;
 			this.lastName = response.data.lastName;
-			console.log("log: " + this.firstName + " " + this.lastName)
+			this.userId = response.data.userId;
+			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId)
 	
 		})
+	},
+	
+	methods: {
+		
+		editProfile: function(){
+			this.isNotEditing = false;
+			console.log(this.isNotEditing);
+		},
+		
+		cancel: function(){
+			this.isNotEditing = true;
+		},
+		
+		saveChanges: function(){
+			this.isNotEditing = false;
+			axios
+			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId})
+			
+			this.$router.push('/profile/' + this.username)
+		}
 	}
 	
 
