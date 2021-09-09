@@ -16,8 +16,8 @@ Vue.component("header-view", {
         <li class="active"><a href="#/">Home</a></li>
         <li><a href="#/restaurants">Restaurants</a></li>
         <li v-if="userIsLoggedIn == true && role == 'customer' "><a href="#/contact">Contact</a></li>
-		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/registration">AddUser</a></li>
-		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/viewUsers">ViewUsers</a></li>
+		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/registration">Add User</a></li>
+		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/viewUsers">View Users</a></li>
 
 		
     </ul>
