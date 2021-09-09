@@ -40,7 +40,7 @@ Vue.component("registration-page", {
         <input name="group2" type="radio" v-model="roleReg" value="deliverer" />
         <span>Deliverer</span>
       </label>
-	<label>
+	
 	</div>
 	<br /> 
     <label for="username"><b>Username</b></label>
@@ -84,7 +84,7 @@ Vue.component("registration-page", {
 		<i class="material-icons right">plus</i>
 	</button>
   </div>
-
+	<br />
   <div class="container signin" v-if="isAdmin == false">
     <p>Already have an account? <a href="#/login">Sign in</a>.</p>
   </div>
