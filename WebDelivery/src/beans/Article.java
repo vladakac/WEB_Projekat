@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class Article implements Serializable {
 
-	public Article(int articleId, String name, double price, ArticleType type, String restaurantId, double quantity,
+	public Article(int articleId, String name, double price, String type, String restaurantId, double quantity,
 			String description) {
 		super();
 		this.articleId = articleId;
@@ -24,15 +24,28 @@ public class Article implements Serializable {
 	enum ArticleType {
 		MEAL, DRINK
 	}
-
+	
+	public Article() {
+		
+	}
+	
 	private int articleId;
 	private String name;
 	private double price;
-	private ArticleType type;
+	private String type;
 	private String restaurantId;
 	private double quantity; // g / ml
 	private String description;
+	private boolean flagDeleted;
 	// slika ..
+
+	public boolean isFlagDeleted() {
+		return flagDeleted;
+	}
+
+	public void setFlagDeleted(boolean flagDeleted) {
+		this.flagDeleted = flagDeleted;
+	}
 
 	public int getArticleId() {
 		return articleId;
@@ -58,11 +71,11 @@ public class Article implements Serializable {
 		this.price = price;
 	}
 
-	public ArticleType getType() {
+	public String getType() {
 		return type;
 	}
 
-	public void setType(ArticleType type) {
+	public void setType(String type) {
 		this.type = type;
 	}
 
@@ -89,5 +102,9 @@ public class Article implements Serializable {
 	public void setDescription(String description) {
 		this.description = description;
 	}
-
+	
+	@Override
+	public String toString() {
+		return String.format(articleId + " " + name + " " + price + " " + type + " " + restaurantId + " " + quantity + " " + description);
+	}
 }

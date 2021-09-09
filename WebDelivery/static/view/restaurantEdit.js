@@ -14,7 +14,15 @@ Vue.component("edit-restaurant", {
 			  openTime: '',
 			  closeTime:'',
 			  manager: null,
-			  articles: null
+			  articles: null,
+			  nameArticle: '',
+			  priceArticle: '',
+			  typeArticle: '',
+			  restaurantArticle: '',
+			  quantityArticle: '',
+			  descriptionArticle: '',
+			  imageArticle:  ''
+	
 			  
 		    }
 	},
@@ -25,49 +33,105 @@ Vue.component("edit-restaurant", {
 	<h1>{{this.title}}</h1>
 	
 	<form>
-            <table class="input-table" style="margin-left: 50px;">
-                <tr>
-				<td>Naziv:</td>
-                <td><input type="text" v-model="name" autocomplete="off"></td> 
-                </tr>
-                <td>Tip:</td>
-				<td>
-				<input type="text" v-model="type" autocomplete="off"/>
-				</td>
-                </tr>
-                <tr><td>Adresa: </td>
-                <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+    	<table class="input-table" style="margin-left: 50px;">
+        	<tr>
+			<td>Naziv:</td>
+            <td><input type="text" v-model="name" autocomplete="off"></td> 
+            </tr>
+            <td>Tip:</td>
+			<td>
+			<input type="text" v-model="type" autocomplete="off"/>
+			</td>
+            </tr>
+            <tr><td>Adresa: </td>
+            <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+			<tr>
+			<td>Latitude: </td>
+			<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
+			</tr>
+			<tr>
+			<td>Longitude: </td>
+			<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
+			<tr>
+			<td>Menadzer:</td>
+			<td><select/></td>
+			</tr>
+            <tr><td>Pocetak radnog vremena: </td>
+            <td><input type="time" v-model="openTime"></td>
+            </tr>
+            <tr><td>Kraj radnog vremena: </td>
+            <td><input type="time" v-model="closeTime" ></td>
+            </tr>
+            <tr>
+			<td>Restoran radi 24/7?</td>
+			<td><input type="checkbox" id="radi24">Da</td>
+            </tr>
+            <tr><td>Logo:</td>
+            <td><input type="file"/></td>
+            </tr>
+			<tr><td></td></tr>
+    		<tr><td></td><td> <button v-on:click="updateRestaurant">Azuriraj</button></td> </tr>
+		</table>
+		</br></br>
+			<table style="margin-left: 50px;" v-for="a in articles">
+		
 				<tr>
-				<td>Latitude: </td>
-				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
+				<td></td><td>Artikal:</td>
 				</tr>
 				<tr>
-				<td>Longitude: </td>
-				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
-				<tr>
-				<td>Menadzer:</td>
-				<td><select/></td>
+				<td>Naziv:</td><td>{{a.name}}</td>
 				</tr>
-                <tr><td>Pocetak radnog vremena: </td>
-                <td><input type="time" v-model="openTime"></td>
-                </tr>
-                <tr><td>Kraj radnog vremena: </td>
-                <td><input type="time" v-model="closeTime" ></td>
-                </tr>
-                <tr>
-				<td>Restoran radi 24/7?</td>
-				<td><input type="checkbox" id="radi24">Da</td>
-                </tr>
-                <tr><td>Logo:</td>
-                <td><input type="file"/></td>
-                </tr>
-				<tr><td></td></tr>
-    			<tr><td></td><td> <button v-on:click="updateRestaurant">Azuriraj</button></td> </tr>
-            </table>
-
+				<tr>
+				<td>Cena:</td><td>{{a.price}}</td>
+				<tr>
+				<td>Tip:</td><td>{{a.type}}</td>
+				</tr>
+				<tr>
+				<td>Restoran:</td><td>{{name}}</td>
+				</tr>
+				<tr>
+				<td>Kolicina:</td><td>{{a.quantity}}</td>
+				</tr>
+				<tr>
+				<td>Opis:</td><td>{{a.description}}</td>
+				</tr>
+				<tr><td>Slika:</td><td>Dodati</td>
+				</tr>
+				<tr><td>{{a.articleId}}</td></tr>
+				<tr><td><button v-on:click="DeleteArticle(a.articleId)">Obrisi</button></td></tr>
+				
+		
+			</table>
+			
+		<button v-on:click="addArticle">Dodaj artikal</button>
+		
+		<table>
+		
+			<tr>
+			<td></td><td>Artikal:</td>
+			</tr>
+			<tr>
+			<td>Naziv:</td><td><input type="text" v-model="nameArticle"></td>
+			<tr>
+			<td>Cena:</td><td><input type="text" v-model="priceArticle"></td>
+			<tr>
+			<td>Tip:</td><td><input type="text" v-model="typeArticle"></td>
+			</tr>
+			<tr>
+			<td>Kolicina:</td><td><input type="text" v-model="quantityArticle"></td>
+			</tr>
+			<tr>
+			<td>Opis:</td><td><input type="text" v-model="descriptionArticle"></td>
+			</tr>
+			<tr>
+			<td>Slika:</td><td><input type="file"></td>
+			</tr>
+			
+		
+		</table>
+			
 		</form>
 
-			
 	
 </div>
 	  
@@ -88,14 +152,12 @@ Vue.component("edit-restaurant", {
 				this.latitude = response.data.location.latitude;
 				this.longitude = response.data.location.longitude;
 				this.manager = null;
-				
-				
-				//let openTimeVar = moment(response.data.openTime).format("HH:mm");
 				this.openTime = response.data.openTime;
-				//console.log(openTimeVar);
 				this.closeTime = response.data.closeTime;
-				//this.logo = response.data.image;
 				this.comments = "u izradi";
+				
+				this.articles = response.data.articles;
+				
 				
 				});
 				
@@ -122,10 +184,49 @@ Vue.component("edit-restaurant", {
 			
 			axios
 			.post('/rest/restaurants/update', JSON.stringify(restaurant2)),
-			
-    		//router.push(`/restaurants/`);
 			alert("Restoran azuriran!");
 		},
+		
+		addArticle : function() {
+			
+			let article = {
+				
+				name: this.nameArticle,
+				price: this.priceArticle,
+				type: this.typeArticle,
+				restaurantId: this.$route.query.id,
+				quantity: this.quantityArticle,
+				description: this.descriptionArticle
+								
+			}
+			
+			axios
+			.post('rest/restaurants/addArticle', JSON.stringify(article)),
+			alert("Artikal dodat!");
+			
+		},
+		
+		EditArticle(){
+			window.location.href = "#/edit_restaurant?id=" + this.$route.query.id;
+		},
+		
+		DeleteArticle : function(deleteId) {
+			console.log(deleteId);
+			if (confirm("Da li ste sigurni povodom brisanja artikla?")) {
+				axios
+					.delete("restaurants/deleteArticle/:" + deleteId)
+					
+					.then(response => {
+						if (response.data) {
+							toast("Artikal obrisan!");
+							window.location.href = "#/edit_restaurant?id=" + this.$route.query.id;
+						} else {
+							toast("Greska!");
+						}
+					})
+			}
+		},
+		
 		
 		formCheck : function()
        { 

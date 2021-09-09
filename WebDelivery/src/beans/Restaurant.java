@@ -3,6 +3,7 @@ package beans;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class Restaurant implements Serializable {
 
@@ -149,6 +150,6 @@ public class Restaurant implements Serializable {
 	@Override
 	public String toString() {
 		return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress()
-				+ " " + location.getLatitude() + " " + location.getLongitude());
+				+ " " + location.getLatitude() + " " + location.getLongitude() + "     Artikli: " + articles);
 	}
 }

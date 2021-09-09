@@ -6,16 +6,21 @@ import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.google.gson.Gson;
 import beans.Location;
 import beans.Restaurant;
 import beans.User;
+import beans.Article;
 import beans.Customer;
 
 import com.google.gson.GsonBuilder;
 
 import controllers.LocationController;
 import controllers.RestaurantController;
+import controllers.ArticleController;
 import controllers.CustomersController;
 
 import spark.Request;
@@ -25,6 +30,7 @@ public class SparkMain {
 
 	private static RestaurantController restaurants = new RestaurantController();
 	private static LocationController locations = new LocationController();
+	private static ArticleController articles = new ArticleController();
 	private static Gson g = new Gson();
 	private static CustomersController customersController = new CustomersController();
 
@@ -93,6 +99,40 @@ public class SparkMain {
 			res.type("application/json");
 			try {
 				restaurants.deleteRestaurant(req.params("id"));
+				return true;
+			} catch (Exception e) {
+				e.printStackTrace();
+				return false;
+			}
+		});
+		
+		post("rest/restaurants/addArticle", (req, res) -> {
+			res.type("application/json");
+			Article a = g.fromJson(req.body(), Article.class);
+			System.out.println(req.body());
+			articles.addArticle(a);
+			// IMA NORMALAN ID
+			
+			
+			//NEMA VISE
+			Restaurant r = restaurants.getRestaurantById(a.getRestaurantId());
+			if(r.getArticles() == null) {
+				ArrayList<Article> newArticleList = new ArrayList<Article>();
+				newArticleList.add(a);
+				r.setArticles(newArticleList);
+			} else {
+				r.getArticles().add(a);
+				System.out.println(a);
+			}
+			restaurants.updateRestaurant(r);
+			return "Article added sucessfully";
+		});
+		
+		delete("restaurants/deleteArticle/:id", (req, res) -> {
+			res.type("application/json");
+			try {
+				articles.deleteArticle(req.params("id"));
+				System.out.println(req.params("id"));
 				return true;
 			} catch (Exception e) {
 				e.printStackTrace();
