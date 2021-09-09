@@ -10,7 +10,8 @@ Vue.component("profile-view", {
 			dateOfBirth: null,
 			gender: '',
 			user: null,
-			isNotEditing: true
+			isNotEditing: true,
+			role: ""
 		}
 	},
 	
@@ -74,6 +75,7 @@ Vue.component("profile-view", {
 			this.firstName = response.data.firstName;
 			this.lastName = response.data.lastName;
 			this.userId = response.data.userId;
+			this.role = response.data.role;
 			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId)
 	
 		})
@@ -92,8 +94,9 @@ Vue.component("profile-view", {
 		
 		saveChanges: function(){
 			this.isNotEditing = false;
+			console.log("Before editing: " + this.firstName + " " + this.lastName + " " + this.role)
 			axios
-			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId})
+			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId}, {params: {role:this.role}})
 			
 			this.$router.push('/profile/' + this.username)
 		}

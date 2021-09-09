@@ -86,10 +86,26 @@ public class SparkMain {
 		post("/profile/update", (req, res)-> {
 			String strReq = req.body();
 			Gson gsonReg = new GsonBuilder().create();
+			String role = req.queryParams("role");
 			
-			Customer customer = gsonReg.fromJson(strReq, Customer.class);
-			System.out.println(customer.getFirstName());
-			customersController.editCustomer(customer);
+			
+			if(role.equals("customer")) {
+				Customer customer = gsonReg.fromJson(strReq, Customer.class);
+				System.out.println("ID:" + customer.userId);
+				customersController.editCustomer(customer);
+			}
+			else if (role.equals("deliverer")) {
+				
+			}
+			else if (role.equals("manager")){
+				
+			}
+			else {
+				
+			}
+			
+			
+			
 			
 			return true;
 			

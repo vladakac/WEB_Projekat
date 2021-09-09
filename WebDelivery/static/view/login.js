@@ -31,8 +31,7 @@ Vue.component("login-page", {
 		login : function(){
 			
 			axios
-              .post('/login',{},{params:{username:this.username,password:this.password}}
-              )
+              .post('/login',{},{params:{username:this.username,password:this.password}})
               .then(function(response){
                 
                 if(JSON.parse(JSON.stringify(response.data))[0]===" "){
