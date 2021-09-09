@@ -15,6 +15,7 @@ import beans.Restaurant;
 import beans.User;
 import beans.Article;
 import beans.Customer;
+import beans.Image;
 
 import com.google.gson.GsonBuilder;
 
@@ -22,7 +23,7 @@ import controllers.LocationController;
 import controllers.RestaurantController;
 import controllers.ArticleController;
 import controllers.CustomersController;
-
+import controllers.ImageController;
 import spark.Request;
 import spark.Session;
 
@@ -33,6 +34,7 @@ public class SparkMain {
 	private static ArticleController articles = new ArticleController();
 	private static Gson g = new Gson();
 	private static CustomersController customersController = new CustomersController();
+	private static ImageController images = new ImageController();
 
 	public static void main(String[] args) throws Exception {
 		port(8081);
@@ -71,16 +73,31 @@ public class SparkMain {
 			}
 			
 		});
+		
+		
+		
+//		get("/images/getById/:id", (req, res) -> {
+//			try {
+//				res.type("application/json");
+//				System.out.println(g.toJson(images.getImageById(req.params("id"))));
+//				return g.toJson(images.getImageById(req.params("id")));
+//			} catch (Exception e) {
+//				e.printStackTrace();
+//				return "";
+//			}
+//			
+//		});
 
 		post("rest/restaurants/add", (req, res) -> {
 			res.type("application/json");
 			Restaurant r = g.fromJson(req.body(), Restaurant.class);
 			Location l = g.fromJson(req.body(), Location.class);
+			//Image i = g.fromJson(req.body(), Image.class);
 			System.out.println(req.body());
-			System.out.println(l.toString());
 			r.setLocation(l);
-			//System.out.println(r);
+			//r.setImageId(Integer.toString(i.getImageId()));
 			restaurants.addRestaurant(r);
+			//images.addImage(i);
 			return "Restaurant added sucessfully";
 		});
 		
@@ -117,7 +134,7 @@ public class SparkMain {
 		post("rest/restaurants/addArticle", (req, res) -> {
 			res.type("application/json");
 			Article a = g.fromJson(req.body(), Article.class);
-			System.out.println(req.body());
+			System.out.println("artikal dodat");
 			articles.addArticle(a);
 			return "Article added sucessfully";
 		});

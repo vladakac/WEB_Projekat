@@ -7,11 +7,11 @@ Vue.component("restaurant-info", {
 			  type: '',
 			  address: '',
 			  grade: '',
-			  logo: '',
+			  logo: "",
 			  manager: null,
 			  status: '',
 			  comments: {},
-			  Articles: {},
+			  articles: {},
 			  
 		    }
 	},
@@ -22,7 +22,10 @@ Vue.component("restaurant-info", {
 	<h1>{{this.name}}</h1>
 	
 	<form>
-            <table class="input-table" style="margin-left: 50px;">
+		<div>
+			<img v-bind:src="logo" width="30%" height="30%">
+        </div>
+           <table class="input-table" style="margin-left: 50px;">
                 <tr>
 				<td>Naziv:</td>
                 <td><input type="text" v-model="name" autocomplete="off"></td> 
@@ -39,11 +42,26 @@ Vue.component("restaurant-info", {
 				<td><button v-on:click="EditRestaurant">Izmeni restoran</button></td>
 				<td><button v-on:click="DeleteRestaurant">Obrisi restoran</button></td>
 				</tr>
-				
-				</br>
-				<p>Dodati ocene i komentare</p>
-				
-            </table>
+          </table>
+		</br></br>
+		<div v-for="a in articles">
+			<table style="margin-left: 50px;" v-if="!a.flagDeleted">
+				<tr>
+				<td></td><td><img :src="a.articleImageId" width="5%"></td>
+				</tr>
+				<tr>
+				<td>Naziv:</td><td>{{a.name}}</td>
+				</tr>
+				<tr>
+				<td>Cena:</td><td>{{a.price}}</td>
+				</tr>
+				<tr>
+				<td>Opis:</td><td>{{a.description}}</td>
+				</tr>
+			</table>
+		</div>
+		</br></br>
+		<p>Dodati ocene i komentare>
 		</form>
 </div>
 	  
@@ -51,6 +69,8 @@ Vue.component("restaurant-info", {
 	, 
 	
 	mounted () {
+		
+		
 		
 		axios
 			.get("/restaurants/restaurant_info/" + this.$route.query.id)
@@ -61,8 +81,9 @@ Vue.component("restaurant-info", {
 				this.status = "u izradi";
 				this.grade = "u izradi";
 				this.address = response.data.location.address;
-				//this.logo = response.data.image;
 				this.comments = "u izradi";
+				this.logo = response.data.imageId;
+				this.articles = response.data.articles;
 				
 				});
 				

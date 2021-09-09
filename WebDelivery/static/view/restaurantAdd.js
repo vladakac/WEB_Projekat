@@ -14,9 +14,12 @@ Vue.component("add-restaurant", {
 				country: '',
 				longitude: '',
 				latitude: '',
-				image: '',
+				images: [],
 				openTime: '',
 				closeTime:'',
+				imageToSend: '',
+				restaurantId: '',
+				
 				
 				
 			  
@@ -76,7 +79,7 @@ Vue.component("add-restaurant", {
                 <td><input type="time" v-model="closeTime" ></td>
                 </tr>
                 <tr><td>Logo:</td>
-                <td><input type="file"/></td>
+                <td><input type="file" @change="addImage"/></td>
                 </tr>
 				<tr><td></td></tr>
     			<tr><td></td><td> <button v-on:click="addRestaurant">Dodaj</button></td> </tr>
@@ -106,7 +109,7 @@ Vue.component("add-restaurant", {
 				country: this.country,
 				latitude: this.latitude,
 				longitude: this.longitude,
-				
+				imageId: this.imageToSend
 				
 			}
 			
@@ -117,11 +120,25 @@ Vue.component("add-restaurant", {
 			alert("Restoran uspesno dodat!");
 		},
 		
+		addImage(e) 
+        {
+            const file = e.target.files[0];
+            this.createBase64Image(file);
+            //this.images.push(URL.createObjectURL(file));
+        },
+        createBase64Image(file){
+            const reader= new FileReader();
+           
+            reader.onload = (e) =>{
+            	let img = e.target.result;
+                this.imageToSend = img;
+            }
+            reader.readAsDataURL(file);
+        },
+		
 		formCheck : function()
        { 
 	       
-			
-
            let flag = true;
            if (this.restaurant.name=='') {
         	   alert("Nista popunili sve!");

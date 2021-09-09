@@ -30,7 +30,7 @@ public class RestaurantController {
 		List<Restaurant> allRestaurants = readAllRestaurants();
 		Restaurant restaurantToWrite = new Restaurant(allRestaurants.size() + 1, restaurant.getName(),
 				restaurant.getType(), "", new Location(restaurant.getLocation().getAddress(), restaurant.getLocation().getCity(), restaurant.getLocation().getPostalCode(), restaurant.getLocation().getCountry(), restaurant.getLocation().getLatitude(),
-				restaurant.getLocation().getLongitude()), restaurant.getOpenTime(), restaurant.getCloseTime());
+				restaurant.getLocation().getLongitude()), restaurant.getOpenTime(), restaurant.getCloseTime(), restaurant.getImageId());
 		allRestaurants.add(restaurantToWrite);
 
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();

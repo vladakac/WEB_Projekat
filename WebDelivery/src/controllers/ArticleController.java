@@ -27,7 +27,7 @@ public class ArticleController {
 
 		List<Article> allArticles = readAllArticles();
 		Article articleToWrite = new Article(allArticles.size() + 1, article.getName(), article.getPrice(),
-				article.getType(), article.getRestaurantId(), article.getQuantity(), article.getDescription());
+				article.getType(), article.getRestaurantId(), article.getQuantity(), article.getDescription(), article.getImageId());
 		allArticles.add(articleToWrite);
 		
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();

@@ -13,7 +13,7 @@ Vue.component("edit-restaurant", {
 			  country: '',
 			  longitude: '',
 			  latitude: '',
-			  logo: '',
+			  logo: "",
 			  openTime: '',
 			  closeTime:'',
 			  manager: null,
@@ -24,7 +24,9 @@ Vue.component("edit-restaurant", {
 			  restaurantArticle: '',
 			  quantityArticle: '',
 			  descriptionArticle: '',
-			  imageArticle:  null
+			  articleImageToSend: '',
+			  restaurantImageToSend: ''
+			  
 	
 			  
 		    }
@@ -36,6 +38,9 @@ Vue.component("edit-restaurant", {
 	<h1>{{this.title}}</h1>
 	
 	<form>
+			<div>
+            	<img v-bind:src="logo" width="30%" height="30%">
+            </div>
 	    	<table class="input-table" style="margin-left: 50px;">
 	        	<tr>
 				<td>Naziv:</td>
@@ -74,22 +79,41 @@ Vue.component("edit-restaurant", {
 	            <tr><td>Kraj radnog vremena: </td>
 	            <td><input type="time" v-model="closeTime" ></td>
 	            </tr>
-	            <tr>
-				<td>Restoran radi 24/7?</td>
-				<td><input type="checkbox" id="radi24">Da</td>
-	            </tr>
 	            <tr><td>Logo:</td>
-	            <td><input type="file"/></td>
+	            <td><input type="file" @change="addImageRestaurant"/></td>
 	            </tr>
 				<tr><td></td></tr>
 	    		<tr><td></td><td> <button v-on:click="updateRestaurant">Azuriraj</button></td> </tr>
 			</table>
+			</br></br>
+			<table style="margin-left: 50px;" >
+				<tr>
+				<td></td><td>Dodaj artikal:</td>
+				</tr>
+				<tr>
+				<td>Naziv:</td><td><input type="text" v-model="nameArticle"></td>
+				<tr>
+				<td>Cena:</td><td><input type="text" v-model="priceArticle"></td>
+				<tr>
+				<td>Tip:</td><td><input type="text" v-model="typeArticle"></td>
+				</tr>
+				<tr>
+				<td>Kolicina:</td><td><input type="text" v-model="quantityArticle"></td>
+				</tr>
+				<tr>
+				<td>Opis:</td><td><input type="text" v-model="descriptionArticle"></td>
+				</tr>
+				<tr>
+				<td>Slika:</td><td><input type="file" @change="addImageArticle"/></td>
+				</tr>
+				<tr><td></td><td><button v-on:click="addArticle">Dodaj artikal</button></td></tr>
+			</table>
 			
 		</br></br>
-		
-			<table style="margin-left: 50px;" v-for="a in articles" v-if="!a.flagDeleted">
+		<div v-for="a in articles">
+			<table style="margin-left: 50px;" v-if="!a.flagDeleted">
 				<tr>
-				<td></td><td>Artikal:</td>
+				<td>Artikal:</td><td><img :src="a.articleImageId" width="5%"></td>
 				</tr>
 				<tr>
 				<td>Naziv:</td><td>{{a.name}}</td>
@@ -109,37 +133,13 @@ Vue.component("edit-restaurant", {
 				<tr>
 				<td>Opis:</td><td>{{a.description}}</td>
 				</tr>
-				<tr><td>Slika:</td><td>Dodati</td>
-				</tr>
-				<tr><td>{{a.articleId}}</td></tr>
 				<tr>
 				<td><button v-on:click="DeleteArticle(a.articleId)">Obrisi</button></td>
 				<td><button v-on:click="EditArticle" disabled="true">Izmeni</button></td>
 				</tr>
 			</table>
-
-			<table>
-				<tr>
-				<td></td><td>Artikal:</td>
-				</tr>
-				<tr>
-				<td>Naziv:</td><td><input type="text" v-model="nameArticle"></td>
-				<tr>
-				<td>Cena:</td><td><input type="text" v-model="priceArticle"></td>
-				<tr>
-				<td>Tip:</td><td><input type="text" v-model="typeArticle"></td>
-				</tr>
-				<tr>
-				<td>Kolicina:</td><td><input type="text" v-model="quantityArticle"></td>
-				</tr>
-				<tr>
-				<td>Opis:</td><td><input type="text" v-model="descriptionArticle"></td>
-				</tr>
-				<tr>
-				<!--<td>Slika:</td><td><input type="file" @change="onFileSelected"></td>-->
-				</tr>
-				<tr><td><button v-on:click="addArticle">Dodaj artikal</button></td></tr>
-			</table>
+		</div>
+			
 			
 		</form>
 	
@@ -168,8 +168,10 @@ Vue.component("edit-restaurant", {
 				this.openTime = response.data.openTime;
 				this.closeTime = response.data.closeTime;
 				this.comments = "u izradi";
-				
 				this.articles = response.data.articles;
+				this.logo = response.data.imageId;
+				//this.imagesArticle = respose.data.articles.imageId;
+				
 				
 				
 				});
@@ -194,7 +196,9 @@ Vue.component("edit-restaurant", {
 				postalCode: this.postalCode,
 				country: this.country,
 				latitude: this.latitude,
-				longitude: this.longitude
+				longitude: this.longitude,
+				imageId: this.restaurantImageToSend
+				
 				
 			}
 			
@@ -212,13 +216,59 @@ Vue.component("edit-restaurant", {
 				type: this.typeArticle,
 				restaurantId: this.$route.query.id,
 				quantity: this.quantityArticle,
-				description: this.descriptionArticle
+				description: this.descriptionArticle,
+				articleImageId: this.articleImageToSend
 								
 			}
 			
 			axios
 			.post('rest/restaurants/addArticle', JSON.stringify(article)),
 			alert("Artikal dodat!");
+			
+		},
+		
+		addImageArticle(e) 
+        {
+            const file = e.target.files[0];
+            this.createBase64ImageArticle(file);
+            //this.images.push(URL.createObjectURL(file));
+        },
+        createBase64ImageArticle(file){
+            const reader= new FileReader();
+           
+            reader.onload = (e) =>{
+            	let img = e.target.result;
+                this.articleImageToSend = img;
+            }
+            reader.readAsDataURL(file);
+        },
+
+		addImageRestaurant(e) 
+        {
+            const file = e.target.files[0];
+            this.createBase64ImageRestaurant(file);
+            //this.images.push(URL.createObjectURL(file));
+        },
+        createBase64ImageRestaurant(file){
+            const reader= new FileReader();
+           
+            reader.onload = (e) =>{
+            	let img = e.target.result;
+                this.restaurantImageToSend = img;
+            }
+            reader.readAsDataURL(file);
+        },
+		
+		
+		
+		LoadArticle : function(restaurant){
+			
+			nameArticle: restaurant.article.name;
+			priceArticle: restaurant.article.price;
+			typeArticle: restaurant.article.type;
+			quantityArticle: restaurant.article.quantity;
+			descriptionArticle: restaurant.article.description
+			console.log("Ucitan aritkal" + restaurant.article.name)
 			
 		},
 		
@@ -230,7 +280,8 @@ Vue.component("edit-restaurant", {
 				price: this.priceArticle,
 				type: this.typeArticle,
 				quantity: this.quantityArticle,
-				description: this.descriptionArticle
+				description: this.descriptionArticle,
+				articleImageId: this.articleImageToSend
 			}
 			
 			axios
