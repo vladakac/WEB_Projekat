@@ -81,7 +81,7 @@ public class Location {
 	}
 	@Override
     public String toString() {
-        return String.format(address + " " + latitude + " " + longitude);
+        return String.format(address + " " + city + " " + postalCode + " " + country + latitude + " " + longitude);
     }
 	
 }

@@ -8,6 +8,9 @@ Vue.component("edit-restaurant", {
 			  name: '',
 			  type: '',
 			  address: '',
+			  city: '',
+			  postalCode: '',
+			  country: '',
 			  longitude: '',
 			  latitude: '',
 			  logo: '',
@@ -45,7 +48,16 @@ Vue.component("edit-restaurant", {
 	            </tr>
 	            <tr><td>Adresa: </td>
 	            <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
+				</tr>
+				<tr><td>Grad: </td>
+                <td><input type="text" id="city" v-model="city" autocomplete="off"></td>
 				<tr>
+				<tr><td>Postanski broj: </td>
+                <td><input type="text" id="postalCode" v-model="postalCode" autocomplete="off"></td>
+				<tr>
+				<tr><td>Drzava: </td>
+                <td><input type="text" id="country" v-model="country" autocomplete="off"></td>
+				</tr>
 				<td>Latitude: </td>
 				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
 				</tr>
@@ -84,6 +96,7 @@ Vue.component("edit-restaurant", {
 				</tr>
 				<tr>
 				<td>Cena:</td><td>{{a.price}}</td>
+				</tr>
 				<tr>
 				<td>Tip:</td><td>{{a.type}}</td>
 				</tr>
@@ -146,6 +159,9 @@ Vue.component("edit-restaurant", {
 				this.name = response.data.name;
 				this.type = response.data.type;
 				this.address = response.data.location.address;
+				this.city = response.data.location.city;
+				this.postalCode = response.data.location.postalCode;
+				this.country = response.data.location.country;
 				this.latitude = response.data.location.latitude;
 				this.longitude = response.data.location.longitude;
 				this.manager = null;
@@ -174,6 +190,9 @@ Vue.component("edit-restaurant", {
 				openTime: this.openTime,
 				closeTime: this.closeTime,
 				address: this.address,
+				city: this.city,
+				postalCode: this.postalCode,
+				country: this.country,
 				latitude: this.latitude,
 				longitude: this.longitude
 				

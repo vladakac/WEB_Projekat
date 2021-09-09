@@ -88,6 +88,8 @@ public class SparkMain {
 			res.type("application/json");
 			Restaurant r = g.fromJson(req.body(), Restaurant.class);
 			Location l = g.fromJson(req.body(), Location.class);
+			System.out.println(req.body());
+			System.out.println(l);
 			r.setLocation(l);
 			restaurants.updateRestaurant(r);
 			return "Restaurant updated sucessfully";

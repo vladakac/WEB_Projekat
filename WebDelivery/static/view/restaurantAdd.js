@@ -57,6 +57,7 @@ Vue.component("add-restaurant", {
 				<tr>
 				<tr><td>Drzava: </td>
                 <td><input type="text" id="country" v-model="country" autocomplete="off"></td>
+				</tr>
 				<tr>
 				<td>Latitude: </td>
 				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
@@ -73,10 +74,6 @@ Vue.component("add-restaurant", {
                 </tr>
                 <tr><td>Kraj radnog vremena: </td>
                 <td><input type="time" v-model="closeTime" ></td>
-                </tr>
-                <tr>
-				<td>Restoran radi 24/7?</td>
-				<td><input type="checkbox" id="radi24">Da</td>
                 </tr>
                 <tr><td>Logo:</td>
                 <td><input type="file"/></td>

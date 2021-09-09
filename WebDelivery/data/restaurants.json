@@ -3,36 +3,24 @@
     "restaurantId": 1,
     "name": "Proba2",
     "type": "Italijanski",
-    "articles": [],
     "status": "Otvoren",
     "location": {
       "latitude": "12.4",
       "longitude": "44.2",
-      "address": "Tamo negde 3"
+      "address": "Tamo negde 3",
+      "city": "Novi Sad",
+      "postalCode": "21000",
+      "country": "Srbija"
     },
     "openTime": "08:00",
     "closeTime": "22:00",
     "flagDeleted": false
   },
   {
-    "restaurantId": 2,
-    "name": "A pajsad",
-    "type": "Grill",
-    "status": "Zatvoren",
-    "location": {
-      "latitude": "16",
-      "longitude": "45",
-      "address": "Hola hola 123"
-    },
-    "openTime": "05:00",
-    "closeTime": "12:00",
-    "flagDeleted": false
-  },
-  {
     "restaurantId": 3,
     "name": "Restoran3",
     "type": "Italian",
-    "status": "",
+    "status": "Otvoren",
     "location": {
       "latitude": "12",
       "longitude": "14",
@@ -43,6 +31,22 @@
     },
     "openTime": "08:00",
     "closeTime": "22:00",
+    "flagDeleted": false
+  },
+  {
+    "restaurantId": 2,
+    "name": "A pajsad",
+    "type": "Grill",
+    "location": {
+      "latitude": "12.5",
+      "longitude": "15",
+      "address": "Nidje 12",
+      "city": "Beograd",
+      "postalCode": "11000",
+      "country": "Srbija"
+    },
+    "openTime": "05:00",
+    "closeTime": "12:00",
     "flagDeleted": false
   }
 ]
