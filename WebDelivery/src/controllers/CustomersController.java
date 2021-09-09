@@ -76,5 +76,16 @@ public class CustomersController {
 		}
 		return ret;		
 	}
-
+	
+	public Customer findCustomer(String username) throws FileNotFoundException {
+		Customer ret = new Customer();
+		for (Customer customer : readAllCustomers()) {
+			if (customer.username.equals(username)){ //pronasao je korisnika				
+				ret = customer;
+			}				
+		}
+		return ret;	
+	}
 }
+			
+

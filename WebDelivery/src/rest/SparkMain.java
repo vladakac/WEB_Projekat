@@ -12,6 +12,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
 import beans.Customer;
+import beans.User;
 import controllers.CustomersController;
 import spark.Request;
 import spark.Session;
@@ -63,8 +64,30 @@ public class SparkMain {
 			else {
 				response.add(" ");
 			}
-			
+				
 			return g.toJson(response);
+					
 		});
+		
+		get("/findUser", (req, res) -> {
+
+			String username = req.queryParams("username");
+			String role = req.queryParams("role");
+			User user = new User();
+			
+			if(role.equals("customer")) {
+				user = customersController.findCustomer(username);
+			}
+			
+			System.out.println("Nasao: " + user.getFirstName() + " " + user.getLastName());
+			return g.toJson(user);
+		});
+		
+		/* get("/profile/:username", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(customersController.findCustomer(req.params("username")));
+		});	
+		*/	
+	
 	}
 }

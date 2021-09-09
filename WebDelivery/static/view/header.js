@@ -23,7 +23,8 @@ Vue.component("header-view", {
     </ul>
 	<ul id="nav-mobile" class="right hide-on-med-and-down">
 		<li v-if="userIsLoggedIn != true"> <a href="#/login" right>Login</a></li>		
-		<li v-if="userIsLoggedIn != true"> <a class="waves-effect waves-light btn" v-on:click="registerForm" >Register</a></li>		
+		<li v-if="userIsLoggedIn != true"> <a class="waves-effect waves-light btn" v-on:click="registerForm" >Register</a></li>	
+		<li v-if="userIsLoggedIn == true"> <a v-on:click="showProfile(username)" right>Profile</a></li>	
 		<li v-if="userIsLoggedIn == true"> <a v-on:click="logout" right>Log Out</a></li>
 	</ul>
 </div>
@@ -39,6 +40,8 @@ Vue.component("header-view", {
 		console.log('Username: ' + this.username);
 		if (this.role != null){
 			this.userIsLoggedIn = true;
+		} else {
+			this.userIsLoggedIn = false;
 		}
 		
 	},
@@ -54,6 +57,10 @@ Vue.component("header-view", {
 			localStorage.removeItem("username");
 			localStorage.removeItem("role");
 			router.replace({ path: '/' });	
+		},
+		
+		showProfile : function (username) {	
+			router.replace({ path: "/profile/" + username  });
 		} 
 	}
 });

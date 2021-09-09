@@ -7,10 +7,10 @@
     "userId": 1,
     "username": "iodum",
     "password": "test123",
-    "firstName": "",
-    "lastName": "",
+    "firstName": "Dejan",
+    "lastName": "Bjelic",
     "gender": "N/A",
-    "role": "admin"
+    "role": "customer"
   },
   {
     "ordersOfCustomer": [],
