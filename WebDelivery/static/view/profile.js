@@ -21,7 +21,7 @@ Vue.component("profile-view", {
 		<div class="row">		
 		<div class="col s4">
 			
-				<h4 class="left-align"> User Profile </h4>
+				<h4 class="left-align roleText"> {{role}} </h4>
 				<div>
 				<img class="responsive-img circle" width="200" src="images/iodum.png">
 				</div>
