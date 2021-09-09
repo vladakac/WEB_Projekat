@@ -25,7 +25,7 @@ public class ManagersController {
 	public void addManager(Manager manager) throws JsonIOException, IOException {
 		
 		List<Manager> allManagers = readAllManagers();
-		Manager managerToWrite = new Manager(allManagers.size()+1, manager.username, manager.password, manager.firstName, manager.lastName, "N/A", null, "manager", manager.restaurantId);	
+		Manager managerToWrite = new Manager(allManagers.size()+1, manager.username, manager.password, manager.firstName, manager.lastName, manager.gender, null, "manager", manager.restaurantId);	
 		allManagers.add(managerToWrite);		
 		
 		saveAllManagers(allManagers);		

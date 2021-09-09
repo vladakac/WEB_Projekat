@@ -26,7 +26,7 @@ public class DeliverersController {
 public void addDeliverer(Deliverer deliverer) throws JsonIOException, IOException {
 		
 		List<Deliverer> allDeliverers = readAllDeliverers();
-		Deliverer delivererToWrite = new Deliverer(allDeliverers.size()+1, deliverer.username, deliverer.password, deliverer.firstName, deliverer.lastName, "N/A", null, "deliverer", deliverer.ordersToDeliver);	
+		Deliverer delivererToWrite = new Deliverer(allDeliverers.size()+1, deliverer.username, deliverer.password, deliverer.firstName, deliverer.lastName, deliverer.gender, null, "deliverer", deliverer.ordersToDeliver);	
 		allDeliverers.add(delivererToWrite);		
 		
 		saveAllDeliverers(allDeliverers);		

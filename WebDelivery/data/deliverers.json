@@ -8,5 +8,14 @@
     "lastName": "Fry",
     "gender": "Male",
     "role": "deliverer"
+  },
+  {
+    "userId": 2,
+    "username": "TestDeliverer",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "gender": "N/A",
+    "role": "deliverer"
   }
 ]

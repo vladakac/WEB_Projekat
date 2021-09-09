@@ -63,5 +63,18 @@
     "lastName": "",
     "gender": "N/A",
     "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 6,
+    "username": "Comika",
+    "password": "test123",
+    "firstName": "Milica",
+    "lastName": "Vujanic",
+    "gender": "Female",
+    "role": "customer"
   }
 ]

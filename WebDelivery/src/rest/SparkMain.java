@@ -43,10 +43,22 @@ public class SparkMain {
 		post("/register", (req, res)-> {
 			String strReq = req.body();
 			Gson gsonReg = new GsonBuilder().create();
+			User user = gsonReg.fromJson(strReq, User.class);
 			
-			Customer customer = gsonReg.fromJson(strReq, Customer.class);
-			customersController.addCustomer(customer);
-			
+			if(user.role.equals("customer")){
+				Customer customer = gsonReg.fromJson(strReq, Customer.class);
+				customersController.addCustomer(customer);
+			}
+			else if (user.role.equals("manager")) {
+				Manager manager = gsonReg.fromJson(strReq, Manager.class);
+				managersController.addManager(manager);
+			}
+			else
+			{
+				Deliverer deliverer = gsonReg.fromJson(strReq, Deliverer.class);
+				deliverersController.addDeliverer(deliverer);
+			}
+						
 			return true;
 			
 		});
