@@ -56,7 +56,8 @@ Vue.component("header-view", {
 			this.userIsLoggedIn = false;
 			localStorage.removeItem("username");
 			localStorage.removeItem("role");
-			router.replace({ path: '/' });	
+			router.replace({ path: '/' });
+			window.location.reload();	
 		},
 		
 		showProfile : function (username) {	

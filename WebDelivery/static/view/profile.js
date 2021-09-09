@@ -30,28 +30,22 @@ Vue.component("profile-view", {
 					<input placeholder="Last Name" type="text" v-model="lastName"" class="validate"  :disabled = this.isNotEditing>
 				</div>
 				<div>
-		      <form>
+		      
 			<p> Gender: </p>
-		   
-		    <p>
-		      <label>
-		        <input name="group1" type="radio" checked />
-		        <span>Male</span>
-		      </label>
-		    </p>
-		    <p>
-		      <label>
-		        <input name="group1" type="radio" />
-		        <span>Female</span>
-		      </label>
-		    </p>
-		    <p>
-		      <label>
-		        <input class="with-gap" name="group1" type="radio"  />
-		        <span>Other</span>
-		      </label>
-		    </p>
-		  </form>
+			<tr>
+		   	<td>
+				<input type="radio" id="male" name="gender" v-bind:checked="gender=='Male'" style="width:70px;">
+				<span for="male" style="width:70px;">Male</span>
+				</td>
+				<td>
+				<input type="radio" id="female" name="gender" v-bind:checked="gender=='Female'"   style="width:70px;">
+				<span for="female"  style="width:80px;">Female</span>
+				</td>
+				<td>
+				<input type="radio" id="other" name="gender" v-bind:checked="gender=='Other'"  style="width:70px;">
+				<span for="other"  style="width:70px;">Other</span>
+				</td>
+			</tr>
 
 			<div> 
 			<button class="waves-effect waves-light btn" v-if="isNotEditing == true" v-on:click="editProfile" >Edit Profile</button>
@@ -76,7 +70,8 @@ Vue.component("profile-view", {
 			this.lastName = response.data.lastName;
 			this.userId = response.data.userId;
 			this.role = response.data.role;
-			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId)
+			this.gender = response.data.gender;
+			console.log("log: " + this.firstName + " " + this.lastName + " " + this.userId + " " + this.gender)
 	
 		})
 	},
@@ -99,6 +94,7 @@ Vue.component("profile-view", {
 			.post("/profile/update", {firstName:this.firstName, lastName:this.lastName, userId:this.userId}, {params: {role:this.role}})
 			
 			this.$router.push('/profile/' + this.username)
+			window.location.reload();	
 		}
 	}
 	

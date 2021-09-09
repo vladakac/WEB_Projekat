@@ -27,7 +27,7 @@ public class CustomersController {
 	public void addCustomer(Customer customer) throws JsonIOException, IOException {
 		
 		List<Customer> allCustomers = readAllCustomers();
-		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, "", "", "N/A", null, "customer");	
+		Customer customerToWrite = new Customer(allCustomers.size()+1, customer.username, customer.password, customer.getFirstName(), customer.getLastName(), "N/A", null, "customer");	
 		allCustomers.add(customerToWrite);		
 		
 		saveAllCustomers(allCustomers);		

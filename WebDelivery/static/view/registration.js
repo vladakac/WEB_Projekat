@@ -4,6 +4,8 @@ Vue.component("registration-page", {
 		return {			
 			username: '',
 			password: '',
+			firstName: '',
+			lastName: '',
 			repeatPassword: '',
 			isUsernameAvailable: false,
 			responseMessage: ''
@@ -28,6 +30,12 @@ Vue.component("registration-page", {
 
     <label for="psw-repeat"><b>Repeat Password</b></label>
     <input type="password" placeholder="Repeat Password" v-model="repeatPassword" required>
+
+	<label for="firstName"><b>First Name</b></label>
+    <input type="text" placeholder="Enter First Name" v-model="firstName"" >
+
+	<label for="lastName"><b>Username</b></label>
+    <input type="text" placeholder="Enter Last Name" v-model="lastName"" >
     <hr>
 
     <button class="waves-effect waves-light btn">Sign Up
@@ -56,11 +64,13 @@ Vue.component("registration-page", {
 			}
 			else {
 				axios
-				.post('/register',{username:this.username, password:this.password})
+				.post('/register',{username:this.username, password:this.password, firstName:this.firstName, lastName:this.lastName})
 				const data = {
 					username: this.username,
 					password: this.password,
-					repeatPassword: this.repeatPassword
+					repeatPassword: this.repeatPassword,
+					firstName: this.firstName,
+					lastName: this.lastName
 				}
 				console.log(data)
 				this.$router.push('/login')
