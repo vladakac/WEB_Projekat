@@ -2,30 +2,73 @@ package beans;
 
 public class Location {
 
-	public Location(double latitude, double longitude, String address) {
+	public Location(String address, String city, String postalCode, String country, String latitude, String longitude) {
 		super();
 		this.latitude = latitude;
 		this.longitude = longitude;
 		this.address = address;
+		this.city = city;
+		this.postalCode = postalCode;
+		this.country = country;
 	}
 	
-	private double latitude; // geo sirina
-	private double longitude; // geo duzina
+	public Location(){
+		
+	}
+	
+	private String latitude; // geo sirina
+	private String longitude; // geo duzina
 	private String address; // format <ulica i broj, mesto/grad, poštanski broj> srediti posle
+	private String city;
+	private String postalCode;
+	
+	public String getCity() {
+		return city;
+	}
 
-	public double getLatitude() {
+	public void setCity(String city) {
+		this.city = city;
+	}
+
+	public String getPostalCode() {
+		return postalCode;
+	}
+
+	public void setPostalCode(String postalCode) {
+		this.postalCode = postalCode;
+	}
+
+	public String getCountry() {
+		return country;
+	}
+
+	public void setCountry(String country) {
+		this.country = country;
+	}
+
+	private String country;
+	
+//	public int getLocationId() {
+//		return locationId;
+//	}
+//
+//	public void setLocationId(int locationId) {
+//		this.locationId = locationId;
+//	}
+	
+	public String getLatitude() {
 		return latitude;
 	}
 
-	public void setLatitude(double latitude) {
+	public void setLatitude(String latitude) {
 		this.latitude = latitude;
 	}
 
-	public double getLongitude() {
+	public String getLongitude() {
 		return longitude;
 	}
 
-	public void setLongitude(double longitude) {
+	public void setLongitude(String longitude) {
 		this.longitude = longitude;
 	}
 
@@ -36,5 +79,9 @@ public class Location {
 	public void setAddress(String address) {
 		this.address = address;
 	}
+	@Override
+    public String toString() {
+        return String.format(address + " " + city + " " + postalCode + " " + country + latitude + " " + longitude);
+    }
 	
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "restaurantId": 0,
+    "userId": 1,
+    "username": "nene",
+    "password": "test123",
+    "firstName": "NeNe",
+    "lastName": "Leakes",
+    "gender": "Female",
+    "role": "manager"
+  },
+  {
+    "restaurantId": 0,
+    "userId": 2,
+    "username": "TestManager",
+    "password": "test123",
+    "firstName": "Imenko",
+    "lastName": "Prezimic",
+    "gender": "N/A",
+    "role": "manager"
+  }
+]

@@ -2,76 +2,166 @@ package beans;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 public class Restaurant implements Serializable {
 
-	public Restaurant(int restaurantId, String name, RestaurantType type, ArrayList<String> articlesId,
-			RestaurantStatus status, Location location) {
+	public Restaurant(int restaurantId, String name, String type, String status, Location location, String openTime,
+			String closeTime, String imageId) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
 		this.type = type;
-		this.articlesId = articlesId;
 		this.status = status;
 		this.location = location;
+		this.manager = manager;
+		this.openTime = openTime;
+		this.closeTime = closeTime;
+		this.imageId = imageId;
+
 	}
+
+	public Restaurant(int restaurantId, String name, String type, String status) {
+		super();
+		this.restaurantId = restaurantId;
+		this.name = name;
+		this.type = type;
+		this.status = status;
+
+	}
+
+	public Restaurant() {
+
+	}
+
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = 4374218057178115882L;
 
-	enum RestaurantType{
+	enum RestaurantType {
 		ITALIAN, CHINESE, GRILL
 	}
-	
-	enum RestaurantStatus{
+
+	enum RestaurantStatus {
 		OPEN, CLOSED
 	}
-	
+
 	private int restaurantId;
 	private String name;
-	private RestaurantType type;
-	private ArrayList<String> articlesId; // lista artikala u restoranu
-	private RestaurantStatus status;
-	private Location location;
-	// private SLIKA? ;
+	private String type;
+	private ArrayList<Article> articles; // lista artikala u restoranu
+	private String status;
+	public Location location;
+	private User manager;
+	private String openTime;
+	private String closeTime;
+	private ArrayList<String> comments;
+	private boolean flagDeleted;
+	private String imageId;
+
 	
+	public String getImageId() {
+		return imageId;
+	}
+
+	public void setImageId(String imageId) {
+		this.imageId = imageId;
+	}
+
+	public boolean isFlagDeleted() {
+		return flagDeleted;
+	}
+
+	public void setFlagDeleted(boolean flagDeleted) {
+		this.flagDeleted = flagDeleted;
+	}
+
+	public ArrayList<String> getComments() {
+		return comments;
+	}
+
+	public void setComments(ArrayList<String> comments) {
+		this.comments = comments;
+	}
+
+	public User getManager() {
+		return manager;
+	}
+
+	public void setManager(User manager) {
+		this.manager = manager;
+	}
+
+	public String getOpenTime() {
+		return openTime;
+	}
+
+	public void setOpenTime(String openTime) {
+		this.openTime = openTime;
+	}
+
+	public String getCloseTime() {
+		return closeTime;
+	}
+
+	public void setCloseTime(String closeTime) {
+		this.closeTime = closeTime;
+	}
+
 	public int getRestaurantId() {
 		return restaurantId;
 	}
+
 	public void setRestaurantId(int restaurantId) {
 		this.restaurantId = restaurantId;
 	}
+
 	public String getName() {
 		return name;
 	}
+
 	public void setName(String name) {
 		this.name = name;
 	}
-	public RestaurantType getType() {
+
+	public String getType() {
 		return type;
 	}
-	public void setType(RestaurantType type) {
+
+	public void setType(String type) {
 		this.type = type;
 	}
-	public ArrayList<String> getArticlesId() {
-		return articlesId;
+
+	public ArrayList<Article> getArticles() {
+		return articles;
 	}
-	public void setArticlesId(ArrayList<String> articlesId) {
-		this.articlesId = articlesId;
+
+	public void setArticles(ArrayList<Article> articles) {
+		this.articles = articles;
 	}
-	public RestaurantStatus getStatus() {
+
+	public String getStatus() {
 		return status;
 	}
-	public void setStatus(RestaurantStatus status) {
+
+	public void setStatus(String status) {
 		this.status = status;
 	}
+
 	public Location getLocation() {
 		return location;
 	}
+
 	public void setLocation(Location location) {
 		this.location = location;
 	}
-	
-	
+
+	@Override
+	public String toString() {
+		return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress()
+				+ " " + location.getLatitude() + " " + location.getLongitude() + "     Artikli: " + articles + " Slika: " + imageId);
+	}
+
 }

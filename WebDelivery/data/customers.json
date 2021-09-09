@@ -1,0 +1,80 @@
+[
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 1,
+    "username": "Iodum99",
+    "password": "test123",
+    "firstName": "Dejan",
+    "lastName": "Bjelic",
+    "gender": "Female",
+    "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 2,
+    "username": "vladakac",
+    "password": "test123",
+    "firstName": "Vladimir",
+    "lastName": "Ciric",
+    "gender": "N/A",
+    "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 3,
+    "username": "raider99",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "gender": "N/A",
+    "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 4,
+    "username": "testUser",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "gender": "N/A",
+    "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 5,
+    "username": "testic",
+    "password": "test123",
+    "firstName": "",
+    "lastName": "",
+    "gender": "N/A",
+    "role": "customer"
+  },
+  {
+    "ordersOfCustomer": [],
+    "cartOfCustomerId": -1,
+    "collectedPoints": 0.0,
+    "customerType": "Basic",
+    "userId": 6,
+    "username": "Comika",
+    "password": "test123",
+    "firstName": "Milica",
+    "lastName": "Vujanic",
+    "gender": "Female",
+    "role": "customer"
+  }
+]
