@@ -75,7 +75,7 @@ Vue.component("profile-view", {
 	mounted: function() { 
 		console.log('FIND USER BY ROLE:' + localStorage.getItem("role"))	
 		axios
-		.get('/findUser', {params:{username: this.username, role: localStorage.getItem('role')}})
+		.get('/findUser', {params:{username: this.$route.params.username, role: localStorage.getItem('role')}})
 		.then(response => {
 			this.firstName = response.data.firstName;
 			this.lastName = response.data.lastName;

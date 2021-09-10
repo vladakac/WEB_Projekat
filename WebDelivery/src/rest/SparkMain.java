@@ -301,6 +301,11 @@ public class SparkMain {
 			return true;
 
 		});
+		
+		get("/viewUsers/getusers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(customersController.readAllCustomers());
+		});
 	
 	}
 }

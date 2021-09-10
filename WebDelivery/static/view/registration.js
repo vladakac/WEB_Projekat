@@ -53,10 +53,10 @@ Vue.component("registration-page", {
     <input type="password" placeholder="Repeat Password" v-model="repeatPassword" required>
 
 	<label for="firstName"><b>First Name</b></label>
-    <input type="text" placeholder="Enter First Name" v-model="firstName"" >
+    <input type="text" placeholder="Enter First Name" v-model="firstName"" required >
 
 	<label for="lastName"><b>Last Name</b></label>
-    <input type="text" placeholder="Enter Last Name" v-model="lastName"" >
+    <input type="text" placeholder="Enter Last Name" v-model="lastName"" required >
     <hr>
 
 	<div>
