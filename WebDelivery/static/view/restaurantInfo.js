@@ -80,6 +80,7 @@ Vue.component("restaurant-info", {
 				</tr>
 				<tr>
 				<td> <button class="waves-effect waves-light btn" v-if="role == 'customer'" v-on:click="addItemToCart(a)" >Add</button> </td>
+				<td> <button class="waves-effect waves-light btn" v-if="role == 'customer'" v-on:click="removeItem(a)" >Remove</button> </td>
 				</tr>
 			</table>
 		</div>
@@ -213,6 +214,35 @@ Vue.component("restaurant-info", {
 		
 		saveCart : function(){
 			
+			if(this.discountedPrice == 0){
+				alert("You must order something!'")
+			}
+			
+		},
+		
+		removeItem: function(article){
+			articleName = article.name
+			for(var i = 0; i < this.articlesInCart.length; i++){
+
+					if(this.articlesInCart[i].article==articleName && this.articlesInCart[i].amount > 0){
+
+						this.articlesInCart[i].amount--;
+						this.articlesInCart[i].price -= article.price;
+						this.calculateSum()
+						return
+					}
+			}
+			
+			for(var i = 0; i < this.articlesInCart.length; i++){
+
+					if(this.articlesInCart[i].article==articleName){
+
+						this.articlesInCart[i].amount = 0;
+					}
+			}
+			
+			alert("Nothing to remove!")
+			
 		},
 		
 		calculateSum(){
@@ -241,6 +271,7 @@ Vue.component("restaurant-info", {
 			this.discountedPrice = this.sumPrice - (this.discount/100)*this.sumPrice
 			this.discountedPrice.toFixed(2)
 		}
-	},
+	
+	}
 	
 });

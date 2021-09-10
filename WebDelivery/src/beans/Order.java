@@ -6,11 +6,11 @@ import java.util.Date;
 
 public class Order implements Serializable {
 
-	public Order(int orderId, ArrayList<String> articlesId, int restaurantId, Date orderTime, double priceOverall,
+	public Order(int orderId, ArrayList<ArticleOrder> articles, int restaurantId, Date orderTime, double priceOverall,
 			int customerId, OrderStatus status) {
 		super();
 		this.orderId = orderId;
-		this.articlesId = articlesId;
+		this.articles = articles;
 		this.restaurantId = restaurantId;
 		this.orderTime = orderTime;
 		this.priceOverall = priceOverall;
@@ -28,7 +28,7 @@ public class Order implements Serializable {
 	}
 
 	private int orderId; // maks 10 karaktera namestiti
-	private ArrayList<String> articlesId; // lista id artikala
+	private ArrayList<ArticleOrder> articles; // lista id artikala
 	private int restaurantId; // iz kojeg je poruceno
 	private Date orderTime;
 	private double priceOverall;
@@ -43,12 +43,12 @@ public class Order implements Serializable {
 		this.orderId = orderId;
 	}
 
-	public ArrayList<String> getArticlesId() {
-		return articlesId;
+	public ArrayList<ArticleOrder> getArticles() {
+		return articles;
 	}
 
-	public void setArticlesId(ArrayList<String> articlesId) {
-		this.articlesId = articlesId;
+	public void setArticlesId(ArrayList<ArticleOrder> articles) {
+		this.articles = articles;
 	}
 
 	public int getRestaurantId() {
