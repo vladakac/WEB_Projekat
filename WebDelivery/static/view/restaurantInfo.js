@@ -14,7 +14,14 @@ Vue.component("restaurant-info", {
 			  articles: {},
 			  
 			  role: '',
-			  flagItemAdded: false
+			  customer: {},
+			  articlesInCart: [],
+	          flagAdd: false,
+ 			  singleArticle: {
+			    article: '',
+			    amount: 0
+			},
+			  articlesInCart: []
 			  
 		    }
 	},
@@ -68,7 +75,7 @@ Vue.component("restaurant-info", {
 				<td>Opis:</td><td>{{a.description}}</td>
 				</tr>
 				<tr>
-				<td> <button class="waves-effect waves-light btn" v-if="role == 'customer'">Add</button> </td>
+				<td> <button class="waves-effect waves-light btn" v-if="role == 'customer'" v-on:click="addItemToCart(a)" >Add</button> </td>
 				</tr>
 			</table>
 		</div>
@@ -76,6 +83,22 @@ Vue.component("restaurant-info", {
 		<p>Dodati ocene i komentare></p>
 		</form>
 	</div>
+	
+	<div class="container">
+	
+	<h3> CART </h3>
+	<div v-if="flagAdd == true" v-for="a in articlesInCart">
+	
+	<h4>{{a.article}} x {{a.amount}}</h4>
+		
+	</div>
+	<div>
+	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="saveCart" >Save Cart</button> 
+	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="cancel" >Cancel</button>
+	</div>
+	
+	</div>
+	
 	</div>
 
 </div>
@@ -92,6 +115,14 @@ Vue.component("restaurant-info", {
 			this.role = ""
 		}
 		console.log(this.role)
+		
+		axios
+		.get('/findUser', {params:{username: localStorage.getItem('username'), role: localStorage.getItem('role')}})
+		.then(response => {
+			this.customer = response.data;			
+			console.log(this.customer)
+	
+		})
 		
 		axios
 			.get("/restaurants/restaurant_info/" + this.$route.query.id)
@@ -134,8 +165,41 @@ Vue.component("restaurant-info", {
 			}
 		},
 		
-		addItemToCart : function(id){
-			this.flagItemSelected = true;
+		addItemToCart : function(article){
+			this.flagAdd = true
+			articleName = article.name
+			
+			if(this.articlesInCart.length == 0){
+				console.log("1")
+				object = {article: articleName, amount: 1}
+				this.articlesInCart.push(object)
+			}else {
+				console.log("2")
+				for(var i = 0; i < this.articlesInCart.length; i++){
+					console.log("3 i ime je " + this.articlesInCart[i].article)
+					if(this.articlesInCart[i].article==articleName){
+						console.log("4")
+						this.articlesInCart[i].amount++;
+						return
+					}
+				}
+				console.log("5")
+				object = {article: articleName, amount: 1}
+				this.articlesInCart.push(object)
+				
+				console.log(this.articlesInCart)
+				
+			}
+			
+		},
+		
+		cancel : function(){
+			this.flagAdd = false
+			this.articlesInCart = []
+		},
+		
+		saveCart : function(){
+			
 		}
 	},
 	

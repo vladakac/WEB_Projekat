@@ -15,9 +15,10 @@ Vue.component("header-view", {
 	<ul id="nav-mobile" class="left hide-on-med-and-down" >
         <li class="active"><a href="#/">Home</a></li>
         <li><a href="#/restaurants">Restaurants</a></li>
-        <li v-if="userIsLoggedIn == true && role == 'customer' "><a href="#/contact">Contact</a></li>
 		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/registration">Add User</a></li>
 		<li v-if="userIsLoggedIn == true && role == 'admin' "><a href="#/viewUsers">View Users</a></li>
+		<li v-if="userIsLoggedIn == true && role == 'customer' "><a href="#/cart">Cart</a></li>
+		<li v-if="userIsLoggedIn == true && role == 'customer' "><a href="#/iders">Orders</a></li>
 
 		
     </ul>
