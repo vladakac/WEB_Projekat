@@ -23,7 +23,9 @@ Vue.component("restaurant-info", {
 				price: 0.0
 			},
 			  articlesInCart: [],
-			  sumPrice: 0.0
+			  sumPrice: 0.0,
+			  discount: 0.0,
+			  discountedPrice: 0.0
 			  
 		    }
 	},
@@ -91,13 +93,18 @@ Vue.component("restaurant-info", {
 	<h3> CART </h3>
 	<div v-if="flagAdd == true" v-for="a in articlesInCart">
 	
-	<h4>{{a.article}} x {{a.amount}} ... {{a.price}}rsd</h4></br>		
+	<h4>{{a.article}} x {{a.amount}} ... {{a.price}} RSD</h4></br>		
 	</div>
 	<div v-if="flagAdd == true">
-	<h3>Ukupno: {{sumPrice}}</h3>
+	
+	<h3>Price: {{sumPrice}}</h3>
+	<h4>with discount of {{discount}}% in total <b>{{discountedPrice}}</b> RSD</h4>
 	</div>
 	<div>
-	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="saveCart" >Save Cart</button> 
+	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="saveCart" >Order
+	<i class="material-icons right">send</i>
+	</button> 
+	
 	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="cancel" >Cancel</button>
 	</div>
 	
@@ -174,30 +181,27 @@ Vue.component("restaurant-info", {
 			articleName = article.name
 			
 			if(this.articlesInCart.length == 0){
-				console.log("1")
+
 				object = {article: articleName, amount: 1, price: article.price}
 				this.articlesInCart.push(object)
 				this.calculateSum()
 			}else {
-				console.log("2")
+
 				for(var i = 0; i < this.articlesInCart.length; i++){
-					console.log("3 i ime je " + this.articlesInCart[i].article)
+
 					if(this.articlesInCart[i].article==articleName){
-						console.log("4")
+
 						this.articlesInCart[i].amount++;
 						this.articlesInCart[i].price += article.price;
 						this.calculateSum()
 						return
 					}
 				}
-				console.log("5")
 				object = {article: articleName, amount: 1, price: article.price}
-				this.articlesInCart.push(object)
-				
-				console.log(this.articlesInCart)
-				this.calculateSum()
-				
+				this.articlesInCart.push(object)								
 			}
+			
+			this.calculateSum()
 			
 		},
 		
@@ -216,8 +220,26 @@ Vue.component("restaurant-info", {
 			console.log("Racunam eo pokusavam")
 			for(var i = 0; i < this.articlesInCart.length; i++){
 				this.sumPrice +=  this.articlesInCart[i].price
-				console.log("Cena ukupno je: " + this.sumPrice)
 			}
+			
+			this.sumPrice.toFixed(2)
+			this.calculateDiscount()			
+		},
+		
+		calculateDiscount(){
+			console.log("Racunam popust oof")
+			this.discount = 0;
+			if(this.customer.customerType=='Basic')
+				this.discount = 0
+			else if (this.customer.customerType=='Silver')
+				this.discount = 10
+			else if (this.customer.customerType=='Gold')
+				discount = 20
+			else
+				this.discount = 30
+				
+			this.discountedPrice = this.sumPrice - (this.discount/100)*this.sumPrice
+			this.discountedPrice.toFixed(2)
 		}
 	},
 	
