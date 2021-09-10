@@ -1,0 +1,20 @@
+[
+  {
+    "orderId": 1,
+    "articles": [
+      {
+        "amount": 2,
+        "priceSum": 0.0
+      },
+      {
+        "amount": 1,
+        "priceSum": 0.0
+      }
+    ],
+    "restaurantId": 3,
+    "orderTime": "01:22 AM",
+    "priceOverall": 855.0,
+    "customerId": 1,
+    "status": "WAITING APPROVAL"
+  }
+]

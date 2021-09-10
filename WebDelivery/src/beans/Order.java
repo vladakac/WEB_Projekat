@@ -7,7 +7,7 @@ import java.util.Date;
 public class Order implements Serializable {
 
 	public Order(int orderId, ArrayList<ArticleOrder> articles, int restaurantId, Date orderTime, double priceOverall,
-			int customerId, OrderStatus status) {
+			int customerId, String status) {
 		super();
 		this.orderId = orderId;
 		this.articles = articles;
@@ -33,7 +33,7 @@ public class Order implements Serializable {
 	private Date orderTime;
 	private double priceOverall;
 	private int customerId;
-	private OrderStatus status;
+	private String status;
 
 	public int getOrderId() {
 		return orderId;
@@ -83,12 +83,20 @@ public class Order implements Serializable {
 		this.customerId = customerId;
 	}
 
-	public OrderStatus getStatus() {
+	public String getStatus() {
 		return status;
 	}
 
-	public void setStatus(OrderStatus status) {
+	public void setStatus(String status) {
 		this.status = status;
 	}
 
+	@Override
+	public String toString() {
+		return "Order [orderId=" + orderId + ", articles=" + articles + ", restaurantId=" + restaurantId
+				+ ", orderTime=" + orderTime + ", priceOverall=" + priceOverall + ", customerId=" + customerId
+				+ ", status=" + status + "]";
+	}
+
+	
 }

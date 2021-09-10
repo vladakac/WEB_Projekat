@@ -218,6 +218,16 @@ Vue.component("restaurant-info", {
 				alert("You must order something!'")
 			}
 			
+			const url = window.location.href
+
+			const parts = url.split("id=")
+			restaurantId = parseInt(parts[1])
+
+			
+			axios
+			.post('/createOrder', {articles: this.articlesInCart, restaurantId: restaurantId, orderTime: new Date().getDate, 
+									priceOverall: this.discountedPrice, customerId: this.customer.userId, status: 'WAITING APPROVAL'})
+											
 		},
 		
 		removeItem: function(article){

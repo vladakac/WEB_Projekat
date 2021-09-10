@@ -21,11 +21,13 @@ import beans.Administrator;
 import beans.Customer;
 import beans.Deliverer;
 import beans.Manager;
+import beans.Order;
 import beans.User;
 import controllers.AdministratorsController;
 import controllers.CustomersController;
 import controllers.DeliverersController;
 import controllers.ManagersController;
+import controllers.OrdersController;
 import controllers.LocationController;
 import controllers.RestaurantController;
 import controllers.ArticleController;
@@ -45,6 +47,7 @@ public class SparkMain {
 	private static ManagersController managersController = new ManagersController();
 	private static DeliverersController deliverersController = new DeliverersController();
 	private static ImageController images = new ImageController();
+	private static OrdersController ordersController = new OrdersController();
 
 	public static void main(String[] args) throws Exception {
 		port(8081);
@@ -316,6 +319,19 @@ public class SparkMain {
 		get("/viewUsers/getdeliverers", (req, res) -> {
 			res.type("application/json");
 			return g.toJson(deliverersController.readAllDeliverers());
+		});
+		
+		post("/createOrder", (req, res)-> {
+			
+			String strReq = req.body();
+			Gson gsonReg = new GsonBuilder().create();
+			Order order = gsonReg.fromJson(strReq, Order.class);
+			
+			ordersController.addOrder(order);
+			
+						
+			return true;
+			
 		});
 	
 	}
