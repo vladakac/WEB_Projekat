@@ -7,7 +7,7 @@ import java.util.List;
 
 public class Restaurant implements Serializable {
 
-	public Restaurant(int restaurantId, String name, String type, String status, Location location, String openTime,
+	public Restaurant(int restaurantId, String name, String type, String status, String managerId, Location location, String openTime,
 			String closeTime, String imageId) {
 		super();
 		this.restaurantId = restaurantId;
@@ -15,7 +15,7 @@ public class Restaurant implements Serializable {
 		this.type = type;
 		this.status = status;
 		this.location = location;
-		this.manager = manager;
+		this.managerId = managerId;
 		this.openTime = openTime;
 		this.closeTime = closeTime;
 		this.imageId = imageId;
@@ -54,7 +54,7 @@ public class Restaurant implements Serializable {
 	private ArrayList<Article> articles; // lista artikala u restoranu
 	private String status;
 	public Location location;
-	private User manager;
+	private String managerId;
 	private String openTime;
 	private String closeTime;
 	private ArrayList<String> comments;
@@ -84,14 +84,6 @@ public class Restaurant implements Serializable {
 
 	public void setComments(ArrayList<String> comments) {
 		this.comments = comments;
-	}
-
-	public User getManager() {
-		return manager;
-	}
-
-	public void setManager(User manager) {
-		this.manager = manager;
 	}
 
 	public String getOpenTime() {
@@ -154,6 +146,14 @@ public class Restaurant implements Serializable {
 		return location;
 	}
 
+	public String getManagerId() {
+		return managerId;
+	}
+
+	public void setManagerId(String managerId) {
+		this.managerId = managerId;
+	}
+	
 	public void setLocation(Location location) {
 		this.location = location;
 	}
@@ -163,5 +163,7 @@ public class Restaurant implements Serializable {
 		return String.format("Naziv: " + name + " " + type + " " + openTime + " - " + closeTime + location.getAddress()
 				+ " " + location.getLatitude() + " " + location.getLongitude() + "     Artikli: " + articles + " Slika: " + imageId);
 	}
+
+	
 
 }

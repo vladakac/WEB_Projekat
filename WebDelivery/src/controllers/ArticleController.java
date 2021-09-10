@@ -48,10 +48,10 @@ public class ArticleController {
 		restaurants.updateRestaurant(r);
 	}
 
-	public void updateArticle(Article novi) throws IOException {
+	public void updateArticle(Article novi) throws IOException, JsonSyntaxException, ParseException {
 
 		List<Article> allArticles = readAllArticles();
-
+		Article updatedArticle = new Article();
 		for (Article stari : allArticles) {
 			if (stari.getArticleId() == novi.getArticleId()) {
 				stari.setName(novi.getName());
@@ -59,11 +59,29 @@ public class ArticleController {
 				stari.setType(novi.getType());
 				stari.setQuantity(novi.getQuantity());
 				stari.setDescription(novi.getDescription());
-				
+				stari.setImageId(novi.getImageId());
+				System.out.println("Article updated");
+				updatedArticle = stari;
 				break;
 			}
 		}
-
+		
+		Restaurant r = restaurants.getRestaurantById(updatedArticle.getRestaurantId());
+		
+		List<Article> artikliRestorana = new ArrayList<Article>();
+		artikliRestorana = r.getArticles();
+		for(Article a : artikliRestorana) {
+			if(a.getArticleId()==updatedArticle.getArticleId()) {
+				a.setName(updatedArticle.getName());
+				a.setPrice(updatedArticle.getPrice());
+				a.setType(updatedArticle.getType());
+				a.setQuantity(updatedArticle.getQuantity());
+				a.setDescription(updatedArticle.getDescription());
+				a.setImageId(updatedArticle.getImageId());
+			}
+		}
+		restaurants.updateRestaurant(r);
+		
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
 		FileWriter writer = new FileWriter("data/articles.json");
 		gson.toJson(allArticles, writer);

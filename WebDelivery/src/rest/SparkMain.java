@@ -84,30 +84,24 @@ public class SparkMain {
 			
 		});
 		
-		
-		
-//		get("/images/getById/:id", (req, res) -> {
-//			try {
-//				res.type("application/json");
-//				System.out.println(g.toJson(images.getImageById(req.params("id"))));
-//				return g.toJson(images.getImageById(req.params("id")));
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//				return "";
-//			}
-//			
-//		});
+		get("/restaurants/edit_article/:id", (req, res) -> {
+			try {
+				res.type("application/json");
+				return g.toJson(articles.getArticleById(req.params("id")));
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "";
+			}
+			
+		});
 
 		post("rest/restaurants/add", (req, res) -> {
 			res.type("application/json");
 			Restaurant r = g.fromJson(req.body(), Restaurant.class);
 			Location l = g.fromJson(req.body(), Location.class);
-			//Image i = g.fromJson(req.body(), Image.class);
 			System.out.println(req.body());
 			r.setLocation(l);
-			//r.setImageId(Integer.toString(i.getImageId()));
 			restaurants.addRestaurant(r);
-			//images.addImage(i);
 			return "Restaurant added sucessfully";
 		});
 		
@@ -121,6 +115,15 @@ public class SparkMain {
 			restaurants.updateRestaurant(r);
 			return "Restaurant updated sucessfully";
 		});
+		
+		post("/rest/articles/update", (req, res) -> {
+			res.type("application/json");
+			Article a = g.fromJson(req.body(), Article.class);
+			articles.updateArticle(a);
+			return "Article updated sucessfully";
+		});
+		
+		
 		
 		post("/rest/restaurants/updateArticle", (req, res) -> {
 			res.type("application/json");
@@ -300,6 +303,11 @@ public class SparkMain {
 						
 			return true;
 
+		});
+		
+		get("/rest/users/managers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(managersController.getFreeManagers());
 		});
 	
 	}

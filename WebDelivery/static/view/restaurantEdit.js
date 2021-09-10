@@ -17,6 +17,7 @@ Vue.component("edit-restaurant", {
 			  openTime: '',
 			  closeTime:'',
 			  manager: null,
+			  managers: [],
 			  articles: null,
 			  nameArticle: '',
 			  priceArticle: '',
@@ -135,7 +136,7 @@ Vue.component("edit-restaurant", {
 				</tr>
 				<tr>
 				<td><button v-on:click="DeleteArticle(a.articleId)">Obrisi</button></td>
-				<td><button v-on:click="EditArticle" disabled="true">Izmeni</button></td>
+				<td><button v-on:click="EditArticle(a.articleId)">Izmeni</button></td>
 				</tr>
 			</table>
 		</div>
@@ -170,8 +171,6 @@ Vue.component("edit-restaurant", {
 				this.comments = "u izradi";
 				this.articles = response.data.articles;
 				this.logo = response.data.imageId;
-				//this.imagesArticle = respose.data.articles.imageId;
-				
 				
 				
 				});
@@ -259,35 +258,10 @@ Vue.component("edit-restaurant", {
             reader.readAsDataURL(file);
         },
 		
-		
-		
-		LoadArticle : function(restaurant){
+		EditArticle : function(id) {
+			window.location.href = "#/edit_article?id=" + id;
 			
-			nameArticle: restaurant.article.name;
-			priceArticle: restaurant.article.price;
-			typeArticle: restaurant.article.type;
-			quantityArticle: restaurant.article.quantity;
-			descriptionArticle: restaurant.article.description
-			console.log("Ucitan aritkal" + restaurant.article.name)
-			
-		},
-		
-		EditArticle(){
-			
-			let newArticle = {
-				
-				name: this.nameArticle,
-				price: this.priceArticle,
-				type: this.typeArticle,
-				quantity: this.quantityArticle,
-				description: this.descriptionArticle,
-				articleImageId: this.articleImageToSend
-			}
-			
-			axios
-			.post('/rest/restaurants/updateArticle', JSON.stringify(newArticle)),
-			alert("Restoran azuriran!");
-		},
+    	},
 		
 		DeleteArticle : function(deleteId) {
 			//console.log(deleteId);

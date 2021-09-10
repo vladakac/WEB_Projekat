@@ -14,11 +14,12 @@ Vue.component("add-restaurant", {
 				country: '',
 				longitude: '',
 				latitude: '',
-				images: [],
 				openTime: '',
 				closeTime:'',
 				imageToSend: '',
 				restaurantId: '',
+				managers: [],
+				managerId: null,
 				
 				
 				
@@ -27,25 +28,27 @@ Vue.component("add-restaurant", {
 	},
 	template: ` 
 
-<div class="mapouter">
+<div class="container">
 
 	<h1>{{this.title}}</h1>
 	
 	<form>
-            <table class="input-table" style="margin-left: 50px;">
+            <table style="margin-left: 50px;">
                 <tr>
 				<td>Naziv:</td>
                 <td><input type="text" v-model="name" autocomplete="off"></td> 
                 </tr>
+				<tr>
                 <td>Tip:</td>
 				<td>
-				<select v-model="type">
-				<option disabled value="">Izaberite tip</option>
-				<option>Italian</option>
-  				<option>Grill</option>
-  				<option>Mexican</option>
-				<option>Pizza</option>
-				<option>Chinese</option>
+				<input v-model="type" list="types" name="type" autocomplete="off">
+				  <datalist id="types">
+				    <option value="Italian">
+   					<option value="Chinese">
+    				<option value="Grill">
+				    <option value="Pizza">
+				    <option value="Mexican">
+				  </datalist>
 				</select>
 				</td>
                 </tr>
@@ -70,7 +73,12 @@ Vue.component("add-restaurant", {
 				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
 				<tr>
 				<td>Menadzer:</td>
-				<td><select/></td>
+				<td>
+				<input v-model="manager" list="managers" name="browser">
+				  <datalist id="managers">
+				    <option v-for="manager in managers">{{manager.firstName}}</option>
+				  </datalist>
+				</td>
 				</tr>
                 <tr><td>Pocetak radnog vremena: </td>
                 <td><input type="time" v-model="openTime"></td>
@@ -100,7 +108,7 @@ Vue.component("add-restaurant", {
 				
 				name: this.name,
 				type: this.type,
-				manager: null,
+				manager: this.manager,
 				openTime: this.openTime,
 				closeTime: this.closeTime,
 				address: this.addressFormal,
@@ -109,7 +117,8 @@ Vue.component("add-restaurant", {
 				country: this.country,
 				latitude: this.latitude,
 				longitude: this.longitude,
-				imageId: this.imageToSend
+				imageId: this.imageToSend,
+				managerId: this.manager.userId
 				
 			}
 			
@@ -124,7 +133,6 @@ Vue.component("add-restaurant", {
         {
             const file = e.target.files[0];
             this.createBase64Image(file);
-            //this.images.push(URL.createObjectURL(file));
         },
         createBase64Image(file){
             const reader= new FileReader();
@@ -190,6 +198,12 @@ Vue.component("add-restaurant", {
 		this.openTime = "08:00",
 		this.closeTime = "22:00"
 		
+		axios
+		.get('/rest/users/managers')
+		.then(response => {
+			this.managers = response.data;
+			console.log(this.managers)
+		})
 	},
 	
 	components : { 
@@ -197,3 +211,4 @@ Vue.component("add-restaurant", {
 	}
 	
 });
+

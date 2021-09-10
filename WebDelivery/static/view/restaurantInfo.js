@@ -61,7 +61,7 @@ Vue.component("restaurant-info", {
 			</table>
 		</div>
 		</br></br>
-		<p>Dodati ocene i komentare>
+		<p>Dodati ocene i komentare></p>
 		</form>
 </div>
 	  
