@@ -19,9 +19,11 @@ Vue.component("restaurant-info", {
 	          flagAdd: false,
  			  singleArticle: {
 			    article: '',
-			    amount: 0
+			    amount: 0,
+				price: 0.0
 			},
-			  articlesInCart: []
+			  articlesInCart: [],
+			  sumPrice: 0.0
 			  
 		    }
 	},
@@ -89,8 +91,10 @@ Vue.component("restaurant-info", {
 	<h3> CART </h3>
 	<div v-if="flagAdd == true" v-for="a in articlesInCart">
 	
-	<h4>{{a.article}} x {{a.amount}}</h4>
-		
+	<h4>{{a.article}} x {{a.amount}} ... {{a.price}}rsd</h4></br>		
+	</div>
+	<div v-if="flagAdd == true">
+	<h3>Ukupno: {{sumPrice}}</h3>
 	</div>
 	<div>
 	<button class="waves-effect waves-light btn" v-if="flagAdd == true" v-on:click="saveCart" >Save Cart</button> 
@@ -171,8 +175,9 @@ Vue.component("restaurant-info", {
 			
 			if(this.articlesInCart.length == 0){
 				console.log("1")
-				object = {article: articleName, amount: 1}
+				object = {article: articleName, amount: 1, price: article.price}
 				this.articlesInCart.push(object)
+				this.calculateSum()
 			}else {
 				console.log("2")
 				for(var i = 0; i < this.articlesInCart.length; i++){
@@ -180,14 +185,17 @@ Vue.component("restaurant-info", {
 					if(this.articlesInCart[i].article==articleName){
 						console.log("4")
 						this.articlesInCart[i].amount++;
+						this.articlesInCart[i].price += article.price;
+						this.calculateSum()
 						return
 					}
 				}
 				console.log("5")
-				object = {article: articleName, amount: 1}
+				object = {article: articleName, amount: 1, price: article.price}
 				this.articlesInCart.push(object)
 				
 				console.log(this.articlesInCart)
+				this.calculateSum()
 				
 			}
 			
@@ -196,10 +204,20 @@ Vue.component("restaurant-info", {
 		cancel : function(){
 			this.flagAdd = false
 			this.articlesInCart = []
+			this.sumPrice = 0
 		},
 		
 		saveCart : function(){
 			
+		},
+		
+		calculateSum(){
+			this.sumPrice = 0
+			console.log("Racunam eo pokusavam")
+			for(var i = 0; i < this.articlesInCart.length; i++){
+				this.sumPrice +=  this.articlesInCart[i].price
+				console.log("Cena ukupno je: " + this.sumPrice)
+			}
 		}
 	},
 	
