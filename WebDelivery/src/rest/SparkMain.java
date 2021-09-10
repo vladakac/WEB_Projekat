@@ -302,9 +302,19 @@ public class SparkMain {
 
 		});
 		
-		get("/viewUsers/getusers", (req, res) -> {
+		get("/viewUsers/getcustomers", (req, res) -> {
 			res.type("application/json");
 			return g.toJson(customersController.readAllCustomers());
+		});
+		
+		get("/viewUsers/getdeliverers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(deliverersController.readAllDeliverers());
+		});
+		
+		get("/viewUsers/getmanagers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(managersController.readAllManagers());
 		});
 	
 	}

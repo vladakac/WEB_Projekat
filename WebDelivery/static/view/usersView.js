@@ -109,11 +109,27 @@ Vue.component("users-view", {
 
 		
 			axios
-			.get('/viewUsers/getusers')
+			.get('/viewUsers/getcustomers')
 			.then(response => {
 				this.customers = response.data;
 				this.sortList('firstName', 0, this.customers);
-
+				
+			});	
+			
+			axios
+			.get('/viewUsers/getdeliverers')
+			.then(response => {
+				this.deliverers = response.data;
+				this.sortList('firstName', 0, this.deliverers);
+				
+			});	
+			
+			axios
+			.get('/viewUsers/getmanagers')
+			.then(response => {
+				this.managers = response.data;
+				this.sortList('firstName', 0, this.managers);
+				
 			});	
 			
 	},
