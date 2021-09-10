@@ -24,45 +24,20 @@ Vue.component("users-view", {
 <div class = "container">
  <ul id="tabs-swipe-demo" class="tabs">
     <li class="tab col s3"><a href="#test-swipe-1">Customers</a></li>
-    <li class="tab col s3"><a class="active" href="#test-swipe-2">Deliverers</a></li>
-    <li class="tab col s3"><a href="#test-swipe-3">Managers</a></li>
-  
+    <li class="tab col s3"><a href="#test-swipe-2">Managers</a></li>
+    <li class="tab col s3"><a href="#test-swipe-3">Deliverers</a></li>  
   </ul>
-<!-- KUPCI -->
+
 <!-- PRETRAGA -->
+<div class="input-field col s6 s12 red-text">
+     <i class="red-text material-icons prefix">search</i>
+     <input type="text" placeholder="Search..." v-model="search" class="autocomplete" />
+</div>  
+
+<!-- KUPCI -->
+
 <div id="test-swipe-1" class="col s12">
-	 <div class="input-field col s6 s12 red-text">
-          <i class="red-text material-icons prefix">search</i>
-          <input type="text" placeholder="Search..." v-model="search" class="autocomplete" />
-     </div>  
-<div>
-</br>
-<!-- SORTIRANJE -->
-
-<div>
-	
-	<p><h6> Sort by: </h6></p>
-	<label>
-        <input name="group1" type="radio" v-model="sortingField" value="firstName" checked />
-        <span>First Name</span>
-      </label>
-	<label>
-        <input name="group1" type="radio" v-model="sortingField" value="lastName" />
-        <span>Last Name</span>
-      </label>
-	<label>
-        <input name="group1" type="radio" v-model="sortingField" value="collectedPoints"  />
-        <span>Collected Points</span>
-      </label>
-	
-	</div>
-
-<!-- indikator 0 -> sortuje stringove, indikator 1 -> sortuje brojeve -->
- <button class="waves-effect waves-light btn" v-on:click="sortList(0, customers)">Sort</button>
-
-</br>
-</br>
-<div id="customersDiv">
+	 
 <!-- PRIKAZ -->
 
 <table class= "centered">
@@ -75,7 +50,7 @@ Vue.component("users-view", {
 	<th>Number of points</th>	
   </tr>
 
-  <tr v-for="c in filteredByName">	
+  <tr v-for="c in filteredCustomers">	
 	<td>{{c.username}}</td>
 	<td>{{c.firstName}}</td>
     <td>{{c.lastName}}</td>
@@ -85,16 +60,57 @@ Vue.component("users-view", {
   </tr>
 </table>
 </div>
-  
+ 
 <!-- DOSTAVLJACI -->
 <!-- PRIKAZ DOSTAVLJACA -->
 		
-  <div id="test-swipe-2" class="col s12 ">Test 2</div>
-  <div id="test-swipe-3" class="col s12 ">Test 3</div>
+<div id="test-swipe-2" class="col s12 ">
+
+<!-- PRIKAZ -->
+
+<table class= "centered">
+  <tr>
+	<th>Username</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Gender</th>
+  </tr>
+
+  <tr v-for="m in filteredManagers">	
+	<td>{{m.username}}</td>
+	<td>{{m.firstName}}</td>
+    <td>{{m.lastName}}</td>	
+	<td>{{m.gender}}</td>
+  </tr>
+</table>
+</div>
 
 </div>
+  
+<div id="test-swipe-3" class="col s12 ">
+
+<!-- PRIKAZ -->
+
+<table class= "centered">
+  <tr>
+	<th>Username</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Gender</th>
+  </tr>
+
+  <tr v-for="d in filteredDeliverers">	
+	<td>{{d.username}}</td>
+	<td>{{d.firstName}}</td>
+    <td>{{d.lastName}}</td>	
+	<td>{{d.gender}}</td>
+  </tr>
+</table>
 </div>
+
+
 </div>
+
 
 `,
 	mounted: function() {
@@ -112,6 +128,7 @@ Vue.component("users-view", {
 			.get('/viewUsers/getdeliverers')
 			.then(response => {
 				this.deliverers = response.data;
+				console.log(this.deliverers)
 
 				
 			});	
@@ -134,12 +151,30 @@ Vue.component("users-view", {
 	
 	computed: {
 		
-		filteredByName: function(){
+		filteredCustomers: function(){
 			
 			return this.customers.filter((c) => {
 				return c.firstName.toLowerCase().match(this.search.toLowerCase()) ||
 				c.lastName.toLowerCase().match(this.search.toLowerCase()) ||
 				c.username.toLowerCase().match(this.search.toLowerCase()) 
+			})
+		},
+		
+		filteredManagers: function(){
+			
+			return this.managers.filter((m) => {
+				return m.firstName.toLowerCase().match(this.search.toLowerCase()) ||
+				m.lastName.toLowerCase().match(this.search.toLowerCase()) ||
+				m.username.toLowerCase().match(this.search.toLowerCase()) 
+			})
+		},
+		
+		filteredDeliverers: function(){
+			
+			return this.deliverers.filter((d) => {
+				return d.firstName.toLowerCase().match(this.search.toLowerCase()) ||
+				d.lastName.toLowerCase().match(this.search.toLowerCase()) ||
+				d.username.toLowerCase().match(this.search.toLowerCase())  
 			})
 		}
 	}
