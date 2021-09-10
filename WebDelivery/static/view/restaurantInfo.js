@@ -13,15 +13,24 @@ Vue.component("restaurant-info", {
 			  comments: {},
 			  articles: {},
 			  
+			  role: '',
+			  flagItemAdded: false
+			  
 		    }
 	},
 	template: ` 
 
-<div class="mapouter">
 
-	<h1>{{this.name}}</h1>
+
+<div class="mapouter ">
+
+	<div class='row'>
+
+	<div>
+
+	<h1 class= "center-align">{{this.name}}</h1>
 	
-	<form>
+	<form class= "container">
 		<div>
 			<img v-bind:src="logo" width="30%" height="30%">
         </div>
@@ -39,15 +48,15 @@ Vue.component("restaurant-info", {
                 </tr>
                 <tr><td>Adresa: </td>
                 <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
-				<td><button v-on:click="EditRestaurant">Izmeni restoran</button></td>
-				<td><button v-on:click="DeleteRestaurant">Obrisi restoran</button></td>
+				<td><button class="waves-effect waves-light btn" v-on:click="EditRestaurant" v-if="role == 'admin' || role == 'manager'">Edit Restaurant</button></td>
+				<td><button class="waves-effect waves-light btn" v-on:click="DeleteRestaurant" v-if="role == 'admin'">Delete Restaurant</button></td>
 				</tr>
           </table>
 		</br></br>
 		<div v-for="a in articles">
 			<table style="margin-left: 50px;" v-if="!a.flagDeleted">
 				<tr>
-				<td></td><td><img :src="a.articleImageId" width="5%"></td>
+				<td></td><td><img :src="a.articleImageId" width="30%"></td>
 				</tr>
 				<tr>
 				<td>Naziv:</td><td>{{a.name}}</td>
@@ -58,11 +67,17 @@ Vue.component("restaurant-info", {
 				<tr>
 				<td>Opis:</td><td>{{a.description}}</td>
 				</tr>
+				<tr>
+				<td> <button class="waves-effect waves-light btn" v-if="role == 'customer'">Add</button> </td>
+				</tr>
 			</table>
 		</div>
 		</br></br>
-		<p>Dodati ocene i komentare>
+		<p>Dodati ocene i komentare></p>
 		</form>
+	</div>
+	</div>
+
 </div>
 	  
 `
@@ -70,7 +85,13 @@ Vue.component("restaurant-info", {
 	
 	mounted () {
 		
-		
+		roleStorage = localStorage.getItem('role');
+		if(roleStorage != null){
+			this.role = roleStorage
+		}else{
+			this.role = ""
+		}
+		console.log(this.role)
 		
 		axios
 			.get("/restaurants/restaurant_info/" + this.$route.query.id)
@@ -112,6 +133,10 @@ Vue.component("restaurant-info", {
 					})
 			}
 		},
+		
+		addItemToCart : function(id){
+			this.flagItemSelected = true;
+		}
 	},
 	
 });

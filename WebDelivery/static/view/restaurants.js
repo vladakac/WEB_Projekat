@@ -15,10 +15,10 @@ Vue.component("restaurants-page", {
 	
 	template: ` 
 	
-<div class="main-div" style="width:20%">
+<div class="main-div container" style="width:20%">
 	</br>
 	<div class="search-wrapper">
-	<table>
+	<table class="container">
 	<tr><td><h5><i>Pretrazite restoran po nazivu, tipu, gradu, drzavi ili oceni.</i></h5></td></tr>
 	<tr><td><input type="text" v-model="search" placeholder="Pretrazite restoran..." /></td></tr>
 	

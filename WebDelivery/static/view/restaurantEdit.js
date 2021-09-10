@@ -33,11 +33,11 @@ Vue.component("edit-restaurant", {
 	},
 	template: ` 
 
-<div class="mapouter">
+<div class="mapouter container">
 
-	<h1>{{this.title}}</h1>
+	<h1 class="center-align">{{this.title}}</h1>
 	
-	<form>
+	<form class="container"> 
 			<div>
             	<img v-bind:src="logo" width="30%" height="30%">
             </div>
