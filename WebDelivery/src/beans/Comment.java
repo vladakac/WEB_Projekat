@@ -4,28 +4,33 @@ import java.io.Serializable;
 
 public class Comment implements Serializable {
 
-	public Comment(int customerId, int restaurantId, String comment, Grade grade) {
+	public Comment(int commentId, int customerId, int restaurantId, String comment, String grade, boolean approved) {
 		super();
+		this.commentId = commentId;
 		this.customerId = customerId;
 		this.restaurantId = restaurantId;
 		this.comment = comment;
 		this.grade = grade;
+		this.approved = approved;
 	}
 
 	/**
 	 * 
 	 */
 	private static final long serialVersionUID = -964071664751294847L;
-
-	enum Grade {
-		ONE, TWO, THREE, FOUR, FIVE
-	}
-
-	private int customerId; // kupac porudzbine koji je ostavio komentar
+	
+	private int commentId;
+	private int customerId; 
 	private int restaurantId;
 	private String comment;
-	private Grade grade;
+	private String grade;
+	private boolean approved;
+	private boolean flagDeleted;
 
+	public Comment () {
+		
+	}
+	
 	public int getCustomerId() {
 		return customerId;
 	}
@@ -50,12 +55,36 @@ public class Comment implements Serializable {
 		this.comment = comment;
 	}
 
-	public Grade getGrade() {
+	public String getGrade() {
 		return grade;
 	}
 
-	public void setGrade(Grade grade) {
+	public void setGrade(String grade) {
 		this.grade = grade;
+	}
+
+	public int getCommentId() {
+		return commentId;
+	}
+
+	public void setCommentId(int commentId) {
+		this.commentId = commentId;
+	}
+
+	public boolean isApproved() {
+		return approved;
+	}
+
+	public void setApproved(boolean approved) {
+		this.approved = approved;
+	}
+
+	public boolean isFlagDeleted() {
+		return flagDeleted;
+	}
+
+	public void setFlagDeleted(boolean flagDeleted) {
+		this.flagDeleted = flagDeleted;
 	}
 
 }

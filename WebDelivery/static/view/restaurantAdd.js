@@ -18,8 +18,8 @@ Vue.component("add-restaurant", {
 				closeTime:'',
 				imageToSend: '',
 				restaurantId: '',
-				managers: [],
-				managerId: null,
+				managers: null,
+				managerId: ''
 				
 				
 				
@@ -36,48 +36,47 @@ Vue.component("add-restaurant", {
             <table style="margin-left: 50px;">
                 <tr>
 				<td>Naziv:</td>
-                <td><input type="text" v-model="name" autocomplete="off"></td> 
+                <td><input type="text" v-model="name" autocomplete="off" required></td> 
                 </tr>
 				<tr>
                 <td>Tip:</td>
 				<td>
-				<input v-model="type" list="types" name="type" autocomplete="off">
-				  <datalist id="types">
-				    <option value="Italian">
-   					<option value="Chinese">
-    				<option value="Grill">
-				    <option value="Pizza">
-				    <option value="Mexican">
-				  </datalist>
-				</select>
+				  <select v-model="type">
+					<option disabled value="">Izaberite tip...</option>
+				    <option>Italian</option>
+   					<option>Chinese</option>
+    				<option>Grill</option>
+				    <option>Pizza</option>
+				    <option>Mexican</option>
+				  </select>
 				</td>
                 </tr>
                 <tr><td>Adresa: </td>
-                <td><input type="text" id="address" v-model="addressFormal" autocomplete="off"></td>
+                <td><input type="text" id="address" v-model="addressFormal" autocomplete="off" required></td>
 				<tr>
 				<tr><td>Grad: </td>
-                <td><input type="text" id="city" v-model="city" autocomplete="off"></td>
+                <td><input type="text" id="city" v-model="city" autocomplete="off" required></td>
 				<tr>
 				<tr><td>Postanski broj: </td>
-                <td><input type="text" id="postalCode" v-model="postalCode" autocomplete="off"></td>
+                <td><input type="text" id="postalCode" v-model="postalCode" autocomplete="off" required></td>
 				<tr>
 				<tr><td>Drzava: </td>
-                <td><input type="text" id="country" v-model="country" autocomplete="off"></td>
+                <td><input type="text" id="country" v-model="country" autocomplete="off" required></td>
 				</tr>
 				<tr>
 				<td>Latitude: </td>
-				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off"></td>
+				<td><input type="text" id="latitude" v-model="latitude" autocomplete="off" required></td>
 				</tr>
 				<tr>
 				<td>Longitude: </td>
-				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off"></td>
+				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off" required></td>
 				<tr>
-				<td>Menadzer:</td>
+				<td>Menadzer id:</td>
 				<td>
-				<input v-model="manager" list="managers" name="browser">
-				  <datalist id="managers">
-				    <option v-for="manager in managers">{{manager.firstName}}</option>
-				  </datalist>
+					<div v-for="m in managers">
+						<label>{{m.firstName}}, id: {{m.userId}}</label>
+					</div>
+					<input type="text" v-model="managerId">
 				</td>
 				</tr>
                 <tr><td>Pocetak radnog vremena: </td>
@@ -89,7 +88,6 @@ Vue.component("add-restaurant", {
                 <tr><td>Logo:</td>
                 <td><input type="file" @change="addImage"/></td>
                 </tr>
-				<tr><td></td></tr>
     			<tr><td></td><td> <button v-on:click="addRestaurant">Dodaj</button></td> </tr>
             </table>
 
@@ -108,7 +106,6 @@ Vue.component("add-restaurant", {
 				
 				name: this.name,
 				type: this.type,
-				manager: this.manager,
 				openTime: this.openTime,
 				closeTime: this.closeTime,
 				address: this.addressFormal,
@@ -117,8 +114,9 @@ Vue.component("add-restaurant", {
 				country: this.country,
 				latitude: this.latitude,
 				longitude: this.longitude,
+				managerId: this.managerId,
 				imageId: this.imageToSend,
-				managerId: this.manager.userId
+				
 				
 			}
 			

@@ -8,7 +8,7 @@ import java.util.List;
 public class Restaurant implements Serializable {
 
 	public Restaurant(int restaurantId, String name, String type, String status, String managerId, Location location, String openTime,
-			String closeTime, String imageId) {
+			String closeTime, String imageId, List<Comment> comments) {
 		super();
 		this.restaurantId = restaurantId;
 		this.name = name;
@@ -19,6 +19,7 @@ public class Restaurant implements Serializable {
 		this.openTime = openTime;
 		this.closeTime = closeTime;
 		this.imageId = imageId;
+		this.comments = comments;
 
 	}
 
@@ -57,7 +58,7 @@ public class Restaurant implements Serializable {
 	private String managerId;
 	private String openTime;
 	private String closeTime;
-	private ArrayList<String> comments;
+	private List<Comment> comments;
 	private boolean flagDeleted;
 	private String imageId;
 
@@ -78,11 +79,11 @@ public class Restaurant implements Serializable {
 		this.flagDeleted = flagDeleted;
 	}
 
-	public ArrayList<String> getComments() {
+	public List<Comment> getComments() {
 		return comments;
 	}
 
-	public void setComments(ArrayList<String> comments) {
+	public void setComments(List<Comment> comments) {
 		this.comments = comments;
 	}
 

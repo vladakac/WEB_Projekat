@@ -30,6 +30,7 @@ Vue.component("restaurants-page", {
 	
 	<h1> Restorani </h1>
 	<button v-on:click = "addNewRestaurant"> Dodaj nov restoran </button>
+	<button v-on:click = "addComment"> komentar </button>
 	
 		<div v-for="r in filteredByName">
 			<div>
@@ -72,6 +73,11 @@ Vue.component("restaurants-page", {
 	methods: {
 		addNewRestaurant : function() {
 			router.push(`/restaurants/addForm`);
+			
+    	},
+
+		addComment : function() {
+			router.push(`/comment`);
 			
     	},
 	

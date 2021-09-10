@@ -5,34 +5,30 @@ import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
+
 import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
 
 import com.google.gson.Gson;
-import beans.Location;
-import beans.Restaurant;
-import beans.User;
-import beans.Article;
-import beans.Customer;
-import beans.Image;
 import com.google.gson.GsonBuilder;
+
 import beans.Administrator;
+import beans.Article;
+import beans.Comment;
 import beans.Customer;
 import beans.Deliverer;
+import beans.Location;
 import beans.Manager;
+import beans.Restaurant;
 import beans.User;
 import controllers.AdministratorsController;
-import controllers.CustomersController;
-import controllers.DeliverersController;
-import controllers.ManagersController;
-import controllers.LocationController;
-import controllers.RestaurantController;
 import controllers.ArticleController;
 import controllers.CustomersController;
+import controllers.DeliverersController;
 import controllers.ImageController;
-import spark.Request;
-import spark.Session;
+import controllers.LocationController;
+import controllers.ManagersController;
+import controllers.RestaurantController;
 
 public class SparkMain {
 
@@ -104,6 +100,14 @@ public class SparkMain {
 			restaurants.addRestaurant(r);
 			return "Restaurant added sucessfully";
 		});
+		
+		post("rest/comments/add", (req, res) -> {
+			res.type("application/json");
+			Comment c = g.fromJson(req.body(), Comment.class);
+			System.out.println(req.body());
+			return "Restaurant added sucessfully";
+		});
+		
 		
 		post("rest/restaurants/update", (req, res) -> {
 			res.type("application/json");
