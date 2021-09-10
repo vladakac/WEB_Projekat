@@ -14,14 +14,8 @@ Vue.component("users-view", {
 			selectedManager: {},
 			selectedAdmin: {},
 
-			filterText: "",
-			flag: true,
-			sortingField: "",
-			sorted: false,
-			
-			customersSorted: []
-	
-						
+			search: '',		
+			sortingField:''				
 		}
 
 	},
@@ -39,7 +33,7 @@ Vue.component("users-view", {
 <div id="test-swipe-1" class="col s12">
 	 <div class="input-field col s6 s12 red-text">
           <i class="red-text material-icons prefix">search</i>
-          <input type="text" placeholder="Search..." v-model="filterText" class="autocomplete" />
+          <input type="text" placeholder="Search..." v-model="search" class="autocomplete" />
      </div>  
 <div>
 </br>
@@ -73,6 +67,7 @@ Vue.component("users-view", {
 
 <table class= "centered">
   <tr>
+	<th>Username</th>
     <th>First Name</th>
     <th>Last Name</th>
     <th>Gender</th>
@@ -80,7 +75,8 @@ Vue.component("users-view", {
 	<th>Number of points</th>	
   </tr>
 
-  <tr v-for="c in customers">	
+  <tr v-for="c in filteredByName">	
+	<td>{{c.username}}</td>
 	<td>{{c.firstName}}</td>
     <td>{{c.lastName}}</td>
     <td>{{c.gender}}</td>
@@ -132,8 +128,20 @@ Vue.component("users-view", {
 
 	methods: {
 		
-			
+	
 					
+	},
+	
+	computed: {
+		
+		filteredByName: function(){
+			
+			return this.customers.filter((c) => {
+				return c.firstName.toLowerCase().match(this.search.toLowerCase()) ||
+				c.lastName.toLowerCase().match(this.search.toLowerCase()) ||
+				c.username.toLowerCase().match(this.search.toLowerCase()) 
+			})
+		}
 	}
 		
 	
