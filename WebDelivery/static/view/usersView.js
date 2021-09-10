@@ -76,8 +76,6 @@ Vue.component("users-view", {
     <th>First Name</th>
     <th>Last Name</th>
     <th>Gender</th>
-	<th>Cart ID</th>
-	<th>Orders</th>
 	<th>Customer Type </th>
 	<th>Number of points</th>	
   </tr>
@@ -86,8 +84,6 @@ Vue.component("users-view", {
 	<td>{{c.firstName}}</td>
     <td>{{c.lastName}}</td>
     <td>{{c.gender}}</td>
-	<td>{{c.cartOfCustomerId}}</td>
-	<td>view orders</td>
 	<td>{{c.customerType}}</td>
 	<td>{{c.collectedPoints}}</td>		
   </tr>
@@ -112,7 +108,7 @@ Vue.component("users-view", {
 			.get('/viewUsers/getcustomers')
 			.then(response => {
 				this.customers = response.data;
-				this.sortList('firstName', 0, this.customers);
+
 				
 			});	
 			
@@ -120,7 +116,7 @@ Vue.component("users-view", {
 			.get('/viewUsers/getdeliverers')
 			.then(response => {
 				this.deliverers = response.data;
-				this.sortList('firstName', 0, this.deliverers);
+
 				
 			});	
 			
@@ -128,57 +124,17 @@ Vue.component("users-view", {
 			.get('/viewUsers/getmanagers')
 			.then(response => {
 				this.managers = response.data;
-				this.sortList('firstName', 0, this.managers);
+
 				
 			});	
 			
 	},
 
 	methods: {
-		sortby: (field, reverse, primer) => {
-
-			
-			const key = primer ?
-				function(x) {
-					return primer(x[field])
-				} :
-				function(x) {
-					return x[field]
-				};
-
-			reverse = !reverse ? 1 : -1;
-
-			return function(a, b) {
-				return a = key(a), b = key(b), reverse * ((a > b) - (b > a));
-			}
-		},
 		
-		sortList: function(field, indicator, list){
-			if(indicator == 0){
-				console.log(this.sorted)
-				const sortby = this.sortby('firstName', !this.flag, (a) =>  a.toUpperCase() );		
-				list.sort(sortby);
-				
-				
-			} else {
-				const sortby = this.sortby(field, !this.flag, this.parseInt);	
-				list.sort(sortby);
-				window.location.reload();			
-			}
 			
 					
-		}
+	}
 		
-	}
-	/*,
-
-	computed: {
-		sortedData: function() {
-			return this.customers.sort(function(a, b) {
-				return a.firstName > b.firstName;
-			})
- 		 }
-	}
-	*/
-
+	
 });
