@@ -112,11 +112,10 @@ Vue.component("users-view", {
 			.get('/viewUsers/getusers')
 			.then(response => {
 				this.customers = response.data;
-				console.log(this.customers)
+				this.sortList('firstName', 0, this.customers);
 
 			});	
-		
-		
+			
 	},
 
 	methods: {
@@ -138,12 +137,12 @@ Vue.component("users-view", {
 			}
 		},
 		
-		sortList: function(indicator, list){
+		sortList: function(field, indicator, list){
 			if(indicator == 0){
 				console.log(this.sorted)
-				const sortby = this.sortby(this.sortingField, !this.flag, (a) =>  a.toUpperCase() );		
+				const sortby = this.sortby('firstName', !this.flag, (a) =>  a.toUpperCase() );		
 				list.sort(sortby);
-				window.location.reload();		
+				
 				
 			} else {
 				const sortby = this.sortby(field, !this.flag, this.parseInt);	
