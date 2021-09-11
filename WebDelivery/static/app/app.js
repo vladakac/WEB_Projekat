@@ -9,6 +9,7 @@ const RestaurantEditPage = {template: '<edit-restaurant></edit-restaurant>'}
 const RestaurantInfoPage = {template: '<restaurant-info></restaurant-info>'}
 const ordersCustomers = {template: '<orders-customers></orders-customers>'}
 const ArticleEditPage = {template: '<edit-article></edit-article>'}
+const CommentPage = {template: '<comment></comment>'}
 
 
 
@@ -24,7 +25,7 @@ const router = new VueRouter({
 		{ path: '/restaurants/addForm', component: RestaurantAddPage},
 		{ path: '/edit_restaurant', component: RestaurantEditPage},
 		{ path: '/restaurant_info', component: RestaurantInfoPage},
-		{ path: '/ordersCustomers', component: ordersCustomers}
+		{ path: '/ordersCustomers', component: ordersCustomers},
 		{ path: '/edit_article', component: ArticleEditPage},
 		{ path: '/comment', component: CommentPage}
 	  ]

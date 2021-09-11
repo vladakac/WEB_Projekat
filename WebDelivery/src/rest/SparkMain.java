@@ -371,7 +371,8 @@ public class SparkMain {
 			//System.out.println(req.queryParams("restaurantId"));
 			res.type("application/json");
 			return g.toJson(restaurants.findRestaurant(3));
-
+		});
+		
 		get("/rest/users/managers", (req, res) -> {
 			res.type("application/json");
 			return g.toJson(managersController.getFreeManagers());
