@@ -6,6 +6,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
+import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,9 +16,13 @@ import com.google.gson.JsonIOException;
 import com.google.gson.reflect.TypeToken;
 
 import beans.Manager;
+import beans.Restaurant;
+import beans.User;
 
 public class ManagersController {
-
+	
+	public static RestaurantController restaurants = new RestaurantController();
+	
 	public ManagersController() {
 		
 	}
@@ -40,6 +45,31 @@ public class ManagersController {
 		managers = new Gson().fromJson(reader, listType);		
 		
 		return managers;
+	}
+	
+	public List<Manager> getFreeManagers() throws FileNotFoundException, ParseException {
+		
+		boolean freeManager = true;
+		List<Manager> managersToSend = new ArrayList<Manager>();
+		List<Restaurant> allRestaurants = restaurants.readAllRestaurants();
+		List<Manager> managers = new ArrayList<Manager>();
+		managers = readAllManagers();
+		for(Manager m : managers) {
+			for(Restaurant r : allRestaurants) {
+				freeManager = true;
+				//System.out.println(m.getUserId());
+				if(Integer.toString(m.getUserId()).equals(r.getManagerId())) {
+					freeManager = false;
+					//System.out.println("Manager: " + m.getUserId() + " Restaurant manager: " + r.getManagerId());
+					break;
+				}
+			}
+			if(freeManager) {
+				managersToSend.add(m);
+			}
+		}
+		//System.out.println(managersToSend);
+		return managersToSend;
 	}
 
 	public boolean checkIsUsernameAvailable(String username) throws FileNotFoundException {

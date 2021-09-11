@@ -29,8 +29,8 @@ public class RestaurantController {
 
 		List<Restaurant> allRestaurants = readAllRestaurants();
 		Restaurant restaurantToWrite = new Restaurant(allRestaurants.size() + 1, restaurant.getName(),
-				restaurant.getType(), "", new Location(restaurant.getLocation().getAddress(), restaurant.getLocation().getCity(), restaurant.getLocation().getPostalCode(), restaurant.getLocation().getCountry(), restaurant.getLocation().getLatitude(),
-				restaurant.getLocation().getLongitude()), restaurant.getOpenTime(), restaurant.getCloseTime(), restaurant.getImageId());
+				restaurant.getType(), "", restaurant.getManagerId(), new Location(restaurant.getLocation().getAddress(), restaurant.getLocation().getCity(), restaurant.getLocation().getPostalCode(), restaurant.getLocation().getCountry(), restaurant.getLocation().getLatitude(),
+				restaurant.getLocation().getLongitude()), restaurant.getOpenTime(), restaurant.getCloseTime(), restaurant.getImageId(), restaurant.getComments());
 		allRestaurants.add(restaurantToWrite);
 
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
@@ -50,10 +50,11 @@ public class RestaurantController {
 				stari.setType(novi.getType());
 				stari.setStatus(novi.getStatus());
 				stari.setLocation(novi.getLocation());
-				stari.setManager(novi.getManager());
+				stari.setManagerId(novi.getManagerId());
 				stari.setOpenTime(novi.getOpenTime());
 				stari.setCloseTime(novi.getCloseTime());
 				stari.setArticles(novi.getArticles());
+				stari.setComments(novi.getComments());
 				stari.setComments(novi.getComments());
 				System.out.println(stari.toString());
 				break;
@@ -122,7 +123,7 @@ public class RestaurantController {
 			return restaurant;
 		}
 		
-public List<Restaurant> SortOpenFirst(List<Restaurant> restaurantsToSort) throws ParseException{
+	public List<Restaurant> SortOpenFirst(List<Restaurant> restaurantsToSort) throws ParseException{
 		
 		List<Restaurant> restaurantsSorted = new ArrayList<Restaurant>();
 		

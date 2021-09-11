@@ -5,36 +5,33 @@ import static spark.Spark.get;
 import static spark.Spark.port;
 import static spark.Spark.post;
 import static spark.Spark.staticFiles;
+
 import java.io.File;
 import java.util.ArrayList;
-import java.util.List;
 
 import com.google.gson.Gson;
-import beans.Location;
-import beans.Restaurant;
-import beans.User;
-import beans.Article;
-import beans.Customer;
-import beans.Image;
 import com.google.gson.GsonBuilder;
+
 import beans.Administrator;
+import beans.Article;
+import beans.Comment;
 import beans.Customer;
 import beans.Deliverer;
+import beans.Location;
 import beans.Manager;
 import beans.Order;
+import beans.Restaurant;
 import beans.User;
 import controllers.AdministratorsController;
+import controllers.ArticleController;
 import controllers.CustomersController;
 import controllers.DeliverersController;
 import controllers.ManagersController;
 import controllers.OrdersController;
-import controllers.LocationController;
-import controllers.RestaurantController;
-import controllers.ArticleController;
-import controllers.CustomersController;
 import controllers.ImageController;
-import spark.Request;
-import spark.Session;
+import controllers.LocationController;
+import controllers.ManagersController;
+import controllers.RestaurantController;
 
 public class SparkMain {
 
@@ -87,32 +84,34 @@ public class SparkMain {
 			
 		});
 		
-		
-		
-//		get("/images/getById/:id", (req, res) -> {
-//			try {
-//				res.type("application/json");
-//				System.out.println(g.toJson(images.getImageById(req.params("id"))));
-//				return g.toJson(images.getImageById(req.params("id")));
-//			} catch (Exception e) {
-//				e.printStackTrace();
-//				return "";
-//			}
-//			
-//		});
+		get("/restaurants/edit_article/:id", (req, res) -> {
+			try {
+				res.type("application/json");
+				return g.toJson(articles.getArticleById(req.params("id")));
+			} catch (Exception e) {
+				e.printStackTrace();
+				return "";
+			}
+			
+		});
 
 		post("rest/restaurants/add", (req, res) -> {
 			res.type("application/json");
 			Restaurant r = g.fromJson(req.body(), Restaurant.class);
 			Location l = g.fromJson(req.body(), Location.class);
-			//Image i = g.fromJson(req.body(), Image.class);
 			System.out.println(req.body());
 			r.setLocation(l);
-			//r.setImageId(Integer.toString(i.getImageId()));
 			restaurants.addRestaurant(r);
-			//images.addImage(i);
 			return "Restaurant added sucessfully";
 		});
+		
+		post("rest/comments/add", (req, res) -> {
+			res.type("application/json");
+			Comment c = g.fromJson(req.body(), Comment.class);
+			System.out.println(req.body());
+			return "Restaurant added sucessfully";
+		});
+		
 		
 		post("rest/restaurants/update", (req, res) -> {
 			res.type("application/json");
@@ -124,6 +123,15 @@ public class SparkMain {
 			restaurants.updateRestaurant(r);
 			return "Restaurant updated sucessfully";
 		});
+		
+		post("/rest/articles/update", (req, res) -> {
+			res.type("application/json");
+			Article a = g.fromJson(req.body(), Article.class);
+			articles.updateArticle(a);
+			return "Article updated sucessfully";
+		});
+		
+		
 		
 		post("/rest/restaurants/updateArticle", (req, res) -> {
 			res.type("application/json");
@@ -147,6 +155,7 @@ public class SparkMain {
 		post("rest/restaurants/addArticle", (req, res) -> {
 			res.type("application/json");
 			Article a = g.fromJson(req.body(), Article.class);
+			System.out.println(req.body());
 			System.out.println("artikal dodat");
 			articles.addArticle(a);
 			return "Article added sucessfully";
@@ -201,6 +210,23 @@ public class SparkMain {
 			}
 			else { //Deliverer
 				isAvailable = deliverersController.checkIsUsernameAvailable(username);
+			}
+			
+			return isAvailable;
+		});
+		
+		get("/articles/checkName", (req, res) -> {
+			
+			String name = req.queryParams("name");
+			String restaurantId = req.queryParams("restaurantId");
+			boolean isAvailable = true;
+			
+			Restaurant r = restaurants.getRestaurantById(restaurantId);
+			for(Article a : r.getArticles()) {
+				if(a.getName().equals(name)) {
+					isAvailable = false;
+					break;
+				}
 			}
 			
 			return isAvailable;
@@ -345,6 +371,10 @@ public class SparkMain {
 			//System.out.println(req.queryParams("restaurantId"));
 			res.type("application/json");
 			return g.toJson(restaurants.findRestaurant(3));
+
+		get("/rest/users/managers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(managersController.getFreeManagers());
 		});
 	
 	}
