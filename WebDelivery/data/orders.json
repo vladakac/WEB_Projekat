@@ -1,3 +1,16 @@
 [
-  
+  {
+    "orderId": 1,
+    "articles": [
+      {
+        "amount": 5,
+        "priceSum": 0.0
+      }
+    ],
+    "restaurantId": 1,
+    "orderTime": "Sep 11, 2021, 3:35:22 AM",
+    "priceOverall": 500.0,
+    "customerId": 4,
+    "status": "WAITING APPROVAL"
+  }
 ]
