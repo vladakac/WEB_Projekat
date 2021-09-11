@@ -79,5 +79,18 @@ public class AdministratorsController {
 		}
 		return ret;	
 	}
+	
+	public boolean checkIsUsernameAvailable(String username) throws FileNotFoundException {
+		List<Administrator> admins = readAllAdministrators();
+		boolean isAvailable = true;
+		for(Administrator a : admins) {
+			if(a.username.equals(username)) {
+				isAvailable = false;	
+				break;
+			}
+		}
+		
+		return isAvailable;
+	}
 
 }

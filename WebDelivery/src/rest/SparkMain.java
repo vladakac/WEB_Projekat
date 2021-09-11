@@ -19,12 +19,15 @@ import beans.Customer;
 import beans.Deliverer;
 import beans.Location;
 import beans.Manager;
+import beans.Order;
 import beans.Restaurant;
 import beans.User;
 import controllers.AdministratorsController;
 import controllers.ArticleController;
 import controllers.CustomersController;
 import controllers.DeliverersController;
+import controllers.ManagersController;
+import controllers.OrdersController;
 import controllers.ImageController;
 import controllers.LocationController;
 import controllers.ManagersController;
@@ -41,6 +44,7 @@ public class SparkMain {
 	private static ManagersController managersController = new ManagersController();
 	private static DeliverersController deliverersController = new DeliverersController();
 	private static ImageController images = new ImageController();
+	private static OrdersController ordersController = new OrdersController();
 
 	public static void main(String[] args) throws Exception {
 		port(8081);
@@ -196,18 +200,18 @@ public class SparkMain {
 			String username = req.queryParams("username");
 			String roleReg = req.queryParams("roleReg");
 			boolean isAvailable = true;
-			
-			if(roleReg.equals("customer")){
-				isAvailable = customersController.checkIsUsernameAvailable(username);
+						
+			boolean isAvailable1 = customersController.checkIsUsernameAvailable(username);	
+			boolean isAvailable2 = managersController.checkIsUsernameAvailable(username);			
+			boolean isAvailable3 = deliverersController.checkIsUsernameAvailable(username);
+			boolean isAvailable4 = administratorsController.checkIsUsernameAvailable(username);
+	
+
+			if(!isAvailable1 || !isAvailable2 || !isAvailable3 || !isAvailable4) {
+				isAvailable = false;
 			}
-			else if (roleReg.equals("manager")) {
-				isAvailable = managersController.checkIsUsernameAvailable(username);
-				
-			}
-			else { //Deliverer
-				isAvailable = deliverersController.checkIsUsernameAvailable(username);
-			}
-			
+	
+			System.out.println(isAvailable);
 			return isAvailable;
 		});
 		
@@ -328,6 +332,48 @@ public class SparkMain {
 						
 			return true;
 
+		});
+		
+		get("/viewUsers/getcustomers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(customersController.readAllCustomers());
+		});
+		
+	
+		get("/viewUsers/getmanagers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(managersController.readAllManagers());
+		});
+		
+		get("/viewUsers/getdeliverers", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(deliverersController.readAllDeliverers());
+		});
+		
+		post("/createOrder", (req, res)-> {
+			
+			String strReq = req.body();
+			Gson gsonReg = new GsonBuilder().create();
+			Order order = gsonReg.fromJson(strReq, Order.class);
+			
+			ordersController.addOrder(order);
+			
+						
+			return true;
+			
+		});
+		
+				
+		get("/ordersCustomers/getOrders", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(ordersController.readAllOrders());
+		});
+	
+		
+		get("/ordersCustomers/getRestaurant", (req, res) -> {// ID restorana vraca null?
+			//System.out.println(req.queryParams("restaurantId"));
+			res.type("application/json");
+			return g.toJson(restaurants.findRestaurant(3));
 		});
 		
 		get("/rest/users/managers", (req, res) -> {
