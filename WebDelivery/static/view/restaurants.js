@@ -9,8 +9,9 @@ Vue.component("restaurants-page", {
 			  filteredList: [],
 			  searchMode: "",
 			  searchApproved: '',
-			  role: ''
-			  
+			  role: '',
+			  comments: {},
+			  average: '',
 		    }
 	},
 	
@@ -20,8 +21,8 @@ Vue.component("restaurants-page", {
 	</br>
 	<div class="search-wrapper">
 	<table class="container">
-	<tr><td><h5><i>Pretrazite restoran po nazivu, tipu, gradu, drzavi ili oceni.</i></h5></td></tr>
-	<tr><td><input type="text" v-model="search" placeholder="Pretrazite restoran..." /></td></tr>
+	<tr><td><h5><i>Search restaurants by name, type, city, state or grade.</i></h5></td></tr>
+	<tr><td><input type="text" v-model="search" placeholder="Search restaurants..." /></td></tr>
 	
 	</table>
    
@@ -29,9 +30,8 @@ Vue.component("restaurants-page", {
 	
   </div>
 	
-	<h1> Restorani </h1>
+	<h1> Restaurants </h1>
 	<button v-if="role == 'admin'" v-on:click = "addNewRestaurant"> Add new restaurant </button>
-	<button v-on:click = "addComment"> komentar </button>
 	
 		<div v-for="r in filteredByName">
 			<div>
@@ -44,10 +44,13 @@ Vue.component("restaurants-page", {
 						<tr>
 						<td>Adresa:</td>
 						<td>{{r.location.address}}, {{r.location.city}} {{r.location.postalCode}}</td>
-						<tr><td>{{r.status}}</td></tr>
+						<tr><td>{{r.status}}</td>
 						</tr>
+						
 						</br>
 						</table>
+						
+	
 						
 					</div>
 				</div>
@@ -71,8 +74,29 @@ Vue.component("restaurants-page", {
           });
 		this.role = localStorage.getItem("role");
 		
+		axios
+			.get("/restaurants/comments")
+			.then(response => {
+				this.comments = response.data;
+			})
+			
     },
 	methods: {
+		
+		getAverageGrade : function (comms){
+			
+			let grades;
+			let counter = 0;
+			let ukupno = 0;
+			let prosek = 0;
+			let brOcena = comms.size;
+			for(let i; i<brOcena; i++){
+				ukupno += comms.grade[i];
+			}
+			prosek = ukupno/brOcena;
+			this.average = prosek;
+		},
+		
 		addNewRestaurant : function() {
 			router.push(`/restaurants/addForm`);
 			

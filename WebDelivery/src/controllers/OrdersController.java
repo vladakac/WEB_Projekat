@@ -15,7 +15,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonIOException;
 import com.google.gson.reflect.TypeToken;
 
-import beans.Customer;
+import beans.Deliverer;
 import beans.Order;
 
 public class OrdersController {
@@ -24,10 +24,12 @@ public class OrdersController {
 		
 	}
 	
+	DeliverersController deliverers = new DeliverersController();
+	
 	public void addOrder(Order order) throws JsonIOException, IOException {
 		
 		List<Order> allOrders = readAllOrders();
-		Order orderToWrite = new Order(allOrders.size()+1, order.getArticles(), order.getRestaurantId(), new Date(), order.getPriceOverall(), order.getCustomerId(), order.getStatus());	
+		Order orderToWrite = new Order(allOrders.size()+1, order.getArticles(), order.getRestaurant(), new Date(), order.getPriceOverall(), order.getCustomerId(), order.getStatus());	
 		
 		allOrders.add(orderToWrite);		
 		
@@ -53,6 +55,52 @@ public class OrdersController {
 		writer.flush();
 		writer.close();
 		
+	}
+	
+	public List<Order> ordersOfCustomer(String id) throws FileNotFoundException{
+		
+		List<Order> allOrders = readAllOrders();
+		List<Order> ordersToSend = new ArrayList<Order>();
+		for(Order o : allOrders) {
+			if(Integer.toString(o.getCustomerId()).equals(id)) {
+				ordersToSend.add(o);
+			}
+		}
+		return ordersToSend;
+	}
+	
+	public List<Order> ordersOfManagers(String id) throws FileNotFoundException{
+		
+		List<Order> allOrders = readAllOrders();
+		List<Order> ordersToSend = new ArrayList<Order>();
+		for(Order o : allOrders) {
+			if(Integer.toString(o.getRestaurant().getRestaurantId()).equals(id)) {
+				ordersToSend.add(o);
+			}
+		}
+		
+		return ordersToSend;
+	}
+	
+public List<Order> ordersOfDeliverer(String username) throws FileNotFoundException{
+		
+		List<Order> allOrders = readAllOrders();
+		List<Order> ordersToSend = new ArrayList<Order>();
+		
+		Deliverer d = deliverers.findDeliverer(username);
+		List<String> ordersOfDeliverer = new ArrayList<String>();
+		ordersOfDeliverer = d.ordersToDeliver;
+		for(Order o : allOrders) {
+			for(String s : ordersOfDeliverer) {
+				if(o.getStatus().equals("WAITING_FOR_DELIVERER") ||
+						(o.getStatus().equals("IN_TRANSPORT") && Integer.toString(o.getOrderId()).equals(s))) {
+					ordersToSend.add(o);
+				}
+			
+			}
+		}
+		
+		return ordersToSend;
 	}
 	
 	public void changeStatus(Order order, String status) {

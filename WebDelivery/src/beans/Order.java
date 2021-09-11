@@ -6,12 +6,12 @@ import java.util.Date;
 
 public class Order implements Serializable {
 
-	public Order(int orderId, ArrayList<ArticleOrder> articles, int restaurantId, Date orderTime, double priceOverall,
+	public Order(int orderId, ArrayList<ArticleOrder> articles, Restaurant restaurant, Date orderTime, double priceOverall,
 			int customerId, String status) {
 		super();
 		this.orderId = orderId;
 		this.articles = articles;
-		this.restaurantId = restaurantId;
+		this.restaurant = restaurant;
 		this.orderTime = orderTime;
 		this.priceOverall = priceOverall;
 		this.customerId = customerId;
@@ -24,12 +24,12 @@ public class Order implements Serializable {
 	private static final long serialVersionUID = 866877980615668456L;
 
 	enum OrderStatus {
-		PROCESSING, IN_PREPARATION, WAITING_FOR_DELIVERY, IN_TRANSPORT, DELIVERED, CANCELED
+		PROCESSING, IN_PREPARATION, WAITING_FOR_DELIVERER, IN_TRANSPORT, DELIVERED, CANCELED
 	}
 
 	private int orderId; // maks 10 karaktera namestiti
 	private ArrayList<ArticleOrder> articles; // lista id artikala
-	private int restaurantId; // iz kojeg je poruceno
+	private Restaurant restaurant; // iz kojeg je poruceno
 	private Date orderTime;
 	private double priceOverall;
 	private int customerId;
@@ -51,12 +51,12 @@ public class Order implements Serializable {
 		this.articles = articles;
 	}
 
-	public int getRestaurantId() {
-		return restaurantId;
+	public Restaurant getRestaurant() {
+		return restaurant;
 	}
 
-	public void setRestaurantId(int restaurantId) {
-		this.restaurantId = restaurantId;
+	public void setRestaurant(Restaurant restaurant) {
+		this.restaurant = restaurant;
 	}
 
 	public Date getOrderTime() {
@@ -93,7 +93,7 @@ public class Order implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Order [orderId=" + orderId + ", articles=" + articles + ", restaurantId=" + restaurantId
+		return "Order [orderId=" + orderId + ", articles=" + articles + ", restaurantId=" + restaurant
 				+ ", orderTime=" + orderTime + ", priceOverall=" + priceOverall + ", customerId=" + customerId
 				+ ", status=" + status + "]";
 	}

@@ -8,6 +8,7 @@ import static spark.Spark.staticFiles;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.List;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -24,6 +25,7 @@ import beans.Restaurant;
 import beans.User;
 import controllers.AdministratorsController;
 import controllers.ArticleController;
+import controllers.CommentController;
 import controllers.CustomersController;
 import controllers.DeliverersController;
 import controllers.ManagersController;
@@ -45,7 +47,8 @@ public class SparkMain {
 	private static DeliverersController deliverersController = new DeliverersController();
 	private static ImageController images = new ImageController();
 	private static OrdersController ordersController = new OrdersController();
-
+	private static CommentController comments = new CommentController();
+	
 	public static void main(String[] args) throws Exception {
 		port(8081);
 
@@ -109,9 +112,14 @@ public class SparkMain {
 			res.type("application/json");
 			Comment c = g.fromJson(req.body(), Comment.class);
 			System.out.println(req.body());
+			comments.addComment(c);
 			return "Restaurant added sucessfully";
 		});
 		
+		get("/restaurants/comments", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(comments.readAllComments());
+		});
 		
 		post("rest/restaurants/update", (req, res) -> {
 			res.type("application/json");
@@ -121,6 +129,14 @@ public class SparkMain {
 			System.out.println(l);
 			r.setLocation(l);
 			restaurants.updateRestaurant(r);
+			return "Restaurant updated sucessfully";
+		});
+		
+		post("rest/comments/update", (req, res) -> {
+			res.type("application/json");
+			Comment c = g.fromJson(req.body(), Comment.class);
+			System.out.println(req.body());
+			comments.updateComment(c);
 			return "Restaurant updated sucessfully";
 		});
 		
@@ -303,6 +319,40 @@ public class SparkMain {
 			return g.toJson(user);
 		});
 		
+		get("/findOrdersOfUser", (req, res) -> {
+
+			String username = req.queryParams("username");
+			String role = req.queryParams("role");
+			User user = new User();
+			Manager manager = new Manager();
+			List<Order> ordersForFront = new ArrayList<Order>();
+			
+			System.out.println("ROLE: " + role);
+			
+			if(role.equals("customer")) {
+				user = customersController.findCustomer(username);
+				//vratiti ordere kupca
+				ordersController.ordersOfCustomer(Integer.toString(user.getUserId()));
+				
+			}
+
+			else if (role.equals("manager")) {
+				System.out.println("Usao sam u findManager...");
+				manager = managersController.findManager(username);				
+				//vratiti ordere menadzera
+				ordersController.ordersOfManagers(Integer.toString(manager.restaurantId));
+			}
+			else if (role.equals("deliverer")) {
+				System.out.println("Usao sam u findDeliverer...");
+				//user = deliverersController.findDeliverer(username);
+				//vratiti ordere dostavljaca
+				ordersController.ordersOfDeliverer(username);
+			}
+			
+			//System.out.println("Nasao: " + user.getFirstName() + " " + user.getLastName());
+			return g.toJson(ordersForFront);
+		});
+		
 		post("/profile/update", (req, res)-> {
 			String strReq = req.body();
 			Gson g = new GsonBuilder().create();
@@ -368,6 +418,11 @@ public class SparkMain {
 			res.type("application/json");
 			return g.toJson(ordersController.readAllOrders());
 		});
+		
+		get("/ordersManagers/getOrders", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(ordersController.readAllOrders());
+		});
 	
 		
 		get("/ordersCustomers/getRestaurant", (req, res) -> {// ID restorana vraca null?
@@ -375,6 +430,12 @@ public class SparkMain {
 			res.type("application/json");
 			return g.toJson(restaurants.findRestaurant(3));
 		});
+		
+		get("/ordersManager/getCurrentManager/username", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(ordersController.readAllOrders());
+		});
+		
 		
 		get("/rest/users/managers", (req, res) -> {
 			res.type("application/json");

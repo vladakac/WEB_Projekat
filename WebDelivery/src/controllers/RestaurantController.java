@@ -21,10 +21,13 @@ import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
 
 import beans.Location;
+import beans.Manager;
 import beans.Restaurant;
 
 public class RestaurantController {
 
+	public static ManagersController managers = new ManagersController();
+	
 	public void addRestaurant(Restaurant restaurant) throws JsonIOException, IOException, ParseException {
 
 		List<Restaurant> allRestaurants = readAllRestaurants();
@@ -43,6 +46,7 @@ public class RestaurantController {
 	public void updateRestaurant(Restaurant novi) throws IOException, ParseException{
 		
 		List<Restaurant> allRestaurants = readAllRestaurants();
+		Manager mng = new Manager();
 		
 		for(Restaurant stari : allRestaurants) {
 			if(stari.getRestaurantId() == novi.getRestaurantId()) {
@@ -56,7 +60,11 @@ public class RestaurantController {
 				stari.setArticles(novi.getArticles());
 				stari.setComments(novi.getComments());
 				stari.setComments(novi.getComments());
-				System.out.println(stari.toString());
+				//System.out.println(stari.toString());
+				
+				mng = managers.findManagerById(stari.getManagerId());
+				mng.restaurantId = stari.getRestaurantId();
+				managers.editManager(mng);
 				break;
 			}
 		}

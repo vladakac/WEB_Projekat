@@ -1,8 +1,8 @@
 Vue.component("edit-article", {
 	data () {
 		    return {
-		      title: "Izmena artikla",
-		      value: "Sacuvaj izmenu",
+		      title: "Update article",
+		      value: "Save",
 			  article: null,
 			  articleId: '',
 			  name: '',
@@ -17,41 +17,43 @@ Vue.component("edit-article", {
 	},
 	template: ` 
 
-<div class="mapouter">
+<div class="container">
 
-	<h1>{{this.title}}</h1>
+	<h1 style="text-align:center;">{{this.title}}</h1>
 	
 	<form>
-			<div>
+			<div class="center">
             <table>	
 				<tr>
-					<td><img v-bind:src="image" width="30%" height="30%"></td>
-					<td><input type="file" @change="addImageArticle"/></td>
+					<img v-bind:src="image" width="20%"></tr>
+					<tr>
+					<input type="file" @change="addImageArticle"/></tr>
 				</tr>
 			</table>	
             </div>
 	    	
+			<div>
 			<table style="margin-left: 50px;" >
 				<tr>
-				<td></td><td>Dodaj artikal:</td>
+				<td>Name:</td>
+				<td><input type="text" v-model="name"></td>
 				</tr>
 				<tr>
-				<td>Naziv:</td><td><input type="text" v-model="name"></td>
+				<td>Price:</td><td><input type="text" v-model="price"></td>
 				</tr>
 				<tr>
-				<td>Cena:</td><td><input type="text" v-model="price"></td>
+				<td>Type:</td><td><input type="text" v-model="type"></td>
 				</tr>
 				<tr>
-				<td>Tip:</td><td><input type="text" v-model="type"></td>
+				<td>Quantity:</td><td><input type="text" v-model="quantity"></td>
 				</tr>
 				<tr>
-				<td>Kolicina:</td><td><input type="text" v-model="quantity"></td>
+				<td>Description:</td><td><input type="text" v-model="description"></td>
 				</tr>
-				<tr>
-				<td>Opis:</td><td><input type="text" v-model="description"></td>
-				</tr>
-				<tr><td></td><td><button v-on:click="updateArticle">{{value}}</button></td></tr>
+				<tr><td></td><td><button class="waves-effect waves-light btn" v-on:click="updateArticle">{{value}}</button></td></tr>
 			</table>
+			</div>
+			<br><br><br>
 			
 		</form>
 	

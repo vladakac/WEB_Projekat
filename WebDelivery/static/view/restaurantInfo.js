@@ -25,7 +25,8 @@ Vue.component("restaurant-info", {
 			  articlesInCart: [],
 			  sumPrice: 0.0,
 			  discount: 0.0,
-			  discountedPrice: 0.0
+			  discountedPrice: 0.0,
+			  isHidden: true,
 			  
 		    }
 	},
@@ -36,33 +37,60 @@ Vue.component("restaurant-info", {
 <div class="mapouter ">
 
 	<div class='row'>
-
+	
+	
+	
 	<div>
 
 	<h1 class= "center-align">{{this.name}}</h1>
 	
 	<form class= "container">
-		<div>
+		<div class="center">
 			<img v-bind:src="logo" width="30%" height="30%">
         </div>
            <table class="input-table" style="margin-left: 50px;">
                 <tr>
-				<td>Naziv:</td>
+				<td>Name:</td>
                 <td><input type="text" v-model="name" autocomplete="off"></td> 
                 </tr>
-                <td>Tip:</td>
+				<tr>
+                <td>Type:</td>
 				<td><input type="text" v-model="type" autocomplete="off"/></td>
                 </tr>
 				<tr>
 				<td>Status:</td>
 				<td><input type="text" v-model="status"/></td>
                 </tr>
-                <tr><td>Adresa: </td>
+                <tr><td>Address: </td>
                 <td><input type="text" id="address" v-model="address" autocomplete="off"></td>
-				<td><button class="waves-effect waves-light btn" v-on:click="EditRestaurant" v-if="role == 'admin' || role == 'manager'">Edit Restaurant</button></td>
-				<td><button class="waves-effect waves-light btn" v-on:click="DeleteRestaurant" v-if="role == 'admin'">Delete Restaurant</button></td>
+				<tr>
+				<td></td>
+				<td><button class="waves-effect waves-light btn" v-on:click="isHidden = !isHidden">Show comments</button></td>
+				<td><button class="waves-effect waves-light btn" v-on:click="EditRestaurant" v-if="role == 'admin' || role == 'manager'">Edit Restaurant</button>
+				<button class="waves-effect waves-light btn" v-on:click="DeleteRestaurant" v-if="role == 'admin'">Delete Restaurant</button></td>
 				</tr>
           </table>
+		
+		<form>
+		<div v-if="!isHidden" v-for="c in comments">
+			<div v-if="(role == 'customer' && c.approved) || role == 'manager'">
+			<table v-if="c.restaurantId==restaurant.restaurantId">
+				<tr>
+					<td>Komentar: </td>
+					<td>{{c.comment}}</td>
+				</tr>
+				<tr>
+					<td>Ocena: </td>
+					<td>{{c.grade}}</td>
+				</tr>
+				
+				<td><button @click="approveComment(c.commentId, c.comment, c.grade)" v-if="role == 'manager'" class="waves-effect waves-light btn" >Approve</button></td>
+				
+		</table>
+		</div>
+		</div>
+		</form>
+
 		</br></br>
 		<div v-for="a in articles">
 			<table style="margin-left: 50px;" v-if="!a.flagDeleted">
@@ -85,7 +113,6 @@ Vue.component("restaurant-info", {
 			</table>
 		</div>
 		</br></br>
-		<p>Dodati ocene i komentare></p>
 		</form>
 	</div>
 	
@@ -120,13 +147,9 @@ Vue.component("restaurant-info", {
 	
 	mounted () {
 		
-		roleStorage = localStorage.getItem('role');
-		if(roleStorage != null){
-			this.role = roleStorage
-		}else{
-			this.role = ""
-		}
-		console.log(this.role)
+		
+		if(localStorage.getItem('role') != null){
+		
 		
 		axios
 		.get('/findUser', {params:{username: localStorage.getItem('username'), role: localStorage.getItem('role')}})
@@ -135,6 +158,7 @@ Vue.component("restaurant-info", {
 			console.log(this.customer)
 	
 		})
+		}
 		
 		axios
 			.get("/restaurants/restaurant_info/" + this.$route.query.id)
@@ -142,20 +166,39 @@ Vue.component("restaurant-info", {
 				this.restaurant = response.data;
 				this.name = response.data.name;
 				this.type = response.data.type;
-				this.status = "u izradi";
-				this.grade = "u izradi";
+				this.status = response.data.status;
 				this.address = response.data.location.address;
-				this.comments = "u izradi";
 				this.logo = response.data.imageId;
 				this.articles = response.data.articles;
 				
 				});
-				
+		
+		axios
+			.get("/restaurants/comments")
+			.then(response => {
+				this.comments = response.data;
+			})
 				
 	},
 	
 	
 	methods : {
+		
+		approveComment : function (id, comm, grd) {
+			
+			let commentToSend = {
+				
+				commentId: id,
+				comment: comm,
+				grade: grd,
+				approved: true,
+				
+			}
+			
+			axios
+			.post('/rest/comments/update', JSON.stringify(commentToSend)),
+			alert("Comment updated!");
+		},
 		
 		EditRestaurant(){
 			window.location.href = "#/edit_restaurant?id=" + this.$route.query.id;
@@ -179,18 +222,18 @@ Vue.component("restaurant-info", {
 		
 		addItemToCart : function(article){
 			this.flagAdd = true
-			articleName = article.name
+			//let articleName = article.name
 			
 			if(this.articlesInCart.length == 0){
 
-				object = {article: articleName, amount: 1, price: article.price}
+				object = {article: article.name, amount: 1, price: article.price}
 				this.articlesInCart.push(object)
 				this.calculateSum()
 			}else {
 
 				for(var i = 0; i < this.articlesInCart.length; i++){
 
-					if(this.articlesInCart[i].article==articleName){
+					if(this.articlesInCart[i].article==article.name){
 
 						this.articlesInCart[i].amount++;
 						this.articlesInCart[i].price += article.price;
@@ -198,7 +241,7 @@ Vue.component("restaurant-info", {
 						return
 					}
 				}
-				object = {article: articleName, amount: 1, price: article.price}
+				object = {article: article.name, amount: 1, price: article.price}
 				this.articlesInCart.push(object)								
 			}
 			
@@ -221,12 +264,11 @@ Vue.component("restaurant-info", {
 			const url = window.location.href
 
 			const parts = url.split("id=")
-			restaurantId = parseInt(parts[1])
-
 			
 			axios
-			.post('/createOrder', {articles: this.articlesInCart, restaurantId: restaurantId, orderTime: new Date().getDate, 
+			.post('/createOrder', {articles: this.articlesInCart, restaurant: this.restaurant, orderTime: new Date().getDate, 
 									priceOverall: this.discountedPrice, customerId: this.customer.userId, status: 'WAITING APPROVAL'})
+			console.log(this.articlesInCart)
 			this.cancel()
 											
 		},

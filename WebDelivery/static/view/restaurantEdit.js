@@ -1,8 +1,8 @@
 Vue.component("edit-restaurant", {
 	data () {
 		    return {
-		      title: "Prikaz restorana",
-		      value: "Izmeni",
+		      title: "Edit restaurant",
+		      value: "Update",
 			  restaurant: null,
 			  restaurantId: '',
 			  name: '',
@@ -41,7 +41,7 @@ Vue.component("edit-restaurant", {
 	<h1 class="center-align">{{this.title}}</h1>
 	
 	<form class="container"> 
-			<div>
+			<div class="center">
             	<img v-bind:src="logo" width="30%" height="30%">
             </div>
 	    	<table class="input-table" style="margin-left: 50px;">
@@ -82,8 +82,13 @@ Vue.component("edit-restaurant", {
 				<td>Longitude: </td>
 				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off" required></td>
 				<tr>
-				<td>Manager:</td>
-				<td><input type="text" id="manager" v-model="managerId" autocomplete="off" required></td>
+				<td>Manager's id:</td>
+				<td>
+					<div v-for="m in managers">
+						<label>{{m.firstName}}, id: {{m.userId}}</label>
+					</div>
+					<input type="text" v-model="managerId" required>
+				</td>
 				</tr>
 	            <tr><td>Open time: </td>
 	            <td><input type="time" v-model="openTime" required></td>
@@ -94,7 +99,7 @@ Vue.component("edit-restaurant", {
 	            <tr><td>Logo:</td>
 	            <td><input type="file" @change="addImageRestaurant"/></td>
 	            </tr>
-	    		<tr><td></td><td> <button v-on:click="updateRestaurant">Update restaurant</button></td></tr>
+	    		<tr><td></td><td> <button class="waves-effect waves-light btn" v-on:click="updateRestaurant">Update restaurant</button></td></tr>
 			</table>
 			
 			</br></br></br></br>
@@ -127,7 +132,7 @@ Vue.component("edit-restaurant", {
 				<tr>
 				<td>Image:</td><td><input type="file" @change="addImageArticle" required/></td>
 				</tr>
-				<tr><td></td><td><button v-on:click="addArticle">Add article</button></td></tr>
+				<tr><td></td><td><button class="waves-effect waves-light btn" v-on:click="addArticle">Add article</button></td></tr>
 			</table>
 		</div>
 		</br></br>
@@ -156,8 +161,8 @@ Vue.component("edit-restaurant", {
 				<td>Description:</td><td>{{a.description}}</td>
 				</tr>
 				<tr>
-				<td><button v-if="role == 'manager'" v-on:click="DeleteArticle(a.articleId)">Delete</button></td>
-				<td><button v-if="role == 'manager'" v-on:click="EditArticle(a.articleId)">Update</button></td>
+				<td><button class="waves-effect waves-light btn" v-if="role == 'manager'" v-on:click="DeleteArticle(a.articleId)">Delete</button></td>
+				<td><button class="waves-effect waves-light btn" v-if="role == 'manager'" v-on:click="EditArticle(a.articleId)">Update</button></td>
 				</tr>
 			</table>
 		</div>
@@ -197,6 +202,13 @@ Vue.component("edit-restaurant", {
 				});
 		
 		this.role = window.localStorage.getItem('role');
+		
+		axios
+		.get('/rest/users/managers')
+		.then(response => {
+			this.managers = response.data;
+			console.log(this.managers)
+		})
 				
 	},
 	

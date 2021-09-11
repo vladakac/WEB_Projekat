@@ -26,6 +26,7 @@ public class CommentController {
 
 		List<Comment> allComments = readAllComments();
 		Comment commentToWrite = new Comment (allComments.size() + 1, comment.getCustomerId(), comment.getRestaurantId(), comment.getComment(), comment.getGrade(), false);
+		allComments.add(commentToWrite);
 		
 		Gson gson = new GsonBuilder().setPrettyPrinting().create();
 		FileWriter writer = new FileWriter("data/comments.json");

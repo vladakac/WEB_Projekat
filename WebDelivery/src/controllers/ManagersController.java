@@ -106,6 +106,16 @@ public class ManagersController {
 		}
 		return ret;	
 	}
+	
+	public Manager findManagerById(String id) throws FileNotFoundException {
+		Manager ret = new Manager();
+		for (Manager manager : readAllManagers()) {
+			if (Integer.toString(manager.getUserId()).equals(id)){ //pronasao je korisnika				
+				ret = manager;
+			}				
+		}
+		return ret;	
+	}
 
 	public void editManager(Manager manager) throws IOException {
 		List<Manager> managers = readAllManagers();
@@ -114,6 +124,7 @@ public class ManagersController {
 				m.setFirstName(manager.firstName);
 				m.setLastName(manager.lastName);
 				m.setPassword(manager.password);
+				m.restaurantId = manager.restaurantId;
 				break;
 			}
 		}
