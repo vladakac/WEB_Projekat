@@ -22,17 +22,14 @@ Vue.component("users-view", {
 
 	template: ` 
 <div class = "container">
+ 
  <ul id="tabs-swipe-demo" class="tabs">
     <li class="tab col s3"><a href="#test-swipe-1">Customers</a></li>
     <li class="tab col s3"><a href="#test-swipe-2">Managers</a></li>
     <li class="tab col s3"><a href="#test-swipe-3">Deliverers</a></li>  
   </ul>
 
-<!-- PRETRAGA -->
-<div class="input-field col s6 s12 red-text">
-     <i class="red-text material-icons prefix">search</i>
-     <input type="text" placeholder="Search..." v-model="search" class="autocomplete" />
-</div>  
+
 
 <!-- KUPCI -->
 
@@ -63,7 +60,7 @@ Vue.component("users-view", {
  
 <!-- DOSTAVLJACI -->
 <!-- PRIKAZ DOSTAVLJACA -->
-		
+	
 <div id="test-swipe-2" class="col s12 ">
 
 <!-- PRIKAZ -->
@@ -84,9 +81,7 @@ Vue.component("users-view", {
   </tr>
 </table>
 </div>
-
-</div>
-  
+ 
 <div id="test-swipe-3" class="col s12 ">
 
 <!-- PRIKAZ -->
