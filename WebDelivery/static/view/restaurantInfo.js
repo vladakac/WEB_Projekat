@@ -147,9 +147,13 @@ Vue.component("restaurant-info", {
 	
 	mounted () {
 		
-		
-		if(localStorage.getItem('role') != null){
-		
+		roleStorage = localStorage.getItem('role');
+		if(roleStorage != null){
+			this.role = roleStorage
+		}else{
+			this.role = ""
+		}
+		console.log(this.role)
 		
 		axios
 		.get('/findUser', {params:{username: localStorage.getItem('username'), role: localStorage.getItem('role')}})
@@ -158,7 +162,6 @@ Vue.component("restaurant-info", {
 			console.log(this.customer)
 	
 		})
-		}
 		
 		axios
 			.get("/restaurants/restaurant_info/" + this.$route.query.id)
