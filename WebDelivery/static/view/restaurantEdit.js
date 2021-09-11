@@ -27,7 +27,7 @@ Vue.component("edit-restaurant", {
 			  descriptionArticle: '',
 			  articleImageToSend: '',
 			  restaurantImageToSend: '',
-			  isArticleNameAvailable: false,
+			  isArticleNameAvailable: null,
 			  role: ''
 			  
 	
@@ -49,6 +49,7 @@ Vue.component("edit-restaurant", {
 				<td>Name:</td>
 	            <td><input type="text" v-model="name" autocomplete="off" required></td> 
 	            </tr>
+				<tr>
 	            <td>Type:</td>
 				<td>
 				  <input list="allTypes" id="myType" name="myType" v-model="type" onkeydown="return false" required/>
@@ -208,7 +209,8 @@ Vue.component("edit-restaurant", {
 				axios
 				.get('/articles/checkName',{params:{name: this.nameArticle, restaurantId: this.restaurantId}})
 				.then(function (response) {
-			         app.isArticleNameAvailable = response.data;
+			         this.isArticleNameAvailable = response.data;
+					console.log(this.isArticleNameAvailable);
 			          })
 		  		.catch(function (error) {
 		         console.log(error);
@@ -254,7 +256,7 @@ Vue.component("edit-restaurant", {
 		
 		addArticle : function() {
 			
-			if (this.isArticleNameAvailable == false){
+			if (app.isArticleNameAvailable == false){
 				console.log("Po submit: " + this.isArticleNameAvailable);
 				alert("Article name already exists!")
 			} else {
@@ -269,7 +271,7 @@ Vue.component("edit-restaurant", {
 				description: this.descriptionArticle,
 				articleImageId: this.articleImageToSend
 								
-			}
+				}
 			
 			axios
 			.post('rest/restaurants/addArticle', JSON.stringify(article)),

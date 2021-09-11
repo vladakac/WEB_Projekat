@@ -223,7 +223,10 @@ public class SparkMain {
 			
 			Restaurant r = restaurants.getRestaurantById(restaurantId);
 			for(Article a : r.getArticles()) {
+				
 				if(a.getName().equals(name)) {
+					System.out.println(a.getName());
+					System.out.println(name);
 					isAvailable = false;
 					break;
 				}
