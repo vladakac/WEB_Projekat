@@ -333,6 +333,19 @@ public class SparkMain {
 			return true;
 			
 		});
+		
+				
+		get("/ordersCustomers/getOrders", (req, res) -> {
+			res.type("application/json");
+			return g.toJson(ordersController.readAllOrders());
+		});
+	
+		
+		get("/ordersCustomers/getRestaurant", (req, res) -> {// ID restorana vraca null?
+			//System.out.println(req.queryParams("restaurantId"));
+			res.type("application/json");
+			return g.toJson(restaurants.findRestaurant(3));
+		});
 	
 	}
 }

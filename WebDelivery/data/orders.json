@@ -12,8 +12,25 @@
       }
     ],
     "restaurantId": 3,
-    "orderTime": "01:22 AM",
     "priceOverall": 855.0,
+    "customerId": 1,
+    "status": "WAITING APPROVAL"
+  },
+  {
+    "orderId": 2,
+    "articles": [
+      {
+        "amount": 1,
+        "priceSum": 0.0
+      },
+      {
+        "amount": 1,
+        "priceSum": 0.0
+      }
+    ],
+    "restaurantId": 3,
+    "orderTime": "Sep 11, 2021, 2:24:01 AM",
+    "priceOverall": 571.5,
     "customerId": 1,
     "status": "WAITING APPROVAL"
   }

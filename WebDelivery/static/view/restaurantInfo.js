@@ -227,6 +227,7 @@ Vue.component("restaurant-info", {
 			axios
 			.post('/createOrder', {articles: this.articlesInCart, restaurantId: restaurantId, orderTime: new Date().getDate, 
 									priceOverall: this.discountedPrice, customerId: this.customer.userId, status: 'WAITING APPROVAL'})
+			this.cancel()
 											
 		},
 		

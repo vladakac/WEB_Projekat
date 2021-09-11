@@ -7,7 +7,7 @@ const RestaurantsPage = {template: '<restaurants-page></restaurants-page>'}
 const RestaurantAddPage = {template: '<add-restaurant></add-restaurant>'}
 const RestaurantEditPage = {template: '<edit-restaurant></edit-restaurant>'}
 const RestaurantInfoPage = {template: '<restaurant-info></restaurant-info>'}
-const Cart = {template: '<cart></cart>'}
+const ordersCustomers = {template: '<orders-customers></orders-customers>'}
 
 
 const router = new VueRouter({
@@ -22,7 +22,7 @@ const router = new VueRouter({
 		{ path: '/restaurants/addForm', component: RestaurantAddPage},
 		{ path: '/edit_restaurant', component: RestaurantEditPage},
 		{ path: '/restaurant_info', component: RestaurantInfoPage},
-		{ path: '/cart', component: Cart}
+		{ path: '/ordersCustomers', component: ordersCustomers}
 	  ]
 });
 

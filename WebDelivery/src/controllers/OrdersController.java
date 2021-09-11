@@ -38,7 +38,7 @@ public class OrdersController {
 		
 		List<Order> orders = new ArrayList<Order>();		
 		String path = "data/orders.json";
-		Type listType = new TypeToken<ArrayList<Customer>>(){}.getType();
+		Type listType = new TypeToken<ArrayList<Order>>(){}.getType();
 		BufferedReader reader = new BufferedReader(new FileReader(path));		
 		orders = new Gson().fromJson(reader, listType);		
 		
@@ -47,7 +47,7 @@ public class OrdersController {
 	
 	public void saveAllOrders(List<Order> allOrders) throws IOException {
 		
-		Gson gson = new GsonBuilder().setPrettyPrinting().setDateFormat("hh:mm aaa").create();	
+		Gson gson = new GsonBuilder().setPrettyPrinting().create();	
 		FileWriter writer = new FileWriter("data/orders.json");
 		gson.toJson(allOrders, writer);
 		writer.flush();

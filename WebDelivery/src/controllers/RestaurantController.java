@@ -170,6 +170,17 @@ public List<Restaurant> SortOpenFirst(List<Restaurant> restaurantsToSort) throws
 		}
 		return restaurantsSorted;
 	}
+
+	public Restaurant findRestaurant(int id) throws FileNotFoundException, ParseException {
+		List<Restaurant> restaurants = readAllRestaurants();
+		Restaurant ret = new Restaurant();
+		for (Restaurant r : restaurants) {
+			if (r.getRestaurantId() == id) 
+				ret = r;
+				
+		}
+		return ret;		
+	}
 		
 	
 }
