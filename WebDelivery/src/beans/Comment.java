@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class Comment implements Serializable {
 
-	public Comment(int commentId, int customerId, int restaurantId, String comment, String grade, boolean approved) {
+	public Comment(int commentId, String customerId, String restaurantId, String comment, String grade, boolean approved) {
 		super();
 		this.commentId = commentId;
 		this.customerId = customerId;
@@ -20,8 +20,8 @@ public class Comment implements Serializable {
 	private static final long serialVersionUID = -964071664751294847L;
 	
 	private int commentId;
-	private int customerId; 
-	private int restaurantId;
+	private String customerId; 
+	private String restaurantId;
 	private String comment;
 	private String grade;
 	private boolean approved;
@@ -31,19 +31,19 @@ public class Comment implements Serializable {
 		
 	}
 	
-	public int getCustomerId() {
+	public String getCustomerId() {
 		return customerId;
 	}
 
-	public void setCustomerId(int customerId) {
+	public void setCustomerId(String customerId) {
 		this.customerId = customerId;
 	}
 
-	public int getRestaurantId() {
+	public String getRestaurantId() {
 		return restaurantId;
 	}
 
-	public void setRestaurantId(int restaurantId) {
+	public void setRestaurantId(String restaurantId) {
 		this.restaurantId = restaurantId;
 	}
 

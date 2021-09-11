@@ -56,8 +56,11 @@ public class ManagersController {
 		managers = readAllManagers();
 		for(Manager m : managers) {
 			for(Restaurant r : allRestaurants) {
+				freeManager = true;
+				//System.out.println(m.getUserId());
 				if(Integer.toString(m.getUserId()).equals(r.getManagerId())) {
 					freeManager = false;
+					//System.out.println("Manager: " + m.getUserId() + " Restaurant manager: " + r.getManagerId());
 					break;
 				}
 			}
@@ -65,7 +68,7 @@ public class ManagersController {
 				managersToSend.add(m);
 			}
 		}
-		System.out.println(managersToSend);
+		//System.out.println(managersToSend);
 		return managersToSend;
 	}
 

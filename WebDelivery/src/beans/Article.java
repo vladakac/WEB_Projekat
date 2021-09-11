@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 public class Article implements Serializable {
 
-	public Article(int articleId, String name, double price, String type, String restaurantId, double quantity,
+	public Article(int articleId, String name, String price, String type, String restaurantId, String quantity,
 			String description, String articleImageId) {
 		super();
 		this.articleId = articleId;
@@ -32,10 +32,10 @@ public class Article implements Serializable {
 	
 	private int articleId;
 	private String name;
-	private double price;
+	private String price;
 	private String type;
 	private String restaurantId;
-	private double quantity; // g / ml
+	private String quantity; // g / ml
 	private String description;
 	private boolean flagDeleted;
 	private String articleImageId;
@@ -64,11 +64,11 @@ public class Article implements Serializable {
 		this.name = name;
 	}
 
-	public double getPrice() {
+	public String getPrice() {
 		return price;
 	}
 
-	public void setPrice(double price) {
+	public void setPrice(String price) {
 		this.price = price;
 	}
 
@@ -88,11 +88,11 @@ public class Article implements Serializable {
 		this.restaurantId = restaurantId;
 	}
 
-	public double getQuantity() {
+	public String getQuantity() {
 		return quantity;
 	}
 
-	public void setQuantity(double quantity) {
+	public void setQuantity(String quantity) {
 		this.quantity = quantity;
 	}
 

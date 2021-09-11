@@ -151,6 +151,7 @@ public class SparkMain {
 		post("rest/restaurants/addArticle", (req, res) -> {
 			res.type("application/json");
 			Article a = g.fromJson(req.body(), Article.class);
+			System.out.println(req.body());
 			System.out.println("artikal dodat");
 			articles.addArticle(a);
 			return "Article added sucessfully";
@@ -205,6 +206,23 @@ public class SparkMain {
 			}
 			else { //Deliverer
 				isAvailable = deliverersController.checkIsUsernameAvailable(username);
+			}
+			
+			return isAvailable;
+		});
+		
+		get("/articles/checkName", (req, res) -> {
+			
+			String name = req.queryParams("name");
+			String restaurantId = req.queryParams("restaurantId");
+			boolean isAvailable = true;
+			
+			Restaurant r = restaurants.getRestaurantById(restaurantId);
+			for(Article a : r.getArticles()) {
+				if(a.getName().equals(name)) {
+					isAvailable = false;
+					break;
+				}
 			}
 			
 			return isAvailable;

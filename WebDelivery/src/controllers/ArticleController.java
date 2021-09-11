@@ -102,12 +102,24 @@ public class ArticleController {
 		return articles;
 	}
 
-	public void deleteArticle(String id) throws IOException {
+	public void deleteArticle(String id) throws IOException, JsonSyntaxException, ParseException {
 		List<Article> allArticles = readAllArticles();
+		System.out.println(id);
 		for (Article a : allArticles) {
-			if ((":"+Integer.toString(a.getArticleId())).equals(id)) {
+			System.out.println(a.getArticleId());
+			if ((Integer.toString(a.getArticleId())).equals(id)) {
 				a.setFlagDeleted(true);
-				System.out.println("Article deleted");
+				
+				Restaurant r = restaurants.getRestaurantById(a.getRestaurantId());
+				List<Article> allRestaurantArticles = r.getArticles();
+				for (Article aa : allRestaurantArticles) {
+					if (aa.getArticleId() == a.getArticleId()) {
+						aa.setFlagDeleted(true);
+						System.out.println("Article deleted");
+						restaurants.updateRestaurant(r);
+						break;
+					}
+				}
 				break;
 			}
 		}

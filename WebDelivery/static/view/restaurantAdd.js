@@ -1,7 +1,7 @@
 Vue.component("add-restaurant", {
 	data () {
 		    return {
-		      title: "Dodaj restoran",
+		      title: "Register a restaurant",
 		      value: "Dodaj",
 		      id : -1,
 			  
@@ -28,39 +28,41 @@ Vue.component("add-restaurant", {
 	},
 	template: ` 
 
-<div class="container">
 
-	<h1>{{this.title}}</h1>
 	
-	<form>
+	<form @submit.prevent="addRestaurant">
+		<div class="container">
+			<h1>{{this.title}}</h1>
+			
             <table style="margin-left: 50px;">
                 <tr>
-				<td>Naziv:</td>
+				<td>Name:</td>
                 <td><input type="text" v-model="name" autocomplete="off" required></td> 
                 </tr>
 				<tr>
-                <td>Tip:</td>
+                <td>Type:</td>
 				<td>
-				  <select v-model="type">
-					<option disabled value="">Izaberite tip...</option>
-				    <option>Italian</option>
-   					<option>Chinese</option>
-    				<option>Grill</option>
-				    <option>Pizza</option>
-				    <option>Mexican</option>
-				  </select>
+				  <input list="allTypes" id="myType" name="myType" v-model="type" onkeydown="return false" />
+					<datalist id="allTypes">
+					  <option value="Italian"></option>
+					  <option value="Grill"></option>
+					  <option value="Mexican"></option>
+					  <option value="Grill"></option>
+					  <option value="Chinese"></option>
+					</datalist>
 				</td>
+				<td><button @click="deleteType">X</button></td>
                 </tr>
-                <tr><td>Adresa: </td>
+                <tr><td>Address: </td>
                 <td><input type="text" id="address" v-model="addressFormal" autocomplete="off" required></td>
 				<tr>
-				<tr><td>Grad: </td>
+				<tr><td>City: </td>
                 <td><input type="text" id="city" v-model="city" autocomplete="off" required></td>
 				<tr>
-				<tr><td>Postanski broj: </td>
+				<tr><td>Postal code: </td>
                 <td><input type="text" id="postalCode" v-model="postalCode" autocomplete="off" required></td>
 				<tr>
-				<tr><td>Drzava: </td>
+				<tr><td>Country: </td>
                 <td><input type="text" id="country" v-model="country" autocomplete="off" required></td>
 				</tr>
 				<tr>
@@ -71,35 +73,36 @@ Vue.component("add-restaurant", {
 				<td>Longitude: </td>
 				<td><input type="text" id="longitude" v-model="longitude" autocomplete="off" required></td>
 				<tr>
-				<td>Menadzer id:</td>
+				<td>Manager's id:</td>
 				<td>
 					<div v-for="m in managers">
 						<label>{{m.firstName}}, id: {{m.userId}}</label>
 					</div>
-					<input type="text" v-model="managerId">
+					<input type="text" v-model="managerId" required>
 				</td>
 				</tr>
-                <tr><td>Pocetak radnog vremena: </td>
-                <td><input type="time" v-model="openTime"></td>
+                <tr><td>Open time: </td>
+                <td><input type="time" v-model="openTime" required></td>
                 </tr>
-                <tr><td>Kraj radnog vremena: </td>
-                <td><input type="time" v-model="closeTime" ></td>
+                <tr><td>Close time: </td>
+                <td><input type="time" v-model="closeTime" required></td>
                 </tr>
-                <tr><td>Logo:</td>
-                <td><input type="file" @change="addImage"/></td>
+                <tr><td>Image:</td>
+                <td><input type="file" @change="addImage" required/></td>
                 </tr>
-    			<tr><td></td><td> <button v-on:click="addRestaurant">Dodaj</button></td> </tr>
+    			<tr><td></td><td> <button v-on:click="addRestaurant">Finish</button></td> </tr>
             </table>
-
-		</form>
-
-			
-	
-</div>
-	  
+		</div>
+	  </form>
 `
 	, 
+	
 	methods : {
+		
+		deleteType : function (){
+			this.type = '';
+		},
+		
 		addRestaurant : function () {
 			
 			let restaurant1 = {
@@ -142,59 +145,11 @@ Vue.component("add-restaurant", {
             reader.readAsDataURL(file);
         },
 		
-		formCheck : function()
-       { 
-	       
-           let flag = true;
-           if (this.restaurant.name=='') {
-        	   alert("Nista popunili sve!");
-        	   return false;
-           }
-           if( this.restaurant.type=='') {
-        	   alert("Nista popunili sve!");
-        	   return false;
-           }
-
-           if (this.restaurant.address == '') {
-        	   alert("Nista popunili sve!");
-        	   return false;
-           }
-           
-           if (this.restaurant.latitude == '') {
-        	   alert("Nista popunili sve!");
-        	   return false;
-           }
-           
-           if (this.restaurant.longitude == '') {
-        	  alert("Nista popunili sve!");
-        	   return false;
-           }
-           
-           if (this.restaurant.image == '') {
-        	   alert("Nista izabrali logo!");
-        	   return false;
-           }
-           
-           if (this.restaurant.manager == '') {
-        	   alert("Nista izabrali managera!");
-        	   return false;
-           }
-            if (this.restaurant.openTime == '') {
-        	   alert("Morate odabrati radno vreme restorana!");
-        	   return false;
-           }
-           
-           if (this.restaurant.closeTime == '') {
-        	  alert("Morate odabrati radno vreme restorana!");
-        	   return false;
-           } 
-           return true;
-       },
 	},
 	
 	mounted () {
 		this.openTime = "08:00",
-		this.closeTime = "22:00"
+		this.closeTime = "22:00",
 		
 		axios
 		.get('/rest/users/managers')
@@ -203,10 +158,6 @@ Vue.component("add-restaurant", {
 			console.log(this.managers)
 		})
 	},
-	
-	components : { 
-		vuejsDatepicker
-	}
 	
 });
 
