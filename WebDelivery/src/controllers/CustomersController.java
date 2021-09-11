@@ -56,7 +56,6 @@ public class CustomersController {
 			}
 		}
 		
-		System.out.println("Username doesn't exist!");
 		return isAvailable;
 	}
 	

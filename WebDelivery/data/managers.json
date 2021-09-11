@@ -18,5 +18,15 @@
     "lastName": "Prezimic",
     "gender": "N/A",
     "role": "manager"
+  },
+  {
+    "restaurantId": 0,
+    "userId": 3,
+    "username": "simke",
+    "password": "test123",
+    "firstName": "Simo",
+    "lastName": "Simic",
+    "gender": "Male",
+    "role": "manager"
   }
 ]

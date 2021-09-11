@@ -200,18 +200,18 @@ public class SparkMain {
 			String username = req.queryParams("username");
 			String roleReg = req.queryParams("roleReg");
 			boolean isAvailable = true;
-			
-			if(roleReg.equals("customer")){
-				isAvailable = customersController.checkIsUsernameAvailable(username);
+						
+			boolean isAvailable1 = customersController.checkIsUsernameAvailable(username);	
+			boolean isAvailable2 = managersController.checkIsUsernameAvailable(username);			
+			boolean isAvailable3 = deliverersController.checkIsUsernameAvailable(username);
+			boolean isAvailable4 = administratorsController.checkIsUsernameAvailable(username);
+	
+
+			if(!isAvailable1 || !isAvailable2 || !isAvailable3 || !isAvailable4) {
+				isAvailable = false;
 			}
-			else if (roleReg.equals("manager")) {
-				isAvailable = managersController.checkIsUsernameAvailable(username);
-				
-			}
-			else { //Deliverer
-				isAvailable = deliverersController.checkIsUsernameAvailable(username);
-			}
-			
+	
+			System.out.println(isAvailable);
 			return isAvailable;
 		});
 		
